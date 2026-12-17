@@ -23,6 +23,7 @@
   const completionCopy = document.getElementById('completionCopy');
   const phase1Button = document.getElementById('phase1Button');
   const phase2Button = document.getElementById('phase2Button');
+  const phase3Button = document.getElementById('phase3Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
@@ -36,6 +37,7 @@
   let FINISH_X = 4480;
   const SAVE_KEY = 'temporary-platforms-phase2-unlocked';
   const SAVE_PHASE3_KEY = 'temporary-platforms-phase3-unlocked';
+  const SAVE_PHASE4_KEY = 'temporary-platforms-phase4-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -114,6 +116,60 @@
     { startX: 4280, x: 4280, y: 393, w: 46, h: 30, range: 68, speed: 1.7, phase: 3.4 }
   ];
 
+  const phase3Ground = [
+    { x: 0, w: 520 }, { x: 720, w: 350 }, { x: 1270, w: 420 },
+    { x: 1890, w: 330 }, { x: 2430, w: 390 }, { x: 3020, w: 330 },
+    { x: 3540, w: 410 }, { x: 4160, w: 360 }, { x: 4730, w: 470 },
+    { x: 5400, w: 780 }
+  ];
+  const phase3Platforms = [
+    { x: 430, y: 350, w: 105, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 560, y: 285, w: 100, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 780, y: 350, w: 118, h: 18 },
+    { x: 1010, y: 285, w: 112, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 1335, y: 330, w: 120, h: 18 },
+    { x: 1510, y: 260, w: 112, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 1705, y: 205, w: 105, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 1960, y: 335, w: 118, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 2150, y: 260, w: 112, h: 18 },
+    { x: 2490, y: 320, w: 115, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 2685, y: 245, w: 108, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 3060, y: 330, w: 120, h: 18 },
+    { x: 3290, y: 255, w: 108, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 3605, y: 340, w: 118, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 3800, y: 270, w: 110, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 3985, y: 205, w: 105, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 4220, y: 330, w: 125, h: 18 },
+    { x: 4435, y: 255, w: 110, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 4790, y: 340, w: 125, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 5010, y: 265, w: 112, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 5480, y: 320, w: 130, h: 18 }
+  ];
+  const phase3Spikes = [
+    { x: 340, y: FLOOR_Y - 22, w: 62, h: 22 }, { x: 840, y: FLOOR_Y - 22, w: 58, h: 22 },
+    { x: 1380, y: FLOOR_Y - 22, w: 68, h: 22 }, { x: 1985, y: FLOOR_Y - 22, w: 64, h: 22 },
+    { x: 2560, y: FLOOR_Y - 22, w: 70, h: 22 }, { x: 3130, y: FLOOR_Y - 22, w: 62, h: 22 },
+    { x: 3660, y: FLOOR_Y - 22, w: 68, h: 22 }, { x: 4280, y: FLOOR_Y - 22, w: 65, h: 22 },
+    { x: 4860, y: FLOOR_Y - 22, w: 72, h: 22 }, { x: 5520, y: FLOOR_Y - 22, w: 68, h: 22 }
+  ];
+  const phase3Coins = [
+    { x: 240, y: 395 }, { x: 480, y: 310 }, { x: 615, y: 245 }, { x: 825, y: 310 },
+    { x: 1065, y: 245 }, { x: 1390, y: 290 }, { x: 1560, y: 220 }, { x: 1755, y: 165 },
+    { x: 2010, y: 295 }, { x: 2205, y: 220 }, { x: 2540, y: 280 }, { x: 2735, y: 205 },
+    { x: 3110, y: 290 }, { x: 3340, y: 215 }, { x: 3655, y: 300 }, { x: 3850, y: 230 },
+    { x: 4035, y: 165 }, { x: 4270, y: 290 }, { x: 4485, y: 215 }, { x: 4840, y: 300 },
+    { x: 5060, y: 225 }, { x: 5535, y: 280 }, { x: 5820, y: 395 }
+  ].map(coin => ({ ...coin, collected: false, phase: Math.random() * Math.PI * 2 }));
+  const phase3MovingObstacles = [
+    { startX: 900, x: 900, y: 390, w: 48, h: 32, range: 95, speed: 1.9, phase: .4, vertical: false },
+    { startX: 1460, x: 1460, y: 390, w: 48, h: 32, range: 70, speed: 2.2, phase: 2.1, vertical: true },
+    { startX: 2090, x: 2090, y: 388, w: 50, h: 34, range: 92, speed: 1.7, phase: 4.2, vertical: false },
+    { startX: 2890, x: 2890, y: 392, w: 48, h: 32, range: 88, speed: 2.0, phase: 1.5, vertical: true },
+    { startX: 3440, x: 3440, y: 388, w: 50, h: 34, range: 100, speed: 1.8, phase: 3.1, vertical: false },
+    { startX: 4540, x: 4540, y: 390, w: 48, h: 32, range: 90, speed: 2.3, phase: 5.2, vertical: true },
+    { startX: 5140, x: 5140, y: 388, w: 52, h: 34, range: 105, speed: 1.9, phase: 2.8, vertical: false }
+  ];
+
   let activeGround = ground;
   let activePlatforms = platforms;
   let activeCrates = crates;
@@ -135,6 +191,10 @@
   let now = 0;
   let phase2Unlocked = localStorage.getItem(SAVE_KEY) === 'true';
   let phase3Unlocked = localStorage.getItem(SAVE_PHASE3_KEY) === 'true';
+  let phase4Unlocked = localStorage.getItem(SAVE_PHASE4_KEY) === 'true';
+
+  let phase3Active = false;
+
   updatePhaseNavigation();
 
   function formatTime(seconds) {
@@ -150,11 +210,14 @@
 
   function updatePhaseNavigation() {
     phase2Button.hidden = !phase2Unlocked || currentPhase === 2;
-    phase1Button.hidden = !phase2Unlocked || currentPhase === 1;
+    phase3Button.hidden = !phase3Unlocked || currentPhase === 3;
+    phase1Button.hidden = currentPhase === 1;
     if (currentPhase === 1) {
       phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
-    } else {
+    } else if (currentPhase === 2) {
       phaseLock.textContent = phase3Unlocked ? '🔓 PHASE 3 UNLOCKED' : '🔒 PHASE 3 LOCKED';
+    } else {
+      phaseLock.textContent = phase4Unlocked ? '🔓 PHASE 4 UNLOCKED' : '🔒 PHASE 4 LOCKED';
     }
   }
 
@@ -218,6 +281,10 @@
     }
     for (const obstacle of activeMovingObstacles) {
       obstacle.x = obstacle.startX + Math.sin(now * obstacle.speed + obstacle.phase) * obstacle.range;
+      if (obstacle.vertical) {
+        if (obstacle.startY == null) obstacle.startY = obstacle.y;
+        obstacle.y = obstacle.startY + Math.sin(now * obstacle.speed * .72 + obstacle.phase) * obstacle.range * .38;
+      }
     }
 
     const direction = Number(input.right) - Number(input.left);
@@ -253,7 +320,7 @@
           if (surface.source.temporary) {
             surface.source.used = true;
             surface.source.fade = .18;
-            if (currentPhase === 2) score += 25;
+            if (currentPhase === 2 || currentPhase === 3) score += 25;
           }
         }
       }
@@ -315,7 +382,7 @@
       completionCopy.textContent = 'You made it to the finish. Phase 2 is now unlocked!';
       phaseUnlockBadge.textContent = phase2Unlocked ? '🔓 Phase 2 unlocked!' : '🔓 Phase 2 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 1 complete — fantastic run!';
-    } else {
+    } else if (currentPhase === 2) {
       phase3Unlocked = localStorage.getItem(SAVE_PHASE3_KEY) !== 'true';
       localStorage.setItem(SAVE_PHASE3_KEY, 'true');
       completionEyebrow.textContent = 'TEMPORARY PLATFORMS MASTERED';
@@ -323,6 +390,14 @@
       completionCopy.textContent = 'You crossed every gap! Phase 3 is now unlocked.';
       phaseUnlockBadge.textContent = phase3Unlocked ? '🔓 Phase 3 unlocked!' : '🔓 Phase 3 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 2 complete — brilliant platforming!';
+    } else {
+      phase4Unlocked = localStorage.getItem(SAVE_PHASE4_KEY) !== 'true';
+      localStorage.setItem(SAVE_PHASE4_KEY, 'true');
+      completionEyebrow.textContent = 'MASTERED THE CHALLENGE';
+      completionTitle.textContent = 'Phase 3 complete!';
+      completionCopy.textContent = 'You conquered every obstacle!';
+      phaseUnlockBadge.textContent = phase4Unlocked ? '🔓 Phase 4 unlocked!' : '🔓 Phase 4 unlocked';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 3 complete — incredible endurance!';
     }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
@@ -356,6 +431,10 @@
       sky.addColorStop(0, '#7169c8');
       sky.addColorStop(.55, '#f0a3bc');
       sky.addColorStop(1, '#ffe2a1');
+    } else if (currentPhase === 3) {
+      sky.addColorStop(0, '#4a90e2');
+      sky.addColorStop(.55, '#50e3c2');
+      sky.addColorStop(1, '#f5a623');
     } else {
       sky.addColorStop(0, '#61c5ed');
       sky.addColorStop(.65, '#b8eced');
@@ -583,7 +662,10 @@
       platform.used = false;
       platform.fade = 0;
     }
-    for (const obstacle of activeMovingObstacles) obstacle.x = obstacle.startX;
+    for (const obstacle of activeMovingObstacles) {
+      if (obstacle.vertical && obstacle.startY != null) obstacle.y = obstacle.startY;
+      obstacle.x = obstacle.startX;
+    }
     completionCard.hidden = true;
     canvasTip.style.display = 'flex';
     canvasTip.style.opacity = '1';
@@ -597,6 +679,7 @@
 
   function selectPhase(phase) {
     if (phase === 2 && !phase2Unlocked) return;
+    if (phase === 3 && !phase3Unlocked) return;
     currentPhase = phase;
     if (phase === 2) {
       WORLD_W = 5200;
@@ -615,6 +698,23 @@
       gameSubtitle.textContent = 'One landing per platform. Read the gaps, dodge the crawlers, and keep moving.';
       canvas.setAttribute('aria-label', 'Phase 2 platform game. Temporary platforms disappear after one landing. Use left and right arrows or A and D to move. Press Space or W to jump.');
       document.getElementById('game').setAttribute('aria-label', 'Phase 2 platform game');
+    } else if (phase === 3) {
+      WORLD_W = 6000;
+      FINISH_X = 5820;
+      activeGround = phase3Ground;
+      activePlatforms = phase3Platforms;
+      activeCrates = [];
+      activeSpikes = phase3Spikes;
+      activeCoins = phase3Coins;
+      activeMovingObstacles = phase3MovingObstacles;
+      activeCheckpoints = [900, 1890, 2430, 3540];
+      phaseLabel.textContent = 'PHASE 3';
+      phaseName.textContent = 'MASTERED THE CHALLENGE';
+      gameEyebrow.textContent = 'A TRUE TEST OF SKILL';
+      gameTitle.innerHTML = 'The final stretch <span aria-hidden="true">⏳</span>';
+      gameSubtitle.textContent = 'Every move counts. Outsmart the hazards and claim your victory.';
+      canvas.setAttribute('aria-label', 'Phase 3 platform game. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Phase 3 platform game');
     } else {
       WORLD_W = 4700;
       FINISH_X = 4480;
@@ -641,6 +741,7 @@
   document.getElementById('playAgainButton').addEventListener('click', restart);
   phase1Button.addEventListener('click', () => selectPhase(1));
   phase2Button.addEventListener('click', () => selectPhase(2));
+  phase3Button.addEventListener('click', () => selectPhase(3));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
