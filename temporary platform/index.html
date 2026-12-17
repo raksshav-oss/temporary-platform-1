@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101935">
+  <meta name="description" content="A bright, beginner-friendly platforming adventure. Run, jump, collect stars, and reach the finish flag!">
+  <title>Temporary Platforms — Phase 1</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#game" aria-label="Temporary Platforms home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>temporary <strong>platforms</strong></span>
+      </a>
+      <div class="phase-pill"><span class="phase-dot"></span> PHASE 1 <span class="phase-divider">/</span> FIRST STEPS</div>
+      <button class="restart-button" id="restartButton" type="button" title="Restart Phase 1">↻ <span>Restart</span></button>
+    </header>
+
+    <section class="game-panel" id="game" aria-label="Phase 1 platform game">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">A LITTLE ADVENTURE</p>
+          <h1>Sunny side up <span aria-hidden="true">☀</span></h1>
+        </div>
+        <p class="game-subtitle">Find your rhythm, grab the stars, and make it to the flag.</p>
+      </div>
+
+      <div class="hud" aria-label="Game statistics">
+        <div class="hud-card"><span class="hud-icon timer-icon" aria-hidden="true">◷</span><span class="hud-label">TIME</span><strong id="timer">00:00</strong></div>
+        <div class="hud-card score-card"><span class="hud-icon" aria-hidden="true">✦</span><span class="hud-label">SCORE</span><strong id="score">0000</strong></div>
+        <div class="hud-card progress-card"><span class="hud-icon" aria-hidden="true">➜</span><span class="hud-label">PROGRESS</span><div class="progress-track"><span id="progressFill"></span></div></div>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="gameCanvas" width="960" height="540" tabindex="0" aria-label="Platform game. Use left and right arrows or A and D to move. Press Space or W to jump.">
+          Your browser does not support HTML canvas. Please use a modern browser to play.
+        </canvas>
+        <div class="canvas-tip" id="canvasTip"><span class="tip-key">←</span><span class="tip-key">→</span> or <span class="tip-key">A</span><span class="tip-key">D</span> move <i>·</i> <span class="tip-key">SPACE</span> / <span class="tip-key">W</span> jump</div>
+        <section class="completion-card" id="completionCard" aria-live="assertive" aria-labelledby="completionTitle" hidden>
+          <div class="completion-sparkle" aria-hidden="true">✦</div>
+          <p class="eyebrow">LOOK AT YOU GO!</p>
+          <h2 id="completionTitle">Phase complete!</h2>
+          <p class="completion-copy">You made it to the finish. Phase 2 is now unlocked!</p>
+          <div class="completion-stats"><span>YOUR TIME <strong id="finalTime">00:00</strong></span><span>YOUR SCORE <strong id="finalScore">0000</strong></span></div>
+          <div class="completion-actions">
+            <button class="primary-button" id="playAgainButton" type="button">Play again <span aria-hidden="true">↻</span></button>
+            <span class="unlocked-badge" id="phase2Badge">🔓 Phase 2 unlocked</span>
+          </div>
+          <p class="coming-soon">More adventures coming soon</p>
+        </section>
+      </div>
+
+      <div class="underbar">
+        <p id="gameMessage" aria-live="polite"><span class="message-dot"></span> Ready when you are — press a move key to start!</p>
+        <div class="phase-lock" id="phaseLock"><span aria-hidden="true">🔒</span> PHASE 2 LOCKED</div>
+      </div>
+    </section>
+
+    <footer class="footer-row">
+      <span>MADE FOR CURIOUS EXPLORERS</span>
+      <span>Collect each star for <strong>+100</strong> points <span aria-hidden="true">✦</span></span>
+    </footer>
+  </main>
+</body>
+</html>
