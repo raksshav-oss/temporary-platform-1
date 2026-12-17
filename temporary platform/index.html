@@ -16,17 +16,17 @@
         <span class="brand-mark" aria-hidden="true">✦</span>
         <span>temporary <strong>platforms</strong></span>
       </a>
-      <div class="phase-pill"><span class="phase-dot"></span> PHASE 1 <span class="phase-divider">/</span> FIRST STEPS</div>
+      <div class="phase-pill"><span class="phase-dot"></span> <span id="phaseLabel">PHASE 1</span> <span class="phase-divider">/</span> <span id="phaseName">FIRST STEPS</span></div>
       <button class="restart-button" id="restartButton" type="button" title="Restart Phase 1">↻ <span>Restart</span></button>
     </header>
 
     <section class="game-panel" id="game" aria-label="Phase 1 platform game">
       <div class="game-heading">
         <div>
-          <p class="eyebrow">A LITTLE ADVENTURE</p>
-          <h1>Sunny side up <span aria-hidden="true">☀</span></h1>
+          <p class="eyebrow" id="gameEyebrow">A LITTLE ADVENTURE</p>
+          <h1 id="gameTitle">Sunny side up <span aria-hidden="true">☀</span></h1>
         </div>
-        <p class="game-subtitle">Find your rhythm, grab the stars, and make it to the flag.</p>
+        <p class="game-subtitle" id="gameSubtitle">Find your rhythm, grab the stars, and make it to the flag.</p>
       </div>
 
       <div class="hud" aria-label="Game statistics">
@@ -42,13 +42,13 @@
         <div class="canvas-tip" id="canvasTip"><span class="tip-key">←</span><span class="tip-key">→</span> or <span class="tip-key">A</span><span class="tip-key">D</span> move <i>·</i> <span class="tip-key">SPACE</span> / <span class="tip-key">W</span> jump</div>
         <section class="completion-card" id="completionCard" aria-live="assertive" aria-labelledby="completionTitle" hidden>
           <div class="completion-sparkle" aria-hidden="true">✦</div>
-          <p class="eyebrow">LOOK AT YOU GO!</p>
+          <p class="eyebrow" id="completionEyebrow">LOOK AT YOU GO!</p>
           <h2 id="completionTitle">Phase complete!</h2>
-          <p class="completion-copy">You made it to the finish. Phase 2 is now unlocked!</p>
+          <p class="completion-copy" id="completionCopy">You made it to the finish. Phase 2 is now unlocked!</p>
           <div class="completion-stats"><span>YOUR TIME <strong id="finalTime">00:00</strong></span><span>YOUR SCORE <strong id="finalScore">0000</strong></span></div>
           <div class="completion-actions">
             <button class="primary-button" id="playAgainButton" type="button">Play again <span aria-hidden="true">↻</span></button>
-            <span class="unlocked-badge" id="phase2Badge">🔓 Phase 2 unlocked</span>
+            <span class="unlocked-badge" id="phaseUnlockBadge">🔓 Phase 2 unlocked</span>
           </div>
           <p class="coming-soon">More adventures coming soon</p>
         </section>
@@ -56,7 +56,11 @@
 
       <div class="underbar">
         <p id="gameMessage" aria-live="polite"><span class="message-dot"></span> Ready when you are — press a move key to start!</p>
-        <div class="phase-lock" id="phaseLock"><span aria-hidden="true">🔒</span> PHASE 2 LOCKED</div>
+        <div class="phase-controls">
+          <div class="phase-lock" id="phaseLock"><span aria-hidden="true">🔒</span> PHASE 2 LOCKED</div>
+          <button class="phase-select" id="phase1Button" type="button" hidden>Play Phase 1</button>
+          <button class="phase-select phase-select-primary" id="phase2Button" type="button" hidden>Play Phase 2 <span aria-hidden="true">→</span></button>
+        </div>
       </div>
     </section>
 

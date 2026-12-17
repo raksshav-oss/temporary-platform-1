@@ -12,19 +12,30 @@
   const finalTime = document.getElementById('finalTime');
   const finalScore = document.getElementById('finalScore');
   const phaseLock = document.getElementById('phaseLock');
-  const phase2Badge = document.getElementById('phase2Badge');
+  const phaseUnlockBadge = document.getElementById('phaseUnlockBadge');
+  const phaseLabel = document.getElementById('phaseLabel');
+  const phaseName = document.getElementById('phaseName');
+  const gameEyebrow = document.getElementById('gameEyebrow');
+  const gameTitle = document.getElementById('gameTitle');
+  const gameSubtitle = document.getElementById('gameSubtitle');
+  const completionEyebrow = document.getElementById('completionEyebrow');
+  const completionTitle = document.getElementById('completionTitle');
+  const completionCopy = document.getElementById('completionCopy');
+  const phase1Button = document.getElementById('phase1Button');
+  const phase2Button = document.getElementById('phase2Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
-  const WORLD_W = 4700;
+  let WORLD_W = 4700;
   const FLOOR_Y = 450;
   const GRAVITY = 1850;
   const RUN_SPEED = 315;
   const JUMP_SPEED = 690;
   const PLAYER_W = 34;
   const PLAYER_H = 48;
-  const FINISH_X = 4480;
+  let FINISH_X = 4480;
   const SAVE_KEY = 'temporary-platforms-phase2-unlocked';
+  const SAVE_PHASE3_KEY = 'temporary-platforms-phase3-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -53,12 +64,64 @@
     { x: 2305, y: FLOOR_Y - 22, w: 58, h: 22 }, { x: 3180, y: FLOOR_Y - 22, w: 55, h: 22 },
     { x: 4105, y: FLOOR_Y - 22, w: 54, h: 22 }
   ];
-  const coins = [
+  const phase1Coins = [
     { x: 245, y: 395 }, { x: 420, y: 325 }, { x: 685, y: 273 }, { x: 1005, y: 397 },
     { x: 1120, y: 315 }, { x: 1445, y: 260 }, { x: 1850, y: 397 }, { x: 1975, y: 320 },
     { x: 2250, y: 265 }, { x: 2735, y: 397 }, { x: 2870, y: 310 }, { x: 3160, y: 260 },
     { x: 3620, y: 397 }, { x: 3770, y: 320 }, { x: 4075, y: 265 }, { x: 4360, y: 397 }
   ].map(coin => ({ ...coin, collected: false, phase: Math.random() * Math.PI * 2 }));
+
+  const phase2Ground = [
+    { x: 0, w: 570 }, { x: 735, w: 475 }, { x: 1395, w: 430 },
+    { x: 2005, w: 435 }, { x: 2620, w: 410 }, { x: 3210, w: 390 },
+    { x: 3790, w: 425 }, { x: 4400, w: 800 }
+  ];
+  const phase2Platforms = [
+    { x: 455, y: 365, w: 112, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 620, y: 397, w: 100, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 850, y: 355, w: 120, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 1060, y: 310, w: 128, h: 18 },
+    { x: 1510, y: 355, w: 112, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 1690, y: 315, w: 112, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 2110, y: 360, w: 116, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 2310, y: 320, w: 112, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 2725, y: 355, w: 110, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 2900, y: 305, w: 130, h: 18 },
+    { x: 3320, y: 355, w: 112, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 3505, y: 315, w: 110, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 3905, y: 355, w: 118, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 4115, y: 310, w: 122, h: 18, temporary: true, used: false, fade: 0 },
+    { x: 4620, y: 350, w: 135, h: 18 }
+  ];
+  const phase2Spikes = [
+    { x: 465, y: FLOOR_Y - 22, w: 70, h: 22 }, { x: 855, y: FLOOR_Y - 22, w: 62, h: 22 },
+    { x: 1575, y: FLOOR_Y - 22, w: 75, h: 22 }, { x: 2180, y: FLOOR_Y - 22, w: 66, h: 22 },
+    { x: 2785, y: FLOOR_Y - 22, w: 72, h: 22 }, { x: 3380, y: FLOOR_Y - 22, w: 68, h: 22 },
+    { x: 3970, y: FLOOR_Y - 22, w: 76, h: 22 }, { x: 4700, y: FLOOR_Y - 22, w: 68, h: 22 }
+  ];
+  const phase2Coins = [
+    { x: 205, y: 395 }, { x: 495, y: 325 }, { x: 675, y: 355 }, { x: 905, y: 315 },
+    { x: 1130, y: 270 }, { x: 1460, y: 320 }, { x: 1740, y: 270 }, { x: 2070, y: 320 },
+    { x: 2355, y: 275 }, { x: 2665, y: 315 }, { x: 2965, y: 265 }, { x: 3260, y: 315 },
+    { x: 3555, y: 270 }, { x: 3840, y: 315 }, { x: 4160, y: 265 }, { x: 4470, y: 395 },
+    { x: 4675, y: 310 }, { x: 4890, y: 395 }
+  ].map(coin => ({ ...coin, collected: false, phase: Math.random() * Math.PI * 2 }));
+  const phase2MovingObstacles = [
+    { startX: 1015, x: 1015, y: 398, w: 42, h: 28, range: 74, speed: 1.6, phase: .3 },
+    { startX: 1870, x: 1870, y: 391, w: 44, h: 30, range: 82, speed: 1.3, phase: 2.2 },
+    { startX: 2460, x: 2460, y: 395, w: 46, h: 30, range: 66, speed: 1.8, phase: 4.1 },
+    { startX: 3675, x: 3675, y: 392, w: 44, h: 30, range: 76, speed: 1.5, phase: 1.2 },
+    { startX: 4280, x: 4280, y: 393, w: 46, h: 30, range: 68, speed: 1.7, phase: 3.4 }
+  ];
+
+  let activeGround = ground;
+  let activePlatforms = platforms;
+  let activeCrates = crates;
+  let activeSpikes = spikes;
+  let activeCoins = phase1Coins;
+  let activeMovingObstacles = [];
+  let activeCheckpoints = [1250, 2170, 3020, 3910];
+  let currentPhase = 1;
 
   const input = { left: false, right: false, jumpHeld: false };
   const player = { x: 72, y: FLOOR_Y - PLAYER_H, vx: 0, vy: 0, grounded: true, facing: 1, walkTime: 0, invulnerable: 0 };
@@ -70,12 +133,9 @@
   let lastFrame = 0;
   let lastCheckpoint = 72;
   let now = 0;
-  const phase2Unlocked = localStorage.getItem(SAVE_KEY) === 'true';
-
-  if (phase2Unlocked) {
-    phaseLock.textContent = '🔓 PHASE 2 UNLOCKED';
-    phaseLock.classList.add('is-unlocked');
-  }
+  let phase2Unlocked = localStorage.getItem(SAVE_KEY) === 'true';
+  let phase3Unlocked = localStorage.getItem(SAVE_PHASE3_KEY) === 'true';
+  updatePhaseNavigation();
 
   function formatTime(seconds) {
     const whole = Math.max(0, Math.floor(seconds));
@@ -86,6 +146,16 @@
     timerEl.textContent = formatTime(elapsed);
     scoreEl.textContent = String(score).padStart(4, '0');
     progressFill.style.width = `${Math.min(100, (player.x / FINISH_X) * 100)}%`;
+  }
+
+  function updatePhaseNavigation() {
+    phase2Button.hidden = !phase2Unlocked || currentPhase === 2;
+    phase1Button.hidden = !phase2Unlocked || currentPhase === 1;
+    if (currentPhase === 1) {
+      phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
+    } else {
+      phaseLock.textContent = phase3Unlocked ? '🔓 PHASE 3 UNLOCKED' : '🔒 PHASE 3 LOCKED';
+    }
   }
 
   function startGame() {
@@ -143,13 +213,20 @@
     if (!started || complete) return;
     elapsed += dt;
 
+    for (const platform of activePlatforms) {
+      if (platform.used && platform.fade > 0) platform.fade = Math.max(0, platform.fade - dt);
+    }
+    for (const obstacle of activeMovingObstacles) {
+      obstacle.x = obstacle.startX + Math.sin(now * obstacle.speed + obstacle.phase) * obstacle.range;
+    }
+
     const direction = Number(input.right) - Number(input.left);
     player.vx = direction * RUN_SPEED;
     if (direction) player.facing = direction;
     if (player.grounded && direction) player.walkTime += dt * 13;
     player.x += player.vx * dt;
 
-    for (const crate of crates) {
+    for (const crate of activeCrates) {
       if (overlaps(player, crate)) {
         if (direction > 0) player.x = crate.x - PLAYER_W;
         else if (direction < 0) player.x = crate.x + crate.w;
@@ -162,7 +239,10 @@
     player.y += player.vy * dt;
     player.grounded = false;
 
-    const surfaces = [...ground.map(piece => ({ x: piece.x, y: FLOOR_Y, w: piece.w })), ...platforms.map(piece => ({ x: piece.x, y: piece.y, w: piece.w }))];
+    const surfaces = [
+      ...activeGround.map(piece => ({ x: piece.x, y: FLOOR_Y, w: piece.w, source: piece })),
+      ...activePlatforms.filter(piece => !piece.used).map(piece => ({ x: piece.x, y: piece.y, w: piece.w, source: piece }))
+    ];
     if (player.vy >= 0) {
       for (const surface of surfaces) {
         const bottom = player.y + PLAYER_H;
@@ -170,11 +250,16 @@
           player.y = surface.y - PLAYER_H;
           player.vy = 0;
           player.grounded = true;
+          if (surface.source.temporary) {
+            surface.source.used = true;
+            surface.source.fade = .18;
+            if (currentPhase === 2) score += 25;
+          }
         }
       }
     }
 
-    for (const crate of crates) {
+    for (const crate of activeCrates) {
       if (overlaps(player, crate)) {
         if (player.vy > 0 && previousBottom <= crate.y + 4) {
           player.y = crate.y - PLAYER_H;
@@ -190,22 +275,26 @@
     player.x = Math.max(0, Math.min(WORLD_W - PLAYER_W, player.x));
     if (player.y > VIEW_H + 90) respawn();
 
-    for (const spike of spikes) {
+    for (const spike of activeSpikes) {
       const hazard = { x: spike.x + 5, y: spike.y + 8, w: spike.w - 10, h: spike.h - 8 };
       if (player.invulnerable <= 0 && overlaps(player, hazard)) respawn();
     }
 
-    for (const coin of coins) {
+    for (const obstacle of activeMovingObstacles) {
+      if (player.invulnerable <= 0 && overlaps(player, obstacle)) respawn();
+    }
+
+    for (const coin of activeCoins) {
       if (!coin.collected && overlaps(player, { x: coin.x - 12, y: coin.y - 12, w: 24, h: 24 })) {
         coin.collected = true;
         score += 100;
       }
     }
 
-    for (const checkpoint of [1250, 2170, 3020, 3910]) {
+    for (const checkpoint of activeCheckpoints) {
       if (player.x >= checkpoint && lastCheckpoint < checkpoint) {
         lastCheckpoint = checkpoint;
-        gameMessage.innerHTML = '<span class="message-dot"></span> Checkpoint reached! The flag is getting closer.';
+        gameMessage.innerHTML = `<span class="message-dot"></span> Checkpoint reached! The flag is getting closer.`;
       }
     }
 
@@ -218,16 +307,28 @@
     if (complete) return;
     complete = true;
     score += 500;
-    const newUnlock = localStorage.getItem(SAVE_KEY) !== 'true';
-    localStorage.setItem(SAVE_KEY, 'true');
+    if (currentPhase === 1) {
+      phase2Unlocked = localStorage.getItem(SAVE_KEY) !== 'true';
+      localStorage.setItem(SAVE_KEY, 'true');
+      completionEyebrow.textContent = 'LOOK AT YOU GO!';
+      completionTitle.textContent = 'Phase 1 complete!';
+      completionCopy.textContent = 'You made it to the finish. Phase 2 is now unlocked!';
+      phaseUnlockBadge.textContent = phase2Unlocked ? '🔓 Phase 2 unlocked!' : '🔓 Phase 2 unlocked';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 1 complete — fantastic run!';
+    } else {
+      phase3Unlocked = localStorage.getItem(SAVE_PHASE3_KEY) !== 'true';
+      localStorage.setItem(SAVE_PHASE3_KEY, 'true');
+      completionEyebrow.textContent = 'TEMPORARY PLATFORMS MASTERED';
+      completionTitle.textContent = 'Phase 2 complete!';
+      completionCopy.textContent = 'You crossed every gap! Phase 3 is now unlocked.';
+      phaseUnlockBadge.textContent = phase3Unlocked ? '🔓 Phase 3 unlocked!' : '🔓 Phase 3 unlocked';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 2 complete — brilliant platforming!';
+    }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
     completionCard.hidden = false;
     canvasTip.style.display = 'none';
-    phaseLock.textContent = '🔓 PHASE 2 UNLOCKED';
-    phaseLock.classList.add('is-unlocked');
-    phase2Badge.textContent = newUnlock ? '🔓 Phase 2 unlocked!' : '🔓 Phase 2 unlocked';
-    gameMessage.innerHTML = '<span class="message-dot"></span> Phase 1 complete — fantastic run!';
+    updatePhaseNavigation();
   }
 
   function roundRect(x, y, w, h, r) {
@@ -251,9 +352,15 @@
 
   function drawBackground() {
     const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-    sky.addColorStop(0, '#61c5ed');
-    sky.addColorStop(.65, '#b8eced');
-    sky.addColorStop(1, '#e8f4c2');
+    if (currentPhase === 2) {
+      sky.addColorStop(0, '#7169c8');
+      sky.addColorStop(.55, '#f0a3bc');
+      sky.addColorStop(1, '#ffe2a1');
+    } else {
+      sky.addColorStop(0, '#61c5ed');
+      sky.addColorStop(.65, '#b8eced');
+      sky.addColorStop(1, '#e8f4c2');
+    }
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
@@ -272,9 +379,9 @@
     ctx.translate(-(cameraX * .18 % 520), 0);
     for (let i = -1; i < 4; i++) {
       const x = i * 520;
-      ctx.fillStyle = '#99d6d1';
+      ctx.fillStyle = currentPhase === 2 ? '#a79cdb' : '#99d6d1';
       ctx.beginPath(); ctx.moveTo(x, 388); ctx.lineTo(x + 150, 200); ctx.lineTo(x + 310, 388); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#b6e4d7';
+      ctx.fillStyle = currentPhase === 2 ? '#c8a9d8' : '#b6e4d7';
       ctx.beginPath(); ctx.moveTo(x + 190, 388); ctx.lineTo(x + 385, 235); ctx.lineTo(x + 540, 388); ctx.closePath(); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.62)';
       ctx.beginPath(); ctx.moveTo(x + 150, 200); ctx.lineTo(x + 105, 258); ctx.lineTo(x + 171, 243); ctx.lineTo(x + 207, 269); ctx.closePath(); ctx.fill();
@@ -285,41 +392,51 @@
     ctx.translate(-(cameraX * .32 % 620), 0);
     for (let i = -1; i < 3; i++) {
       const x = i * 620;
-      ctx.fillStyle = '#77c9a9';
+      ctx.fillStyle = currentPhase === 2 ? '#c77fa8' : '#77c9a9';
       ctx.beginPath(); ctx.moveTo(x, 450); ctx.quadraticCurveTo(x + 170, 335, x + 330, 430); ctx.quadraticCurveTo(x + 475, 500, x + 630, 400); ctx.lineTo(x + 630, 480); ctx.lineTo(x, 480); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
   }
 
   function drawTerrain() {
-    for (const section of ground) {
+    const challenge = currentPhase === 2;
+    for (const section of activeGround) {
       const x = section.x - cameraX;
       if (x + section.w < -10 || x > VIEW_W + 10) continue;
-      ctx.fillStyle = '#8b5a47';
+      ctx.fillStyle = challenge ? '#805170' : '#8b5a47';
       ctx.fillRect(x, FLOOR_Y, section.w, VIEW_H - FLOOR_Y);
-      ctx.fillStyle = '#5ab777';
+      ctx.fillStyle = challenge ? '#e8799a' : '#5ab777';
       ctx.fillRect(x, FLOOR_Y, section.w, 12);
-      ctx.fillStyle = '#7ce093';
+      ctx.fillStyle = challenge ? '#ffb17c' : '#7ce093';
       ctx.fillRect(x, FLOOR_Y, section.w, 4);
       for (let tx = Math.ceil(section.x / 34) * 34; tx < section.x + section.w; tx += 34) {
-        ctx.fillStyle = ((tx / 34) | 0) % 2 ? 'rgba(255,223,151,.15)' : 'rgba(37,76,71,.13)';
+        ctx.fillStyle = ((tx / 34) | 0) % 2 ? 'rgba(255,223,151,.15)' : (challenge ? 'rgba(64,39,75,.18)' : 'rgba(37,76,71,.13)');
         ctx.fillRect(tx - cameraX, FLOOR_Y + 23, 18, 4);
         ctx.fillRect(tx - cameraX + 9, FLOOR_Y + 44, 13, 4);
       }
     }
 
-    for (const platform of platforms) {
+    for (const platform of activePlatforms) {
       const x = platform.x - cameraX;
       if (x + platform.w < -5 || x > VIEW_W + 5) continue;
+      if (platform.used && platform.fade <= 0) continue;
+      ctx.save();
+      if (platform.used) ctx.globalAlpha = Math.min(1, platform.fade / .18);
       roundRect(x, platform.y, platform.w, platform.h, 7);
-      ctx.fillStyle = '#eaa15f'; ctx.fill();
+      ctx.fillStyle = platform.temporary ? (platform.used ? '#fff1be' : '#ef7e8d') : (challenge ? '#d68cd0' : '#eaa15f'); ctx.fill();
       roundRect(x, platform.y, platform.w, 8, 5);
-      ctx.fillStyle = '#ffd083'; ctx.fill();
+      ctx.fillStyle = platform.temporary ? '#ffd07d' : (challenge ? '#f3b3e1' : '#ffd083'); ctx.fill();
       ctx.fillStyle = 'rgba(114,70,70,.28)';
       for (let px = x + 16; px < x + platform.w - 6; px += 24) ctx.fillRect(px, platform.y + 12, 9, 2);
+      if (platform.temporary && !platform.used) {
+        ctx.fillStyle = 'rgba(255,255,255,.82)';
+        ctx.font = '700 9px "DM Sans", sans-serif';
+        ctx.fillText('1×', x + platform.w - 24, platform.y - 5);
+      }
+      ctx.restore();
     }
 
-    for (const crate of crates) {
+    for (const crate of activeCrates) {
       const x = crate.x - cameraX;
       if (x + crate.w < -5 || x > VIEW_W + 5) continue;
       roundRect(x, crate.y, crate.w, crate.h, 5);
@@ -329,7 +446,7 @@
       ctx.fillStyle = 'rgba(255,226,169,.45)'; ctx.fillRect(x + 7, crate.y + 7, crate.w - 14, 3);
     }
 
-    for (const spike of spikes) {
+    for (const spike of activeSpikes) {
       const x = spike.x - cameraX;
       if (x + spike.w < -5 || x > VIEW_W + 5) continue;
       const count = Math.max(2, Math.floor(spike.w / 18));
@@ -341,7 +458,9 @@
       }
     }
 
-    for (const coin of coins) {
+    for (const obstacle of activeMovingObstacles) drawMovingObstacle(obstacle);
+
+    for (const coin of activeCoins) {
       if (coin.collected) continue;
       const x = coin.x - cameraX;
       if (x < -30 || x > VIEW_W + 30) continue;
@@ -352,11 +471,31 @@
       ctx.fillStyle = '#fff5c3'; ctx.beginPath(); ctx.arc(x - 2, coin.y + bob - 2, 2, 0, Math.PI * 2); ctx.fill();
     }
 
-    drawCheckpoint(1250, cameraX, lastCheckpoint >= 1250);
-    drawCheckpoint(2170, cameraX, lastCheckpoint >= 2170);
-    drawCheckpoint(3020, cameraX, lastCheckpoint >= 3020);
-    drawCheckpoint(3910, cameraX, lastCheckpoint >= 3910);
+    for (const checkpoint of activeCheckpoints) drawCheckpoint(checkpoint, cameraX, lastCheckpoint >= checkpoint);
     drawFinishFlag(FINISH_X, cameraX);
+  }
+
+  function drawMovingObstacle(obstacle) {
+    const x = obstacle.x - cameraX;
+    if (x + obstacle.w < -10 || x > VIEW_W + 10) return;
+    const bob = Math.sin(now * 10 + obstacle.phase) * 2;
+    ctx.fillStyle = 'rgba(67,49,89,.2)';
+    ctx.beginPath(); ctx.ellipse(x + obstacle.w / 2, obstacle.y + obstacle.h + 3, obstacle.w / 2, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#53375f'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x + 10, obstacle.y + 18 + bob); ctx.lineTo(x + 5, obstacle.y + 27 + bob);
+    ctx.moveTo(x + 18, obstacle.y + 20 + bob); ctx.lineTo(x + 16, obstacle.y + 29 + bob);
+    ctx.moveTo(x + 27, obstacle.y + 18 + bob); ctx.lineTo(x + 33, obstacle.y + 27 + bob);
+    ctx.moveTo(x + 34, obstacle.y + 14 + bob); ctx.lineTo(x + 40, obstacle.y + 21 + bob);
+    ctx.stroke();
+    ctx.fillStyle = '#7b4e88';
+    ctx.beginPath(); ctx.ellipse(x + obstacle.w / 2, obstacle.y + 15 + bob, obstacle.w / 2, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f1a4b7';
+    ctx.beginPath(); ctx.ellipse(x + obstacle.w / 2, obstacle.y + 19 + bob, obstacle.w / 3, 5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff5ce';
+    ctx.beginPath(); ctx.arc(x + 14, obstacle.y + 11 + bob, 3, 0, Math.PI * 2); ctx.arc(x + 29, obstacle.y + 11 + bob, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#45344e';
+    ctx.beginPath(); ctx.arc(x + 15, obstacle.y + 11 + bob, 1.4, 0, Math.PI * 2); ctx.arc(x + 28, obstacle.y + 11 + bob, 1.4, 0, Math.PI * 2); ctx.fill();
   }
 
   function drawCheckpoint(worldX, offset, active) {
@@ -439,7 +578,12 @@
     started = false;
     complete = false;
     lastCheckpoint = 72;
-    for (const coin of coins) coin.collected = false;
+    for (const coin of activeCoins) coin.collected = false;
+    for (const platform of activePlatforms) {
+      platform.used = false;
+      platform.fade = 0;
+    }
+    for (const obstacle of activeMovingObstacles) obstacle.x = obstacle.startX;
     completionCard.hidden = true;
     canvasTip.style.display = 'flex';
     canvasTip.style.opacity = '1';
@@ -451,8 +595,52 @@
     canvas.focus({ preventScroll: true });
   }
 
+  function selectPhase(phase) {
+    if (phase === 2 && !phase2Unlocked) return;
+    currentPhase = phase;
+    if (phase === 2) {
+      WORLD_W = 5200;
+      FINISH_X = 5020;
+      activeGround = phase2Ground;
+      activePlatforms = phase2Platforms;
+      activeCrates = [];
+      activeSpikes = phase2Spikes;
+      activeCoins = phase2Coins;
+      activeMovingObstacles = phase2MovingObstacles;
+      activeCheckpoints = [1450, 2620, 3790, 4400];
+      phaseLabel.textContent = 'PHASE 2';
+      phaseName.textContent = 'TEMPORARY PLATFORMS';
+      gameEyebrow.textContent = 'WATCH YOUR STEP';
+      gameTitle.innerHTML = 'Don’t blink <span aria-hidden="true">⌁</span>';
+      gameSubtitle.textContent = 'One landing per platform. Read the gaps, dodge the crawlers, and keep moving.';
+      canvas.setAttribute('aria-label', 'Phase 2 platform game. Temporary platforms disappear after one landing. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Phase 2 platform game');
+    } else {
+      WORLD_W = 4700;
+      FINISH_X = 4480;
+      activeGround = ground;
+      activePlatforms = platforms;
+      activeCrates = crates;
+      activeSpikes = spikes;
+      activeCoins = phase1Coins;
+      activeMovingObstacles = [];
+      activeCheckpoints = [1250, 2170, 3020, 3910];
+      phaseLabel.textContent = 'PHASE 1';
+      phaseName.textContent = 'FIRST STEPS';
+      gameEyebrow.textContent = 'A LITTLE ADVENTURE';
+      gameTitle.innerHTML = 'Sunny side up <span aria-hidden="true">☀</span>';
+      gameSubtitle.textContent = 'Find your rhythm, grab the stars, and make it to the flag.';
+      canvas.setAttribute('aria-label', 'Platform game. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Phase 1 platform game');
+    }
+    updatePhaseNavigation();
+    restart();
+  }
+
   document.getElementById('restartButton').addEventListener('click', restart);
   document.getElementById('playAgainButton').addEventListener('click', restart);
+  phase1Button.addEventListener('click', () => selectPhase(1));
+  phase2Button.addEventListener('click', () => selectPhase(2));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
