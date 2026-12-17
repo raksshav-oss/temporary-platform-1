@@ -29,6 +29,7 @@
   const phase6Button = document.getElementById('phase6Button');
   const phase7Button = document.getElementById('phase7Button');
   const phase8Button = document.getElementById('phase8Button');
+  const phase9Button = document.getElementById('phase9Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
@@ -48,6 +49,7 @@
   const SAVE_PHASE7_KEY = 'temporary-platforms-phase7-unlocked';
   const SAVE_LEVEL2_KEY = 'temporary-platforms-level2-unlocked';
   const SAVE_PHASE9_KEY = 'temporary-platforms-phase9-unlocked';
+  const SAVE_PHASE10_KEY = 'temporary-platforms-phase10-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -555,6 +557,92 @@
     { startX: 6460, x: 6460, y: 285, w: 48, h: 30, range: 92, speed: 4.0, phase: 4.9, vertical: true },
     { startX: 7100, x: 7100, y: 375, w: 54, h: 34, range: 124, speed: 4.4, phase: 1.9, vertical: false }
   ];
+  const phase9Ground = [
+    { x: 0, w: 560 }, { x: 760, w: 460 }, { x: 1410, w: 440 },
+    { x: 2040, w: 430 }, { x: 2660, w: 440 }, { x: 3290, w: 420 },
+    { x: 3900, w: 450 }, { x: 4540, w: 420 }, { x: 5150, w: 450 },
+    { x: 5790, w: 420 }, { x: 6400, w: 450 }, { x: 7040, w: 420 },
+    { x: 7650, w: 450 }, { x: 8290, w: 850 }
+  ];
+  const phase9Platforms = [
+    { x: 360, y: 350, w: 84, h: 15 },
+    { x: 560, y: 280, w: 68, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 830, y: 340, w: 92, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 1010, y: 265, w: 68, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 1470, y: 345, w: 88, h: 15 },
+    { x: 1660, y: 270, w: 66, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 2100, y: 345, w: 88, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 2290, y: 265, w: 64, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 2720, y: 345, w: 90, h: 15 },
+    { x: 2910, y: 265, w: 64, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 3350, y: 340, w: 84, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 3530, y: 260, w: 62, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 3960, y: 345, w: 88, h: 15 },
+    { x: 4150, y: 265, w: 64, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 4600, y: 340, w: 84, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 4780, y: 255, w: 62, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 5200, y: 345, w: 88, h: 15 },
+    { x: 5390, y: 260, w: 62, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 5840, y: 340, w: 84, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 6020, y: 255, w: 62, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 6450, y: 345, w: 88, h: 15 },
+    { x: 6640, y: 260, w: 62, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 7090, y: 340, w: 84, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 7270, y: 255, w: 62, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 7700, y: 340, w: 90, h: 15 },
+    { x: 7890, y: 260, w: 64, h: 14, temporary: true, used: false, fade: 0 },
+    { x: 8350, y: 335, w: 100, h: 15 }
+  ];
+  const phase9Traps = [
+    { x: 190, y: FLOOR_Y - 18, w: 105, h: 18, trap: true },
+    { x: 850, y: FLOOR_Y - 18, w: 110, h: 18, trap: true },
+    { x: 1500, y: FLOOR_Y - 18, w: 115, h: 18, trap: true },
+    { x: 2130, y: FLOOR_Y - 18, w: 118, h: 18, trap: true },
+    { x: 2750, y: FLOOR_Y - 18, w: 118, h: 18, trap: true },
+    { x: 3370, y: FLOOR_Y - 18, w: 120, h: 18, trap: true },
+    { x: 3980, y: FLOOR_Y - 18, w: 120, h: 18, trap: true },
+    { x: 4620, y: FLOOR_Y - 18, w: 118, h: 18, trap: true },
+    { x: 5260, y: FLOOR_Y - 18, w: 120, h: 18, trap: true },
+    { x: 5900, y: FLOOR_Y - 18, w: 118, h: 18, trap: true },
+    { x: 6510, y: FLOOR_Y - 18, w: 120, h: 18, trap: true },
+    { x: 7150, y: FLOOR_Y - 18, w: 118, h: 18, trap: true },
+    { x: 7790, y: FLOOR_Y - 18, w: 120, h: 18, trap: true },
+    { x: 8400, y: FLOOR_Y - 18, w: 130, h: 18, trap: true }
+  ];
+  const phase9Coins = [
+    { x: 150, y: 395 }, { x: 390, y: 305 }, { x: 590, y: 230 }, { x: 850, y: 295 },
+    { x: 1040, y: 215 }, { x: 1490, y: 295 }, { x: 1690, y: 220 }, { x: 2130, y: 295 },
+    { x: 2320, y: 215 }, { x: 2740, y: 290 }, { x: 2940, y: 215 }, { x: 3390, y: 290 },
+    { x: 3570, y: 205 }, { x: 4000, y: 290 }, { x: 4200, y: 205 }, { x: 4640, y: 290 },
+    { x: 4830, y: 200 }, { x: 5260, y: 290 }, { x: 5450, y: 205 }, { x: 5900, y: 290 },
+    { x: 6090, y: 205 }, { x: 6540, y: 290 }, { x: 6730, y: 205 }, { x: 7150, y: 290 },
+    { x: 7330, y: 205 }, { x: 7790, y: 290 }, { x: 7980, y: 205 }, { x: 8430, y: 290 },
+    { x: 8710, y: 395 }
+  ].map(coin => ({ ...coin, collected: false, phase: Math.random() * Math.PI * 2 }));
+  const phase9Lasers = [
+    { startX: 640, startY: 350, x: 640, y: 350, w: 180, h: 9, axis: 'horizontal', moving: false, period: 2.4, phase: .2 },
+    { startX: 1135, startY: 250, x: 1135, y: 250, w: 10, h: 112, axis: 'vertical', moving: true, rangeX: 24, rangeY: 0, period: 2.1, phase: 1.2 },
+    { startX: 1840, startY: 335, x: 1840, y: 335, w: 190, h: 9, axis: 'horizontal', moving: true, rangeX: 0, rangeY: 26, period: 2.3, phase: 2.2 },
+    { startX: 2485, startY: 245, x: 2485, y: 245, w: 10, h: 128, axis: 'vertical', moving: true, rangeX: 28, rangeY: 0, period: 1.9, phase: 4.1 },
+    { startX: 3100, startY: 345, x: 3100, y: 345, w: 195, h: 9, axis: 'horizontal', moving: false, period: 1.8, phase: 3.4 },
+    { startX: 3740, startY: 245, x: 3740, y: 245, w: 10, h: 130, axis: 'vertical', moving: true, rangeX: 26, rangeY: 0, period: 2.2, phase: 5.3 },
+    { startX: 4370, startY: 330, x: 4370, y: 330, w: 190, h: 9, axis: 'horizontal', moving: true, rangeX: 0, rangeY: 30, period: 2, phase: .9 },
+    { startX: 4990, startY: 240, x: 4990, y: 240, w: 10, h: 135, axis: 'vertical', moving: true, rangeX: 32, rangeY: 0, period: 1.7, phase: 2.8 },
+    { startX: 5630, startY: 340, x: 5630, y: 340, w: 200, h: 9, axis: 'horizontal', moving: false, period: 2.3, phase: 4.7 },
+    { startX: 6270, startY: 240, x: 6270, y: 240, w: 10, h: 138, axis: 'vertical', moving: true, rangeX: 28, rangeY: 0, period: 1.8, phase: 1.5 },
+    { startX: 6910, startY: 330, x: 6910, y: 330, w: 198, h: 9, axis: 'horizontal', moving: true, rangeX: 0, rangeY: 32, period: 1.9, phase: 3.3 },
+    { startX: 7550, startY: 238, x: 7550, y: 238, w: 10, h: 140, axis: 'vertical', moving: true, rangeX: 30, rangeY: 0, period: 1.6, phase: 5.1 },
+    { startX: 8160, startY: 335, x: 8160, y: 335, w: 198, h: 9, axis: 'horizontal', moving: false, period: 2.2, phase: 2.5 }
+  ];
+  const phase9MovingObstacles = [
+    { startX: 980, x: 980, y: 378, w: 46, h: 30, range: 78, speed: 3.8, phase: .5, vertical: false },
+    { startX: 1940, x: 1940, y: 286, w: 44, h: 28, range: 68, speed: 3.6, phase: 1.4, vertical: true },
+    { startX: 3220, x: 3220, y: 376, w: 48, h: 32, range: 86, speed: 4.0, phase: 3.2, vertical: false },
+    { startX: 4500, x: 4500, y: 285, w: 46, h: 30, range: 72, speed: 3.8, phase: 5.1, vertical: true },
+    { startX: 5780, x: 5780, y: 376, w: 50, h: 32, range: 90, speed: 4.2, phase: 2.2, vertical: false },
+    { startX: 7060, x: 7060, y: 285, w: 48, h: 30, range: 76, speed: 4.0, phase: 4.4, vertical: true },
+    { startX: 8300, x: 8300, y: 376, w: 52, h: 34, range: 94, speed: 4.4, phase: 1.3, vertical: false }
+  ];
 
   let activeGround = ground;
   let activePlatforms = platforms;
@@ -562,6 +650,7 @@
   let activeSpikes = spikes;
   let activeCoins = phase1Coins;
   let activeMovingObstacles = [];
+  let activeLasers = [];
   let activeCheckpoints = [1250, 2170, 3020, 3910];
   let currentPhase = 1;
 
@@ -583,6 +672,7 @@
   let phase7Unlocked = localStorage.getItem(SAVE_PHASE7_KEY) === 'true';
   let level2Unlocked = localStorage.getItem(SAVE_LEVEL2_KEY) === 'true';
   let phase9Unlocked = localStorage.getItem(SAVE_PHASE9_KEY) === 'true';
+  let phase10Unlocked = localStorage.getItem(SAVE_PHASE10_KEY) === 'true';
 
   updatePhaseNavigation();
 
@@ -606,6 +696,7 @@
     phase6Button.hidden = !phase6Unlocked || currentPhase === 6;
     phase7Button.hidden = !phase7Unlocked || currentPhase === 7;
     phase8Button.hidden = !level2Unlocked || currentPhase === 8;
+    phase9Button.hidden = !phase9Unlocked || currentPhase === 9;
     if (currentPhase === 1) {
       phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
     } else if (currentPhase === 2) {
@@ -622,6 +713,8 @@
       phaseLock.textContent = level2Unlocked ? '🔓 LEVEL 2 UNLOCKED' : '🔒 LEVEL 2 LOCKED';
     } else if (currentPhase === 8) {
       phaseLock.textContent = phase9Unlocked ? '🔓 PHASE 9 UNLOCKED' : '🔒 PHASE 9 LOCKED';
+    } else if (currentPhase === 9) {
+      phaseLock.textContent = phase10Unlocked ? '🔓 PHASE 10 UNLOCKED' : '🔒 PHASE 10 LOCKED';
     }
   }
 
@@ -662,7 +755,9 @@
   });
 
   function overlaps(a, b) {
-    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    const width = a.w ?? PLAYER_W;
+    const height = a.h ?? PLAYER_H;
+    return a.x < b.x + b.w && a.x + width > b.x && a.y < b.y + b.h && a.y + height > b.y;
   }
 
   function respawn() {
@@ -709,6 +804,14 @@
         if (obstacle.startY == null) obstacle.startY = obstacle.y;
         obstacle.y = obstacle.startY + Math.sin(now * obstacle.speed * .72 + obstacle.phase) * obstacle.range * .38;
       }
+    }
+    for (const laser of activeLasers) {
+      const cycle = (now / laser.period) * Math.PI * 2 + laser.phase;
+      if (laser.moving) {
+        laser.x = laser.startX + Math.sin(cycle) * (laser.rangeX || 0);
+        laser.y = laser.startY + Math.cos(cycle) * (laser.rangeY || 0);
+      }
+      laser.active = laser.alwaysOn || Math.sin(cycle) > -.12;
     }
 
     const direction = Number(input.right) - Number(input.left);
@@ -784,6 +887,10 @@
 
     for (const obstacle of activeMovingObstacles) {
       if (player.invulnerable <= 0 && overlaps(player, obstacle)) respawn();
+    }
+
+    for (const laser of activeLasers) {
+      if (laser.active && player.invulnerable <= 0 && overlaps(player, laser)) respawn();
     }
 
     for (const coin of activeCoins) {
@@ -865,7 +972,7 @@
       completionCopy.textContent = 'You mastered Phase 7! Level 2 is now unlocked.';
       phaseUnlockBadge.textContent = level2Unlocked ? '🔓 Level 2 unlocked!' : '🔓 Level 2 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 7 complete — champion status achieved!';
-    } else {
+    } else if (currentPhase === 8) {
       phase9Unlocked = localStorage.getItem(SAVE_PHASE9_KEY) !== 'true';
       localStorage.setItem(SAVE_PHASE9_KEY, 'true');
       completionEyebrow.textContent = 'LEVEL 2, PHASE 8 CLEARED';
@@ -873,6 +980,14 @@
       completionCopy.textContent = 'You mastered the moving platforms! Phase 9 is now unlocked.';
       phaseUnlockBadge.textContent = phase9Unlocked ? '🔓 Phase 9 unlocked!' : '🔓 Phase 9 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 8 complete — future-proof reflexes!';
+    } else {
+      phase10Unlocked = localStorage.getItem(SAVE_PHASE10_KEY) !== 'true';
+      localStorage.setItem(SAVE_PHASE10_KEY, 'true');
+      completionEyebrow.textContent = 'LASER GRID CONQUERED';
+      completionTitle.textContent = 'Phase 9 complete!';
+      completionCopy.textContent = 'You crossed the laser grid! Phase 10 is now unlocked.';
+      phaseUnlockBadge.textContent = phase10Unlocked ? '🔓 Phase 10 unlocked!' : '🔓 Phase 10 unlocked';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 9 complete — mission accomplished!';
     }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
@@ -926,6 +1041,10 @@
       sky.addColorStop(0, '#071629');
       sky.addColorStop(.52, '#123e67');
       sky.addColorStop(1, '#226f83');
+    } else if (currentPhase === 9) {
+      sky.addColorStop(0, '#100b2e');
+      sky.addColorStop(.48, '#481c55');
+      sky.addColorStop(1, '#b83262');
     } else if (currentPhase === 5) {
       sky.addColorStop(0, '#16213e');
       sky.addColorStop(.55, '#e94560');
@@ -956,6 +1075,24 @@
       }
       ctx.restore();
     }
+    if (currentPhase === 9) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 49, 117, .13)';
+      ctx.lineWidth = 1;
+      for (let x = -((cameraX * .24) % 54); x < VIEW_W; x += 54) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, VIEW_H); ctx.stroke();
+      }
+      for (let y = 30; y < VIEW_H; y += 54) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VIEW_W, y); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(255, 78, 140, .62)';
+      for (let i = 0; i < 32; i++) {
+        const x = (i * 223 - cameraX * .16) % (VIEW_W + 36);
+        const y = 18 + (i * 83) % 330;
+        ctx.fillRect(x < 0 ? x + VIEW_W + 36 : x, y, i % 4 === 0 ? 3 : 1, i % 4 === 0 ? 3 : 1);
+      }
+      ctx.restore();
+    }
 
     ctx.save();
     const sunX = 770 - cameraX * .05;
@@ -972,9 +1109,9 @@
     ctx.translate(-(cameraX * .18 % 520), 0);
     for (let i = -1; i < 4; i++) {
       const x = i * 520;
-      ctx.fillStyle = currentPhase === 2 ? '#a79cdb' : (currentPhase === 6 ? '#579a9e' : (currentPhase === 7 ? '#bf78a9' : (currentPhase === 8 ? '#28678b' : '#99d6d1')));
+      ctx.fillStyle = currentPhase === 2 ? '#a79cdb' : (currentPhase === 6 ? '#579a9e' : (currentPhase === 7 ? '#bf78a9' : (currentPhase === 8 ? '#28678b' : (currentPhase === 9 ? '#61365f' : '#99d6d1'))));
       ctx.beginPath(); ctx.moveTo(x, 388); ctx.lineTo(x + 150, 200); ctx.lineTo(x + 310, 388); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = currentPhase === 2 ? '#c8a9d8' : (currentPhase === 6 ? '#78b7a5' : (currentPhase === 7 ? '#e8949d' : (currentPhase === 8 ? '#397b91' : '#b6e4d7')));
+      ctx.fillStyle = currentPhase === 2 ? '#c8a9d8' : (currentPhase === 6 ? '#78b7a5' : (currentPhase === 7 ? '#e8949d' : (currentPhase === 8 ? '#397b91' : (currentPhase === 9 ? '#853c73' : '#b6e4d7'))));
       ctx.beginPath(); ctx.moveTo(x + 190, 388); ctx.lineTo(x + 385, 235); ctx.lineTo(x + 540, 388); ctx.closePath(); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.62)';
       ctx.beginPath(); ctx.moveTo(x + 150, 200); ctx.lineTo(x + 105, 258); ctx.lineTo(x + 171, 243); ctx.lineTo(x + 207, 269); ctx.closePath(); ctx.fill();
@@ -985,7 +1122,7 @@
     ctx.translate(-(cameraX * .32 % 620), 0);
     for (let i = -1; i < 3; i++) {
       const x = i * 620;
-      ctx.fillStyle = currentPhase === 2 ? '#c77fa8' : (currentPhase === 6 ? '#e19a68' : (currentPhase === 7 ? '#e3637f' : (currentPhase === 8 ? '#1b536f' : '#77c9a9')));
+      ctx.fillStyle = currentPhase === 2 ? '#c77fa8' : (currentPhase === 6 ? '#e19a68' : (currentPhase === 7 ? '#e3637f' : (currentPhase === 8 ? '#1b536f' : (currentPhase === 9 ? '#391e54' : '#77c9a9'))));
       ctx.beginPath(); ctx.moveTo(x, 450); ctx.quadraticCurveTo(x + 170, 335, x + 330, 430); ctx.quadraticCurveTo(x + 475, 500, x + 630, 400); ctx.lineTo(x + 630, 480); ctx.lineTo(x, 480); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
@@ -993,15 +1130,15 @@
 
   function drawTerrain() {
     const challenge = currentPhase === 2;
-    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8;
+    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9;
     for (const section of activeGround) {
       const x = section.x - cameraX;
       if (x + section.w < -10 || x > VIEW_W + 10) continue;
-      ctx.fillStyle = challenge ? '#805170' : (currentPhase === 8 ? '#102d48' : (currentPhase === 7 ? '#493d68' : (currentPhase === 6 ? '#375e5b' : '#8b5a47')));
+      ctx.fillStyle = challenge ? '#805170' : (currentPhase === 9 ? '#321b43' : (currentPhase === 8 ? '#102d48' : (currentPhase === 7 ? '#493d68' : (currentPhase === 6 ? '#375e5b' : '#8b5a47'))));
       ctx.fillRect(x, FLOOR_Y, section.w, VIEW_H - FLOOR_Y);
-      ctx.fillStyle = challenge ? '#e8799a' : (currentPhase === 8 ? '#3de3ee' : (currentPhase === 7 ? '#ff8b67' : (currentPhase === 6 ? '#8bd3a8' : '#5ab777')));
+      ctx.fillStyle = challenge ? '#e8799a' : (currentPhase === 9 ? '#ff357d' : (currentPhase === 8 ? '#3de3ee' : (currentPhase === 7 ? '#ff8b67' : (currentPhase === 6 ? '#8bd3a8' : '#5ab777'))));
       ctx.fillRect(x, FLOOR_Y, section.w, 12);
-      ctx.fillStyle = challenge ? '#ffb17c' : (currentPhase === 8 ? '#a3f7ff' : (currentPhase === 7 ? '#ffc857' : (currentPhase === 6 ? '#c9f0a8' : '#7ce093')));
+      ctx.fillStyle = challenge ? '#ffb17c' : (currentPhase === 9 ? '#ffb3da' : (currentPhase === 8 ? '#a3f7ff' : (currentPhase === 7 ? '#ffc857' : (currentPhase === 6 ? '#c9f0a8' : '#7ce093'))));
       ctx.fillRect(x, FLOOR_Y, section.w, 4);
       for (let tx = Math.ceil(section.x / 34) * 34; tx < section.x + section.w; tx += 34) {
         ctx.fillStyle = ((tx / 34) | 0) % 2 ? 'rgba(255,223,151,.15)' : (challenge ? 'rgba(64,39,75,.18)' : 'rgba(37,76,71,.13)');
@@ -1015,15 +1152,15 @@
       if (x + platform.w < -5 || x > VIEW_W + 5) continue;
       if (platform.used && platform.fade <= 0) continue;
       ctx.save();
-      const neonLevel = currentPhase === 8;
+      const neonLevel = currentPhase === 8 || currentPhase === 9;
       if (platform.used) ctx.globalAlpha = Math.min(1, platform.fade / (platform.disappearAfterLanding ? .24 : .18));
       if (platform.collapseTimer != null && platform.collapseTimer < .24 && Math.floor(now * 18) % 2 === 0) ctx.globalAlpha = .42;
-      ctx.shadowColor = neonLevel && platform.moving ? '#49f4ff' : 'transparent';
+      ctx.shadowColor = neonLevel && platform.moving ? (currentPhase === 9 ? '#ff4b9b' : '#49f4ff') : 'transparent';
       ctx.shadowBlur = neonLevel && platform.moving ? 14 : 0;
       roundRect(x, platform.y, platform.w, platform.h, 7);
-      ctx.fillStyle = platform.temporary ? (platform.used ? '#fff1be' : (neonLevel ? '#fa70bb' : (disappearing ? '#65d6c4' : '#ef7e8d'))) : (neonLevel ? (platform.moving ? '#43dce8' : '#5d78ed') : (challenge ? '#d68cd0' : '#eaa15f')); ctx.fill();
+      ctx.fillStyle = platform.temporary ? (platform.used ? '#fff1be' : (currentPhase === 9 ? '#ff64a5' : (neonLevel ? '#fa70bb' : (disappearing ? '#65d6c4' : '#ef7e8d')))) : (neonLevel ? (platform.moving ? (currentPhase === 9 ? '#ff3d8b' : '#43dce8') : (currentPhase === 9 ? '#9a56ee' : '#5d78ed')) : (challenge ? '#d68cd0' : '#eaa15f')); ctx.fill();
       roundRect(x, platform.y, platform.w, 8, 5);
-      ctx.fillStyle = platform.temporary ? (neonLevel ? '#ffd0f0' : (disappearing ? '#c9f0a8' : '#ffd07d')) : (neonLevel ? '#a9fbff' : (challenge ? '#f3b3e1' : '#ffd083')); ctx.fill();
+      ctx.fillStyle = platform.temporary ? (neonLevel ? '#ffd0f0' : (disappearing ? '#c9f0a8' : '#ffd07d')) : (neonLevel ? (currentPhase === 9 ? '#ffc3df' : '#a9fbff') : (challenge ? '#f3b3e1' : '#ffd083')); ctx.fill();
       ctx.fillStyle = 'rgba(114,70,70,.28)';
       for (let px = x + 16; px < x + platform.w - 6; px += 24) ctx.fillRect(px, platform.y + 12, 9, 2);
       if (platform.temporary && !platform.used) {
@@ -1058,6 +1195,7 @@
     }
 
     for (const obstacle of activeMovingObstacles) drawMovingObstacle(obstacle);
+    for (const laser of activeLasers) drawLaser(laser);
 
     for (const coin of activeCoins) {
       if (coin.collected) continue;
@@ -1097,6 +1235,35 @@
     ctx.beginPath(); ctx.arc(x + 15, obstacle.y + 11 + bob, 1.4, 0, Math.PI * 2); ctx.arc(x + 28, obstacle.y + 11 + bob, 1.4, 0, Math.PI * 2); ctx.fill();
   }
 
+  function drawLaser(laser) {
+    const x = laser.x - cameraX;
+    const visible = laser.axis === 'horizontal'
+      ? x + laser.w >= -12 && x <= VIEW_W + 12
+      : x + laser.w >= -12 && x <= VIEW_W + 12;
+    if (!visible) return;
+    const intensity = laser.active ? 1 : .24;
+    ctx.save();
+    ctx.globalAlpha = intensity;
+    ctx.shadowColor = '#ff2d79';
+    ctx.shadowBlur = laser.active ? 18 : 4;
+    ctx.fillStyle = laser.active ? '#ff367f' : '#d95891';
+    ctx.fillRect(x, laser.y, laser.w, laser.h);
+    ctx.shadowBlur = laser.active ? 8 : 0;
+    ctx.fillStyle = '#fff3fb';
+    if (laser.axis === 'horizontal') {
+      ctx.fillRect(x, laser.y + laser.h / 2 - 1, laser.w, 2);
+      ctx.fillStyle = '#69f8ff';
+      ctx.fillRect(x - 7, laser.y - 5, 8, laser.h + 10);
+      ctx.fillRect(x + laser.w - 1, laser.y - 5, 8, laser.h + 10);
+    } else {
+      ctx.fillRect(x + laser.w / 2 - 1, laser.y, 2, laser.h);
+      ctx.fillStyle = '#69f8ff';
+      ctx.fillRect(x - 5, laser.y - 7, laser.w + 10, 8);
+      ctx.fillRect(x - 5, laser.y + laser.h - 1, laser.w + 10, 8);
+    }
+    ctx.restore();
+  }
+
   function drawCheckpoint(worldX, offset, active) {
     const x = worldX - offset;
     if (x < -30 || x > VIEW_W + 30) return;
@@ -1110,12 +1277,13 @@
     const x = worldX - offset;
     if (x < -50 || x > VIEW_W + 50) return;
     const finalFlag = currentPhase === 7;
-    const levelTwoFlag = currentPhase === 8;
-    ctx.fillStyle = levelTwoFlag ? '#c4fbff' : (finalFlag ? '#fff8d6' : '#fff4d5'); ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
-    ctx.fillStyle = levelTwoFlag ? '#52f0e2' : (finalFlag ? '#ffe066' : '#5e72c8'); ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
-    ctx.fillStyle = levelTwoFlag ? '#5479ff' : (finalFlag ? '#39d6c0' : '#ff6f80');
+    const levelTwoFlag = currentPhase === 8 || currentPhase === 9;
+    const laserFlag = currentPhase === 9;
+    ctx.fillStyle = laserFlag ? '#fff2fa' : (levelTwoFlag ? '#c4fbff' : (finalFlag ? '#fff8d6' : '#fff4d5')); ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
+    ctx.fillStyle = laserFlag ? '#ff4b9b' : (levelTwoFlag ? '#52f0e2' : (finalFlag ? '#ffe066' : '#5e72c8')); ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
+    ctx.fillStyle = laserFlag ? '#ff2d79' : (levelTwoFlag ? '#5479ff' : (finalFlag ? '#39d6c0' : '#ff6f80'));
     ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = '800 10px "DM Sans", sans-serif'; ctx.fillText(levelTwoFlag ? 'LEVEL 2' : (finalFlag ? 'LEVEL 1' : 'FINISH'), x + 12, FLOOR_Y - 108);
+    ctx.fillStyle = '#fff'; ctx.font = '800 10px "DM Sans", sans-serif'; ctx.fillText(laserFlag ? 'PHASE 9' : (levelTwoFlag ? 'LEVEL 2' : (finalFlag ? 'LEVEL 1' : 'FINISH')), x + 12, FLOOR_Y - 108);
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.beginPath(); ctx.ellipse(x + 2, FLOOR_Y + 2, 25, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
 
@@ -1195,6 +1363,11 @@
       if (obstacle.vertical && obstacle.startY != null) obstacle.y = obstacle.startY;
       obstacle.x = obstacle.startX;
     }
+    for (const laser of activeLasers) {
+      laser.x = laser.startX;
+      laser.y = laser.startY;
+      laser.active = laser.alwaysOn || Math.sin((now / laser.period) * Math.PI * 2 + laser.phase) > -.12;
+    }
     completionCard.hidden = true;
     canvasTip.style.display = 'flex';
     canvasTip.style.opacity = '1';
@@ -1214,7 +1387,9 @@
     if (phase === 6 && !phase6Unlocked) return;
     if (phase === 7 && !phase7Unlocked) return;
     if (phase === 8 && !level2Unlocked) return;
+    if (phase === 9 && !phase9Unlocked) return;
     currentPhase = phase;
+    activeLasers = [];
     if (phase === 2) {
       WORLD_W = 5200;
       FINISH_X = 5020;
@@ -1334,6 +1509,24 @@
       gameSubtitle.textContent = 'Ride shifting platforms through the grid, leap the gaps, and avoid the security drones.';
       canvas.setAttribute('aria-label', 'Level 2 Phase 8 moving platforms challenge. Use left and right arrows or A and D to move. Press Space or W to jump.');
       document.getElementById('game').setAttribute('aria-label', 'Level 2 Phase 8 platform game');
+    } else if (phase === 9) {
+      WORLD_W = 9140;
+      FINISH_X = 8880;
+      activeGround = phase9Ground;
+      activePlatforms = phase9Platforms;
+      activeCrates = [];
+      activeSpikes = phase9Traps;
+      activeCoins = phase9Coins;
+      activeMovingObstacles = phase9MovingObstacles;
+      activeLasers = phase9Lasers;
+      activeCheckpoints = [1410, 2660, 3900, 5150, 6400, 7650];
+      phaseLabel.textContent = 'LEVEL 2 · PHASE 9';
+      phaseName.textContent = 'LASER TRAP CHALLENGE';
+      gameEyebrow.textContent = 'SECURITY GRID ACTIVE';
+      gameTitle.innerHTML = 'Run the gauntlet <span aria-hidden="true">⌁</span>';
+      gameSubtitle.textContent = 'Read the laser cycles, dodge the moving barriers, and time every leap.';
+      canvas.setAttribute('aria-label', 'Level 2 Phase 9 laser trap challenge. Avoid active laser beams. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Level 2 Phase 9 laser challenge');
     } else {
       WORLD_W = 4700;
       FINISH_X = 4480;
@@ -1366,6 +1559,7 @@
   phase6Button.addEventListener('click', () => selectPhase(6));
   phase7Button.addEventListener('click', () => selectPhase(7));
   phase8Button.addEventListener('click', () => selectPhase(8));
+  phase9Button.addEventListener('click', () => selectPhase(9));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
