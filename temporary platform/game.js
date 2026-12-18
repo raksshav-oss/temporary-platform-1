@@ -37,6 +37,7 @@
   const phase14Button = document.getElementById('phase14Button');
   const phase15Button = document.getElementById('phase15Button');
   const phase16Button = document.getElementById('phase16Button');
+  const phase17Button = document.getElementById('phase17Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
@@ -64,6 +65,7 @@
   const SAVE_PHASE15_KEY = 'temporary-platforms-phase15-unlocked';
   const SAVE_PHASE16_KEY = 'temporary-platforms-phase16-unlocked';
   const SAVE_PHASE17_KEY = 'temporary-platforms-phase17-unlocked';
+  const SAVE_PHASE18_KEY = 'temporary-platforms-phase18-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -1249,6 +1251,63 @@
     { x: 7950, y: FLOOR_Y - 120, w: 42, h: 120, period: 2.8, phase: 1.6, active: true }
   ];
   const phase16Lava = { y: VIEW_H - 5, startY: VIEW_H - 5, minY: FLOOR_Y + 5, riseSpeed: 3.8 };
+  const phase17Ground = [
+    { x: 0, w: 650 }, { x: 900, w: 1740 }, { x: 2860, w: 1740 },
+    { x: 4820, w: 1740 }, { x: 6780, w: 1740 }, { x: 8740, w: 520 }
+  ];
+  const phase17Platforms = [
+    { x: 600, y: 354, w: 78, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 740, y: 316, w: 104, h: 17, moving: true, startX: 740, startY: 316, rangeX: 36, rangeY: 18, speed: 1.8, phase: .2 },
+    { x: 830, y: 360, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 1660, y: 354, w: 78, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 1810, y: 300, w: 96, h: 17, moving: true, startX: 1810, startY: 300, rangeX: 42, rangeY: 25, speed: 1.7, phase: 1.4 },
+    { x: 1900, y: 360, w: 72, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 2640, y: 354, w: 78, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 2800, y: 312, w: 100, h: 17, moving: true, startX: 2800, startY: 312, rangeX: 38, rangeY: 20, speed: 1.9, phase: 2.7 },
+    { x: 2885, y: 360, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 4600, y: 354, w: 78, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 4760, y: 300, w: 98, h: 17, moving: true, startX: 4760, startY: 300, rangeX: 42, rangeY: 24, speed: 1.8, phase: 3.4 },
+    { x: 4845, y: 360, w: 72, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 6560, y: 354, w: 78, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 6720, y: 312, w: 100, h: 17, moving: true, startX: 6720, startY: 312, rangeX: 40, rangeY: 20, speed: 2, phase: 4.5 },
+    { x: 6805, y: 360, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 8520, y: 354, w: 78, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 8680, y: 300, w: 100, h: 17, moving: true, startX: 8680, startY: 300, rangeX: 38, rangeY: 22, speed: 1.8, phase: 5.2 }
+  ];
+  const phase17Traps = [
+    { x: 1120, y: FLOOR_Y - 22, w: 78, h: 22 }, { x: 2260, y: FLOOR_Y - 22, w: 82, h: 22 },
+    { x: 3340, y: FLOOR_Y - 22, w: 78, h: 22 }, { x: 4420, y: FLOOR_Y - 22, w: 84, h: 22 },
+    { x: 5500, y: FLOOR_Y - 22, w: 78, h: 22 }, { x: 6580, y: FLOOR_Y - 22, w: 82, h: 22 },
+    { x: 7660, y: FLOOR_Y - 22, w: 78, h: 22 }, { x: 8740, y: FLOOR_Y - 22, w: 80, h: 22 }
+  ];
+  const phase17Coins = [
+    { x: 180, y: 390 }, { x: 620, y: 308 }, { x: 1030, y: 390 }, { x: 1600, y: 280 },
+    { x: 2140, y: 390 }, { x: 2680, y: 290 }, { x: 3220, y: 390 }, { x: 3760, y: 280 },
+    { x: 4300, y: 390 }, { x: 4840, y: 290 }, { x: 5380, y: 390 }, { x: 5920, y: 280 },
+    { x: 6460, y: 390 }, { x: 7000, y: 290 }, { x: 7540, y: 390 }, { x: 8080, y: 280 },
+    { x: 8640, y: 390 }
+  ].map(coin => ({ ...coin, collected: false, phase: Math.random() * Math.PI * 2 }));
+  const phase17FloatingObstacles = [
+    { startX: 670, x: 670, y: 274, startY: 274, w: 50, h: 40, range: 72, rangeY: 42, speed: 2.1, phase: .4, pattern: 'hover', floating: true },
+    { startX: 1390, x: 1390, y: 252, startY: 252, w: 52, h: 42, range: 64, rangeY: 48, speed: 2.4, phase: 1.3, pattern: 'zigzag', floating: true },
+    { startX: 2380, x: 2380, y: 275, startY: 275, w: 48, h: 40, range: 80, rangeY: 38, speed: 2.2, phase: 2.5, pattern: 'sweep', floating: true },
+    { startX: 3340, x: 3340, y: 245, startY: 245, w: 54, h: 44, range: 68, rangeY: 50, speed: 2.5, phase: 3.1, pattern: 'zigzag', floating: true },
+    { startX: 4340, x: 4340, y: 270, startY: 270, w: 50, h: 42, range: 76, rangeY: 42, speed: 2.3, phase: 4.3, pattern: 'hover', floating: true },
+    { startX: 5320, x: 5320, y: 246, startY: 246, w: 54, h: 44, range: 68, rangeY: 48, speed: 2.6, phase: 5.1, pattern: 'zigzag', floating: true },
+    { startX: 6300, x: 6300, y: 273, startY: 273, w: 50, h: 40, range: 80, rangeY: 40, speed: 2.4, phase: 1.8, pattern: 'sweep', floating: true },
+    { startX: 7280, x: 7280, y: 248, startY: 248, w: 54, h: 44, range: 70, rangeY: 48, speed: 2.7, phase: 2.9, pattern: 'zigzag', floating: true },
+    { startX: 8260, x: 8260, y: 270, startY: 270, w: 50, h: 42, range: 74, rangeY: 42, speed: 2.5, phase: 4.6, pattern: 'hover', floating: true }
+  ];
+  const phase17WindZones = [
+    { x: 420, y: 80, w: 470, h: 370, forceX: 620, forceY: -2200, label: 'TAILWIND', inside: false },
+    { x: 1510, y: 80, w: 450, h: 370, forceX: -820, forceY: 900, label: 'HEADWIND', inside: false },
+    { x: 2580, y: 80, w: 470, h: 370, forceX: 720, forceY: -2450, label: 'UPDRAFT', inside: false },
+    { x: 3660, y: 80, w: 450, h: 370, forceX: -850, forceY: -650, label: 'CROSSWIND', inside: false },
+    { x: 4740, y: 80, w: 470, h: 370, forceX: 760, forceY: 1100, label: 'GUST LANE', inside: false },
+    { x: 5820, y: 80, w: 450, h: 370, forceX: -850, forceY: -2500, label: 'UPDRAFT', inside: false },
+    { x: 6900, y: 80, w: 470, h: 370, forceX: 700, forceY: -2100, label: 'TAILWIND', inside: false },
+    { x: 7980, y: 80, w: 450, h: 370, forceX: -820, forceY: 900, label: 'HEADWIND', inside: false }
+  ];
 
   let activeGround = ground;
   let activePlatforms = platforms;
@@ -1263,6 +1322,7 @@
   let activeGravityZones = [];
   let activeFallingBlocks = [];
   let activeFireHazards = [];
+  let activeWindZones = [];
   let activeLava = null;
   let activeDoors = [];
   let activeKeys = [];
@@ -1299,6 +1359,7 @@
   let phase15Unlocked = localStorage.getItem(SAVE_PHASE15_KEY) === 'true';
   let phase16Unlocked = localStorage.getItem(SAVE_PHASE16_KEY) === 'true';
   let phase17Unlocked = localStorage.getItem(SAVE_PHASE17_KEY) === 'true';
+  let phase18Unlocked = localStorage.getItem(SAVE_PHASE18_KEY) === 'true';
 
   updatePhaseNavigation();
 
@@ -1330,6 +1391,7 @@
     phase14Button.hidden = !phase14Unlocked || currentPhase === 14;
     phase15Button.hidden = !phase15Unlocked || currentPhase === 15;
     phase16Button.hidden = !phase16Unlocked || currentPhase === 16;
+    phase17Button.hidden = !phase17Unlocked || currentPhase === 17;
     if (currentPhase === 1) {
       phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
     } else if (currentPhase === 2) {
@@ -1362,6 +1424,8 @@
       phaseLock.textContent = phase16Unlocked ? '🔓 PHASE 16 UNLOCKED' : '🔒 PHASE 16 LOCKED';
     } else if (currentPhase === 16) {
       phaseLock.textContent = phase17Unlocked ? '🔓 PHASE 17 UNLOCKED' : '🔒 PHASE 17 LOCKED';
+    } else if (currentPhase === 17) {
+      phaseLock.textContent = phase18Unlocked ? '🔓 PHASE 18 UNLOCKED' : '🔒 PHASE 18 LOCKED';
     }
   }
 
@@ -1422,7 +1486,7 @@
     } else {
       surface.source.used = true;
       surface.source.fade = .18;
-      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16) score += 25;
+      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17) score += 25;
     }
   }
 
@@ -1554,15 +1618,29 @@
       activeGround.some(section => section.slippery && player.x + PLAYER_W > section.x && player.x < section.x + section.w) ||
       activePlatforms.some(platform => platform.slippery && !platform.used && player.x + PLAYER_W > platform.x && player.x < platform.x + platform.w)
     );
-    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16) {
+    const inWindZone = currentPhase === 17 && activeWindZones.some(zone => overlaps(player, zone));
+    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17) {
       const desiredVelocity = direction * RUN_SPEED;
       const acceleration = currentPhase === 15
         ? (direction ? 1050 : (onSlipperyPath ? 115 : 2200))
-        : (direction ? 1850 : 2200);
+        : (currentPhase === 17 && inWindZone ? (direction ? 1400 : 950) : (direction ? 1850 : 2200));
       const velocityChange = Math.max(-acceleration * dt, Math.min(acceleration * dt, desiredVelocity - player.vx));
       player.vx += velocityChange;
     } else {
       player.vx = direction * RUN_SPEED;
+    }
+    for (const zone of activeWindZones) {
+      const inside = overlaps(player, zone);
+      if (inside) {
+        player.vx += zone.forceX * dt * 1.5;
+        player.vy += zone.forceY * dt;
+        if (!zone.inside) gameMessage.innerHTML = `<span class="message-dot"></span> ${zone.label} — the wind is pushing you!`;
+      }
+      zone.inside = inside;
+    }
+    if (currentPhase === 17) {
+      const windVelocityLimit = RUN_SPEED * 1.7;
+      player.vx = Math.max(-windVelocityLimit, Math.min(windVelocityLimit, player.vx));
     }
     if (direction) player.facing = direction;
     if (player.grounded && direction) player.walkTime += dt * 13;
@@ -1596,6 +1674,10 @@
     const previousBottom = player.y + PLAYER_H;
     player.vy += GRAVITY * gravityDirection * dt;
     player.y += player.vy * dt;
+    if (currentPhase === 17 && player.y < 8) {
+      player.y = 8;
+      player.vy = Math.max(0, player.vy);
+    }
     player.grounded = false;
 
     const surfaces = [
@@ -1844,7 +1926,7 @@
       completionCopy.textContent = 'You crossed the frozen course! Phase 16 is now unlocked.';
       phaseUnlockBadge.textContent = phase16Unlocked ? '🔓 Phase 16 unlocked!' : '🔓 Phase 16 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 15 complete — the ice has thawed!';
-    } else {
+    } else if (currentPhase === 16) {
       phase17Unlocked = localStorage.getItem(SAVE_PHASE17_KEY) !== 'true';
       localStorage.setItem(SAVE_PHASE17_KEY, 'true');
       completionEyebrow.textContent = 'FIRESTORM FRONTIER CONQUERED';
@@ -1852,6 +1934,14 @@
       completionCopy.textContent = 'You outran the rising lava and mastered the fire course! Phase 17 is now unlocked.';
       phaseUnlockBadge.textContent = phase17Unlocked ? '🔓 Phase 17 unlocked!' : '🔓 Phase 17 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 16 complete — the lava falls back!';
+    } else {
+      phase18Unlocked = localStorage.getItem(SAVE_PHASE18_KEY) !== 'true';
+      localStorage.setItem(SAVE_PHASE18_KEY, 'true');
+      completionEyebrow.textContent = 'WIND GAUNTLET CONQUERED';
+      completionTitle.textContent = 'Phase 17 complete!';
+      completionCopy.textContent = 'You mastered the gusts and crossed the skyway! Phase 18 is now unlocked.';
+      phaseUnlockBadge.textContent = phase18Unlocked ? '🔓 Phase 18 unlocked!' : '🔓 Phase 18 unlocked';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 17 complete — the skies are clear!';
     }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
@@ -1881,7 +1971,11 @@
 
   function drawBackground() {
     const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-    if (currentPhase === 16) {
+    if (currentPhase === 17) {
+      sky.addColorStop(0, '#07182c');
+      sky.addColorStop(.52, '#174867');
+      sky.addColorStop(1, '#a8e8e8');
+    } else if (currentPhase === 16) {
       sky.addColorStop(0, '#170817');
       sky.addColorStop(.52, '#71232b');
       sky.addColorStop(1, '#f17332');
@@ -2063,6 +2157,20 @@
       }
       ctx.restore();
     }
+    if (currentPhase === 17) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(190, 250, 255, .26)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 17; i++) {
+        const x = (i * 137 + now * (52 + i % 4 * 13)) % (VIEW_W + 100) - 50;
+        const y = 28 + (i * 67) % 380;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.bezierCurveTo(x + 24, y - 9, x + 48, y + 9, x + 72, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
     if (currentPhase === 13) {
       ctx.save();
       ctx.strokeStyle = 'rgba(86, 230, 255, .15)';
@@ -2099,11 +2207,11 @@
 
     ctx.save();
     const sunX = 770 - cameraX * .05;
-    ctx.fillStyle = currentPhase === 16 ? 'rgba(255, 100, 34, .27)' : (currentPhase === 15 ? 'rgba(198, 244, 255, .25)' : (currentPhase === 14 ? 'rgba(139, 158, 255, .19)' : (currentPhase === 13 ? 'rgba(176, 97, 255, .19)' : (currentPhase === 12 ? 'rgba(63, 247, 255, .17)' : (currentPhase === 11 ? 'rgba(218, 91, 255, .16)' : (currentPhase === 10 ? 'rgba(54, 241, 255, .13)' : 'rgba(255, 238, 162, .22)'))))));
+    ctx.fillStyle = currentPhase === 17 ? 'rgba(147, 239, 255, .23)' : (currentPhase === 16 ? 'rgba(255, 100, 34, .27)' : (currentPhase === 15 ? 'rgba(198, 244, 255, .25)' : (currentPhase === 14 ? 'rgba(139, 158, 255, .19)' : (currentPhase === 13 ? 'rgba(176, 97, 255, .19)' : (currentPhase === 12 ? 'rgba(63, 247, 255, .17)' : (currentPhase === 11 ? 'rgba(218, 91, 255, .16)' : (currentPhase === 10 ? 'rgba(54, 241, 255, .13)' : 'rgba(255, 238, 162, .22)')))))));
     ctx.beginPath(); ctx.arc(sunX, 100, 62, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = currentPhase === 16 ? '#ffc06a' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#a8c4ff' : (currentPhase === 13 ? '#c27bff' : (currentPhase === 12 ? '#65f5ff' : (currentPhase === 11 ? '#df76ff' : (currentPhase === 10 ? '#77f4ff' : '#ffe58d'))))));
+    ctx.fillStyle = currentPhase === 17 ? '#c5fbff' : (currentPhase === 16 ? '#ffc06a' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#a8c4ff' : (currentPhase === 13 ? '#c27bff' : (currentPhase === 12 ? '#65f5ff' : (currentPhase === 11 ? '#df76ff' : (currentPhase === 10 ? '#77f4ff' : '#ffe58d')))))));
     ctx.beginPath(); ctx.arc(sunX, 100, 37, 0, Math.PI * 2); ctx.fill();
-    if (currentPhase !== 10 && currentPhase !== 11 && currentPhase !== 12 && currentPhase !== 13 && currentPhase !== 14 && currentPhase !== 15 && currentPhase !== 16) {
+    if (currentPhase !== 10 && currentPhase !== 11 && currentPhase !== 12 && currentPhase !== 13 && currentPhase !== 14 && currentPhase !== 15 && currentPhase !== 16 && currentPhase !== 17) {
       drawCloud(165 - cameraX * .14 % 1100, 116, .8);
       drawCloud(520 - cameraX * .11 % 1250, 175, .58);
       drawCloud(925 - cameraX * .13 % 1400, 90, .72);
@@ -2114,9 +2222,9 @@
     ctx.translate(-(cameraX * .18 % 520), 0);
     for (let i = -1; i < 4; i++) {
       const x = i * 520;
-      ctx.fillStyle = currentPhase === 16 ? '#61252b' : (currentPhase === 15 ? '#214b6d' : (currentPhase === 14 ? '#203456' : (currentPhase === 13 ? '#282453' : (currentPhase === 12 ? '#123853' : (currentPhase === 11 ? '#1b2f58' : (currentPhase === 10 ? '#1a4260' : (currentPhase === 2 ? '#a79cdb' : (currentPhase === 6 ? '#579a9e' : (currentPhase === 7 ? '#bf78a9' : (currentPhase === 8 ? '#28678b' : (currentPhase === 9 ? '#61365f' : '#99d6d1')))))))))));
+      ctx.fillStyle = currentPhase === 17 ? '#28526b' : (currentPhase === 16 ? '#61252b' : (currentPhase === 15 ? '#214b6d' : (currentPhase === 14 ? '#203456' : (currentPhase === 13 ? '#282453' : (currentPhase === 12 ? '#123853' : (currentPhase === 11 ? '#1b2f58' : (currentPhase === 10 ? '#1a4260' : (currentPhase === 2 ? '#a79cdb' : (currentPhase === 6 ? '#579a9e' : (currentPhase === 7 ? '#bf78a9' : (currentPhase === 8 ? '#28678b' : (currentPhase === 9 ? '#61365f' : '#99d6d1'))))))))))));
       ctx.beginPath(); ctx.moveTo(x, 388); ctx.lineTo(x + 150, 200); ctx.lineTo(x + 310, 388); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = currentPhase === 16 ? '#a34032' : (currentPhase === 15 ? '#407594' : (currentPhase === 14 ? '#2d4b77' : (currentPhase === 13 ? '#42306c' : (currentPhase === 12 ? '#1c4f6a' : (currentPhase === 11 ? '#2b426c' : (currentPhase === 10 ? '#27627a' : (currentPhase === 2 ? '#c8a9d8' : (currentPhase === 6 ? '#78b7a5' : (currentPhase === 7 ? '#e8949d' : (currentPhase === 8 ? '#397b91' : (currentPhase === 9 ? '#853c73' : '#b6e4d7')))))))))));
+      ctx.fillStyle = currentPhase === 17 ? '#4b8797' : (currentPhase === 16 ? '#a34032' : (currentPhase === 15 ? '#407594' : (currentPhase === 14 ? '#2d4b77' : (currentPhase === 13 ? '#42306c' : (currentPhase === 12 ? '#1c4f6a' : (currentPhase === 11 ? '#2b426c' : (currentPhase === 10 ? '#27627a' : (currentPhase === 2 ? '#c8a9d8' : (currentPhase === 6 ? '#78b7a5' : (currentPhase === 7 ? '#e8949d' : (currentPhase === 8 ? '#397b91' : (currentPhase === 9 ? '#853c73' : '#b6e4d7'))))))))))));
       ctx.beginPath(); ctx.moveTo(x + 190, 388); ctx.lineTo(x + 385, 235); ctx.lineTo(x + 540, 388); ctx.closePath(); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.62)';
       ctx.beginPath(); ctx.moveTo(x + 150, 200); ctx.lineTo(x + 105, 258); ctx.lineTo(x + 171, 243); ctx.lineTo(x + 207, 269); ctx.closePath(); ctx.fill();
@@ -2127,25 +2235,25 @@
     ctx.translate(-(cameraX * .32 % 620), 0);
     for (let i = -1; i < 3; i++) {
       const x = i * 620;
-      ctx.fillStyle = currentPhase === 16 ? '#361b25' : (currentPhase === 15 ? '#173a58' : (currentPhase === 14 ? '#182644' : (currentPhase === 13 ? '#1b183c' : (currentPhase === 12 ? '#0b2442' : (currentPhase === 11 ? '#171c3a' : (currentPhase === 10 ? '#12314f' : (currentPhase === 2 ? '#c77fa8' : (currentPhase === 6 ? '#e19a68' : (currentPhase === 7 ? '#e3637f' : (currentPhase === 8 ? '#1b536f' : (currentPhase === 9 ? '#391e54' : '#77c9a9')))))))))));
+      ctx.fillStyle = currentPhase === 17 ? '#19384f' : (currentPhase === 16 ? '#361b25' : (currentPhase === 15 ? '#173a58' : (currentPhase === 14 ? '#182644' : (currentPhase === 13 ? '#1b183c' : (currentPhase === 12 ? '#0b2442' : (currentPhase === 11 ? '#171c3a' : (currentPhase === 10 ? '#12314f' : (currentPhase === 2 ? '#c77fa8' : (currentPhase === 6 ? '#e19a68' : (currentPhase === 7 ? '#e3637f' : (currentPhase === 8 ? '#1b536f' : (currentPhase === 9 ? '#391e54' : '#77c9a9'))))))))))));
       ctx.beginPath(); ctx.moveTo(x, 450); ctx.quadraticCurveTo(x + 170, 335, x + 330, 430); ctx.quadraticCurveTo(x + 475, 500, x + 630, 400); ctx.lineTo(x + 630, 480); ctx.lineTo(x, 480); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
 
-    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16) {
+    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17) {
       ctx.save();
-      ctx.translate(-(cameraX * (currentPhase === 16 ? .35 : (currentPhase === 15 ? .34 : (currentPhase === 14 ? .32 : (currentPhase === 13 ? .3 : (currentPhase === 12 ? .28 : (currentPhase === 11 ? .24 : .2)))))) % 280), 0);
+      ctx.translate(-(cameraX * (currentPhase === 17 ? .36 : (currentPhase === 16 ? .35 : (currentPhase === 15 ? .34 : (currentPhase === 14 ? .32 : (currentPhase === 13 ? .3 : (currentPhase === 12 ? .28 : (currentPhase === 11 ? .24 : .2))))))) % 280), 0);
       for (let i = -1; i < 6; i++) {
         const x = i * 280;
-        ctx.fillStyle = currentPhase === 16 ? (i % 2 ? '#44212a' : '#5e272b') : (currentPhase === 15 ? (i % 2 ? '#214c6d' : '#2c5e7d') : (currentPhase === 14 ? (i % 2 ? '#1c3150' : '#29325d') : (currentPhase === 13 ? (i % 2 ? '#221b48' : '#302057') : (currentPhase === 12 ? (i % 2 ? '#103a55' : '#16445d') : (currentPhase === 11 ? (i % 2 ? '#1c2045' : '#28204e') : (i % 2 ? '#132849' : '#182f52'))))));
+        ctx.fillStyle = currentPhase === 17 ? (i % 2 ? '#1c3e55' : '#285671') : (currentPhase === 16 ? (i % 2 ? '#44212a' : '#5e272b') : (currentPhase === 15 ? (i % 2 ? '#214c6d' : '#2c5e7d') : (currentPhase === 14 ? (i % 2 ? '#1c3150' : '#29325d') : (currentPhase === 13 ? (i % 2 ? '#221b48' : '#302057') : (currentPhase === 12 ? (i % 2 ? '#103a55' : '#16445d') : (currentPhase === 11 ? (i % 2 ? '#1c2045' : '#28204e') : (i % 2 ? '#132849' : '#182f52')))))));
         ctx.fillRect(x, 188 + (i % 3) * 28, 194, 240);
-        ctx.fillStyle = currentPhase === 16 ? 'rgba(255, 177, 80, .72)' : (currentPhase === 15 ? 'rgba(220, 248, 255, .72)' : (currentPhase === 14 ? 'rgba(145, 210, 255, .55)' : (currentPhase === 13 ? 'rgba(192, 112, 255, .58)' : (currentPhase === 12 ? 'rgba(67, 242, 255, .58)' : (currentPhase === 11 ? 'rgba(196, 103, 255, .5)' : 'rgba(62, 223, 239, .48)')))));
+        ctx.fillStyle = currentPhase === 17 ? 'rgba(190, 247, 255, .72)' : (currentPhase === 16 ? 'rgba(255, 177, 80, .72)' : (currentPhase === 15 ? 'rgba(220, 248, 255, .72)' : (currentPhase === 14 ? 'rgba(145, 210, 255, .55)' : (currentPhase === 13 ? 'rgba(192, 112, 255, .58)' : (currentPhase === 12 ? 'rgba(67, 242, 255, .58)' : (currentPhase === 11 ? 'rgba(196, 103, 255, .5)' : 'rgba(62, 223, 239, .48)'))))));
         for (let wx = x + 17; wx < x + 182; wx += 31) {
           for (let wy = 206 + (i % 3) * 28; wy < 390; wy += 31) {
             if ((Math.floor(wx / 31) + Math.floor(wy / 31) + i) % 3 !== 0) ctx.fillRect(wx, wy, 8, 12);
           }
         }
-        ctx.fillStyle = currentPhase === 16 ? '#ff642d' : (currentPhase === 15 ? '#c7efff' : (currentPhase === 14 ? '#8bbdff' : (currentPhase === 13 ? '#c16aff' : (currentPhase === 12 ? '#42f7ff' : (currentPhase === 11 ? '#d34cff' : '#24d8e8')))));
+        ctx.fillStyle = currentPhase === 17 ? '#8ceaff' : (currentPhase === 16 ? '#ff642d' : (currentPhase === 15 ? '#c7efff' : (currentPhase === 14 ? '#8bbdff' : (currentPhase === 13 ? '#c16aff' : (currentPhase === 12 ? '#42f7ff' : (currentPhase === 11 ? '#d34cff' : '#24d8e8'))))));
         ctx.fillRect(x + 24, 188 + (i % 3) * 28, 4, 240);
       }
       ctx.restore();
@@ -2174,6 +2282,7 @@
       ctx.fillText(zone.label, x + zone.w / 2, zone.y + 18);
       ctx.restore();
     }
+    for (const zone of activeWindZones) drawWindZone(zone);
     for (const ceiling of activeCeilings) {
       const x = ceiling.x - cameraX;
       if (x + ceiling.w < -5 || x > VIEW_W + 5) continue;
@@ -2193,11 +2302,11 @@
     for (const section of activeGround) {
       const x = section.x - cameraX;
       if (x + section.w < -10 || x > VIEW_W + 10) continue;
-      ctx.fillStyle = currentPhase === 16 ? '#321921' : (currentPhase === 15 ? '#163c5b' : (currentPhase === 14 ? '#142747' : (currentPhase === 13 ? '#181638' : (currentPhase === 12 ? '#0d1b3d' : (currentPhase === 11 ? '#17172f' : (currentPhase === 10 ? '#111d3a' : (challenge ? '#805170' : (currentPhase === 9 ? '#321b43' : (currentPhase === 8 ? '#102d48' : (currentPhase === 7 ? '#493d68' : (currentPhase === 6 ? '#375e5b' : '#8b5a47')))))))))));
+      ctx.fillStyle = currentPhase === 17 ? '#173a50' : (currentPhase === 16 ? '#321921' : (currentPhase === 15 ? '#163c5b' : (currentPhase === 14 ? '#142747' : (currentPhase === 13 ? '#181638' : (currentPhase === 12 ? '#0d1b3d' : (currentPhase === 11 ? '#17172f' : (currentPhase === 10 ? '#111d3a' : (challenge ? '#805170' : (currentPhase === 9 ? '#321b43' : (currentPhase === 8 ? '#102d48' : (currentPhase === 7 ? '#493d68' : (currentPhase === 6 ? '#375e5b' : '#8b5a47'))))))))))));
       ctx.fillRect(x, FLOOR_Y, section.w, VIEW_H - FLOOR_Y);
-      ctx.fillStyle = currentPhase === 16 ? '#f35626' : (currentPhase === 15 ? '#80d8f3' : (currentPhase === 14 ? '#6aaeff' : (currentPhase === 13 ? '#9a52f0' : (currentPhase === 12 ? '#26dff2' : (currentPhase === 11 ? '#c548ed' : (currentPhase === 10 ? '#1ee5ee' : (challenge ? '#e8799a' : (currentPhase === 9 ? '#ff357d' : (currentPhase === 8 ? '#3de3ee' : (currentPhase === 7 ? '#ff8b67' : (currentPhase === 6 ? '#8bd3a8' : '#5ab777')))))))))));
+      ctx.fillStyle = currentPhase === 17 ? '#38c4df' : (currentPhase === 16 ? '#f35626' : (currentPhase === 15 ? '#80d8f3' : (currentPhase === 14 ? '#6aaeff' : (currentPhase === 13 ? '#9a52f0' : (currentPhase === 12 ? '#26dff2' : (currentPhase === 11 ? '#c548ed' : (currentPhase === 10 ? '#1ee5ee' : (challenge ? '#e8799a' : (currentPhase === 9 ? '#ff357d' : (currentPhase === 8 ? '#3de3ee' : (currentPhase === 7 ? '#ff8b67' : (currentPhase === 6 ? '#8bd3a8' : '#5ab777'))))))))))));
       ctx.fillRect(x, FLOOR_Y, section.w, 12);
-      ctx.fillStyle = currentPhase === 16 ? '#ffc15a' : (currentPhase === 15 ? '#e9fbff' : (currentPhase === 14 ? '#c3e3ff' : (currentPhase === 13 ? '#e2c2ff' : (currentPhase === 12 ? '#a8fbff' : (currentPhase === 11 ? '#f5bcff' : (currentPhase === 10 ? '#a1ffff' : (challenge ? '#ffb17c' : (currentPhase === 9 ? '#ffb3da' : (currentPhase === 8 ? '#a3f7ff' : (currentPhase === 7 ? '#ffc857' : (currentPhase === 6 ? '#c9f0a8' : '#7ce093')))))))))));
+      ctx.fillStyle = currentPhase === 17 ? '#d5fbff' : (currentPhase === 16 ? '#ffc15a' : (currentPhase === 15 ? '#e9fbff' : (currentPhase === 14 ? '#c3e3ff' : (currentPhase === 13 ? '#e2c2ff' : (currentPhase === 12 ? '#a8fbff' : (currentPhase === 11 ? '#f5bcff' : (currentPhase === 10 ? '#a1ffff' : (challenge ? '#ffb17c' : (currentPhase === 9 ? '#ffb3da' : (currentPhase === 8 ? '#a3f7ff' : (currentPhase === 7 ? '#ffc857' : (currentPhase === 6 ? '#c9f0a8' : '#7ce093'))))))))))));
       ctx.fillRect(x, FLOOR_Y, section.w, 4);
       for (let tx = Math.ceil(section.x / 34) * 34; tx < section.x + section.w; tx += 34) {
         ctx.fillStyle = ((tx / 34) | 0) % 2 ? 'rgba(255,223,151,.15)' : (challenge ? 'rgba(64,39,75,.18)' : 'rgba(37,76,71,.13)');
@@ -2219,15 +2328,15 @@
       if (x + platform.w < -5 || x > VIEW_W + 5) continue;
       if (platform.used && platform.fade <= 0) continue;
       ctx.save();
-      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16;
+      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17;
       if (platform.used) ctx.globalAlpha = Math.min(1, platform.fade / (platform.disappearAfterLanding ? .24 : .18));
       if (platform.collapseTimer != null && platform.collapseTimer < .24 && Math.floor(now * 18) % 2 === 0) ctx.globalAlpha = .42;
-      ctx.shadowColor = neonLevel && platform.moving ? (currentPhase === 16 ? '#ff642d' : (currentPhase === 9 ? '#ff4b9b' : '#49f4ff')) : 'transparent';
+      ctx.shadowColor = neonLevel && platform.moving ? (currentPhase === 17 ? '#85f4ff' : (currentPhase === 16 ? '#ff642d' : (currentPhase === 9 ? '#ff4b9b' : '#49f4ff'))) : 'transparent';
       ctx.shadowBlur = neonLevel && platform.moving ? 14 : 0;
       roundRect(x, platform.y, platform.w, platform.h, 7);
-      ctx.fillStyle = platform.temporary ? (platform.used ? '#fff1be' : (currentPhase === 16 ? '#f76a30' : (currentPhase === 15 ? '#8bdff5' : (currentPhase === 14 ? '#91bdff' : (currentPhase === 13 ? '#a66bff' : (currentPhase === 12 ? '#45e8f4' : (currentPhase === 11 ? '#c577f5' : (currentPhase === 9 ? '#ff64a5' : (currentPhase === 10 ? '#54e8ff' : (neonLevel ? '#fa70bb' : (disappearing ? '#65d6c4' : '#ef7e8d'))))))))))) : (neonLevel ? (platform.moving ? (currentPhase === 16 ? '#ffad3d' : (currentPhase === 9 ? '#ff3d8b' : '#43dce8')) : (currentPhase === 16 ? '#cc4026' : (currentPhase === 9 ? '#9a56ee' : '#5d78ed'))) : (challenge ? '#d68cd0' : '#eaa15f')); ctx.fill();
+      ctx.fillStyle = platform.temporary ? (platform.used ? '#fff1be' : (currentPhase === 17 ? '#65d7eb' : (currentPhase === 16 ? '#f76a30' : (currentPhase === 15 ? '#8bdff5' : (currentPhase === 14 ? '#91bdff' : (currentPhase === 13 ? '#a66bff' : (currentPhase === 12 ? '#45e8f4' : (currentPhase === 11 ? '#c577f5' : (currentPhase === 9 ? '#ff64a5' : (currentPhase === 10 ? '#54e8ff' : (neonLevel ? '#fa70bb' : (disappearing ? '#65d6c4' : '#ef7e8d')))))))))))) : (neonLevel ? (platform.moving ? (currentPhase === 17 ? '#42c9df' : (currentPhase === 16 ? '#ffad3d' : (currentPhase === 9 ? '#ff3d8b' : '#43dce8'))) : (currentPhase === 17 ? '#468ca6' : (currentPhase === 16 ? '#cc4026' : (currentPhase === 9 ? '#9a56ee' : '#5d78ed')))) : (challenge ? '#d68cd0' : '#eaa15f')); ctx.fill();
       roundRect(x, platform.y, platform.w, 8, 5);
-      ctx.fillStyle = platform.temporary ? (currentPhase === 16 ? '#ffd16e' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#d5e8ff' : (currentPhase === 13 ? '#e2c8ff' : (currentPhase === 12 ? '#c8ffff' : (currentPhase === 11 ? '#f3d0ff' : (currentPhase === 10 ? '#c2ffff' : (neonLevel ? '#ffd0f0' : (disappearing ? '#c9f0a8' : '#ffd07d'))))))))) : (neonLevel ? (currentPhase === 16 ? '#ffbd58' : (currentPhase === 9 ? '#ffc3df' : '#a9fbff')) : (challenge ? '#f3b3e1' : '#ffd083')); ctx.fill();
+      ctx.fillStyle = platform.temporary ? (currentPhase === 17 ? '#d9fcff' : (currentPhase === 16 ? '#ffd16e' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#d5e8ff' : (currentPhase === 13 ? '#e2c8ff' : (currentPhase === 12 ? '#c8ffff' : (currentPhase === 11 ? '#f3d0ff' : (currentPhase === 10 ? '#c2ffff' : (neonLevel ? '#ffd0f0' : (disappearing ? '#c9f0a8' : '#ffd07d')))))))))) : (neonLevel ? (currentPhase === 17 ? '#b9f5ff' : (currentPhase === 16 ? '#ffbd58' : (currentPhase === 9 ? '#ffc3df' : '#a9fbff'))) : (challenge ? '#f3b3e1' : '#ffd083')); ctx.fill();
       ctx.fillStyle = 'rgba(114,70,70,.28)';
       for (let px = x + 16; px < x + platform.w - 6; px += 24) ctx.fillRect(px, platform.y + 12, 9, 2);
       if (platform.temporary && !platform.used) {
@@ -2258,7 +2367,7 @@
       for (let i = 0; i < count; i++) {
         const sw = spike.w / count;
         ctx.beginPath(); ctx.moveTo(x + i * sw, FLOOR_Y); ctx.lineTo(x + (i + .5) * sw, spike.y); ctx.lineTo(x + (i + 1) * sw, FLOOR_Y); ctx.closePath();
-        ctx.fillStyle = currentPhase === 16 ? (i % 2 ? '#ffd05e' : '#ff5b24') : (currentPhase === 15 ? (i % 2 ? '#d9faff' : '#72c8f2') : (currentPhase === 14 ? (i % 2 ? '#ffb24d' : '#5beaff') : (currentPhase === 13 ? (i % 2 ? '#ff68c8' : '#a66bff') : (currentPhase === 12 ? (i % 2 ? '#6d7cff' : '#b044ff') : (currentPhase === 11 ? (i % 2 ? '#fa7aff' : '#cf43ef') : (currentPhase === 10 ? (i % 2 ? '#ff7d9d' : '#ff3e73') : (disappearing ? (i % 2 ? '#ff795e' : '#db3a34') : (i % 2 ? '#f07878' : '#e65f76')))))))); ctx.fill();
+        ctx.fillStyle = currentPhase === 17 ? (i % 2 ? '#abf7ff' : '#3aaac4') : (currentPhase === 16 ? (i % 2 ? '#ffd05e' : '#ff5b24') : (currentPhase === 15 ? (i % 2 ? '#d9faff' : '#72c8f2') : (currentPhase === 14 ? (i % 2 ? '#ffb24d' : '#5beaff') : (currentPhase === 13 ? (i % 2 ? '#ff68c8' : '#a66bff') : (currentPhase === 12 ? (i % 2 ? '#6d7cff' : '#b044ff') : (currentPhase === 11 ? (i % 2 ? '#fa7aff' : '#cf43ef') : (currentPhase === 10 ? (i % 2 ? '#ff7d9d' : '#ff3e73') : (disappearing ? (i % 2 ? '#ff795e' : '#db3a34') : (i % 2 ? '#f07878' : '#e65f76'))))))))); ctx.fill();
         ctx.strokeStyle = disappearing ? 'rgba(115,38,43,.55)' : 'rgba(133,55,79,.45)'; ctx.lineWidth = 1; ctx.stroke();
       }
     }
@@ -2326,6 +2435,45 @@
     ctx.restore();
   }
 
+  function drawWindZone(zone) {
+    const x = zone.x - cameraX;
+    if (x + zone.w < 0 || x > VIEW_W) return;
+    const color = zone.forceX < 0 ? '#b7f7ff' : '#58d8f0';
+    ctx.save();
+    ctx.fillStyle = 'rgba(63, 201, 231, .1)';
+    ctx.fillRect(x, zone.y, zone.w, zone.h);
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = .55 + Math.sin(now * 3 + zone.x) * .16;
+    ctx.setLineDash([8, 8]);
+    ctx.strokeRect(x + 2, zone.y + 2, zone.w - 4, zone.h - 4);
+    ctx.setLineDash([]);
+    ctx.globalAlpha = .82;
+    ctx.lineWidth = 2;
+    const horizontalDirection = Math.sign(zone.forceX);
+    const verticalDirection = Math.sign(zone.forceY);
+    for (let i = 0; i < 4; i++) {
+      const span = zone.w - 70;
+      const drift = (now * 95 + i * 117) % span;
+      const startX = x + (horizontalDirection > 0 ? drift + 18 : zone.w - drift - 18);
+      const startY = zone.y + 88 + i * 72 + Math.sin(now * 2 + i) * 8;
+      const endX = startX + horizontalDirection * 42;
+      const endY = startY + (Math.abs(zone.forceY) > 500 ? verticalDirection * 24 : 0);
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX, endY);
+      ctx.lineTo(endX - horizontalDirection * 9, endY - (verticalDirection || 1) * 5);
+      ctx.moveTo(endX, endY);
+      ctx.lineTo(endX - horizontalDirection * 9, endY + (verticalDirection || 1) * 5);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#d8fbff';
+    ctx.font = '800 9px "DM Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(zone.label, x + zone.w / 2, zone.y + 18);
+    ctx.restore();
+  }
+
   function drawFireHazard(hazard) {
     const x = hazard.x - cameraX;
     if (x + hazard.w < -10 || x > VIEW_W + 10) return;
@@ -2358,6 +2506,38 @@
     const x = obstacle.x - cameraX;
     if (x + obstacle.w < -10 || x > VIEW_W + 10) return;
     const bob = Math.sin(now * 10 + obstacle.phase) * 2;
+    if (obstacle.floating) {
+      ctx.save();
+      ctx.translate(x + obstacle.w / 2, obstacle.y + obstacle.h / 2 + bob);
+      ctx.rotate(Math.sin(now * .8 + obstacle.phase) * .08);
+      ctx.shadowColor = '#79e7ff';
+      ctx.shadowBlur = 16;
+      const stone = ctx.createLinearGradient(-obstacle.w / 2, -obstacle.h / 2, obstacle.w / 2, obstacle.h / 2);
+      stone.addColorStop(0, '#d6fcff');
+      stone.addColorStop(.48, '#68c7dc');
+      stone.addColorStop(1, '#34748e');
+      ctx.fillStyle = stone;
+      ctx.beginPath();
+      ctx.moveTo(-obstacle.w * .48, -obstacle.h * .12);
+      ctx.lineTo(-obstacle.w * .27, -obstacle.h * .48);
+      ctx.lineTo(obstacle.w * .18, -obstacle.h * .38);
+      ctx.lineTo(obstacle.w * .48, -obstacle.h * .06);
+      ctx.lineTo(obstacle.w * .31, obstacle.h * .4);
+      ctx.lineTo(-obstacle.w * .22, obstacle.h * .48);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(224, 253, 255, .9)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(241, 255, 255, .85)';
+      ctx.beginPath();
+      ctx.arc(-obstacle.w * .2, -obstacle.h * .12, 3, 0, Math.PI * 2);
+      ctx.arc(obstacle.w * .21, obstacle.h * .14, 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
     if (obstacle.fire) {
       const flicker = Math.sin(now * 16 + obstacle.phase) * 3;
       const fire = ctx.createRadialGradient(x + obstacle.w / 2, obstacle.y + obstacle.h / 2, 2, x + obstacle.w / 2, obstacle.y + obstacle.h / 2, obstacle.w * .7);
@@ -2739,7 +2919,7 @@
     if (x < -50 || x > VIEW_W + 50) return;
     const finalFlag = currentPhase === 7;
     const levelTwoFlag = currentPhase >= 8 && currentPhase <= 15;
-    const levelThreeFlag = currentPhase === 16;
+    const levelThreeFlag = currentPhase === 16 || currentPhase === 17;
     const laserFlag = currentPhase === 9;
     const phaseTenFlag = currentPhase === 10;
     const phaseElevenFlag = currentPhase === 11;
@@ -2748,11 +2928,12 @@
     const phaseFourteenFlag = currentPhase === 14;
     const phaseFifteenFlag = currentPhase === 15;
     const phaseSixteenFlag = currentPhase === 16;
-    ctx.fillStyle = phaseSixteenFlag ? '#ffe0a0' : (phaseFifteenFlag ? '#e9fbff' : (phaseFourteenFlag ? '#bddfff' : (phaseThirteenFlag ? '#e5c5ff' : (phaseTwelveFlag ? '#a8fbff' : (laserFlag ? '#fff2fa' : (phaseElevenFlag ? '#f3c4ff' : (phaseTenFlag ? '#a1ffff' : (levelTwoFlag ? '#c4fbff' : (finalFlag ? '#fff8d6' : '#fff4d5'))))))))); ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
-    ctx.fillStyle = phaseSixteenFlag ? '#f65b2b' : (phaseFifteenFlag ? '#75cce8' : (phaseFourteenFlag ? '#72aaff' : (phaseThirteenFlag ? '#ad64ff' : (phaseTwelveFlag ? '#26dff2' : (laserFlag ? '#ff4b9b' : (phaseElevenFlag ? '#d34cff' : (phaseTenFlag ? '#54e8ff' : (levelTwoFlag ? '#52f0e2' : (finalFlag ? '#ffe066' : '#5e72c8'))))))))); ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
-    ctx.fillStyle = phaseSixteenFlag ? '#ffbd4b' : (phaseFifteenFlag ? '#c7efff' : (phaseFourteenFlag ? '#ad7aff' : (phaseThirteenFlag ? '#46e7ff' : (phaseTwelveFlag ? '#657aff' : (laserFlag ? '#ff2d79' : (phaseElevenFlag ? '#8e4de4' : (phaseTenFlag ? '#9567ff' : (levelTwoFlag ? '#5479ff' : (finalFlag ? '#39d6c0' : '#ff6f80')))))))));
+    const phaseSeventeenFlag = currentPhase === 17;
+    ctx.fillStyle = phaseSeventeenFlag ? '#e9fcff' : (phaseSixteenFlag ? '#ffe0a0' : (phaseFifteenFlag ? '#e9fbff' : (phaseFourteenFlag ? '#bddfff' : (phaseThirteenFlag ? '#e5c5ff' : (phaseTwelveFlag ? '#a8fbff' : (laserFlag ? '#fff2fa' : (phaseElevenFlag ? '#f3c4ff' : (phaseTenFlag ? '#a1ffff' : (levelTwoFlag ? '#c4fbff' : (finalFlag ? '#fff8d6' : '#fff4d5')))))))))); ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
+    ctx.fillStyle = phaseSeventeenFlag ? '#42cce3' : (phaseSixteenFlag ? '#f65b2b' : (phaseFifteenFlag ? '#75cce8' : (phaseFourteenFlag ? '#72aaff' : (phaseThirteenFlag ? '#ad64ff' : (phaseTwelveFlag ? '#26dff2' : (laserFlag ? '#ff4b9b' : (phaseElevenFlag ? '#d34cff' : (phaseTenFlag ? '#54e8ff' : (levelTwoFlag ? '#52f0e2' : (finalFlag ? '#ffe066' : '#5e72c8')))))))))); ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
+    ctx.fillStyle = phaseSeventeenFlag ? '#b7f7ff' : (phaseSixteenFlag ? '#ffbd4b' : (phaseFifteenFlag ? '#c7efff' : (phaseFourteenFlag ? '#ad7aff' : (phaseThirteenFlag ? '#46e7ff' : (phaseTwelveFlag ? '#657aff' : (laserFlag ? '#ff2d79' : (phaseElevenFlag ? '#8e4de4' : (phaseTenFlag ? '#9567ff' : (levelTwoFlag ? '#5479ff' : (finalFlag ? '#39d6c0' : '#ff6f80'))))))))));
     ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag || levelThreeFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
-    const flagLabel = phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
+    const flagLabel = phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
     ctx.fillStyle = '#fff'; ctx.font = '800 10px "DM Sans", sans-serif'; ctx.fillText(flagLabel, x + 12, FLOOR_Y - 108);
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.beginPath(); ctx.ellipse(x + 2, FLOOR_Y + 2, 25, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
@@ -2852,6 +3033,7 @@
     for (const hazard of activeFireHazards) {
       hazard.active = Math.sin((now / hazard.period) * Math.PI * 2 + hazard.phase) > -.22;
     }
+    for (const zone of activeWindZones) zone.inside = false;
     for (const laser of activeLasers) {
       laser.x = laser.startX;
       laser.y = laser.startY;
@@ -2886,6 +3068,7 @@
     if (phase === 14 && !phase14Unlocked) return;
     if (phase === 15 && !phase15Unlocked) return;
     if (phase === 16 && !phase16Unlocked) return;
+    if (phase === 17 && !phase17Unlocked) return;
     currentPhase = phase;
     gravityDirection = 1;
     activeLasers = [];
@@ -2895,6 +3078,7 @@
     activeGravityZones = [];
     activeFallingBlocks = [];
     activeFireHazards = [];
+    activeWindZones = [];
     activeLava = null;
     activeDoors = [];
     activeKeys = [];
@@ -3165,6 +3349,24 @@
       gameSubtitle.textContent = 'Keep moving as the lava rises, time your jumps past fire vents, and cross the narrow moving bridges.';
       canvas.setAttribute('aria-label', 'Level 3 Phase 16 fire and lava platform challenge. Avoid rising lava, timed fire vents, moving fire hazards, and floor traps. Temporary platforms disappear after one landing. Use left and right arrows or A and D to move. Press Space or W to jump.');
       document.getElementById('game').setAttribute('aria-label', 'Level 3 Phase 16 rising lava challenge');
+    } else if (phase === 17) {
+      WORLD_W = 9260;
+      FINISH_X = 9080;
+      activeGround = phase17Ground;
+      activePlatforms = phase17Platforms;
+      activeCrates = [];
+      activeSpikes = phase17Traps;
+      activeCoins = phase17Coins;
+      activeMovingObstacles = phase17FloatingObstacles;
+      activeWindZones = phase17WindZones;
+      activeCheckpoints = [1000, 2080, 3160, 4240, 5320, 6400, 7480, 8560];
+      phaseLabel.textContent = 'LEVEL 3 · PHASE 17';
+      phaseName.textContent = 'WIND GAUNTLET';
+      gameEyebrow.textContent = 'UPDRAFTS INCOMING';
+      gameTitle.innerHTML = 'Skybound <span aria-hidden="true">〰</span>';
+      gameSubtitle.textContent = 'Read the gusts, ride the updrafts, and keep your footing on narrow moving platforms.';
+      canvas.setAttribute('aria-label', 'Level 3 Phase 17 wind platform challenge. Strong wind zones push the player horizontally and vertically. Avoid floating obstacles and floor traps, and cross gaps using temporary and moving platforms. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Level 3 Phase 17 wind challenge');
     } else {
       WORLD_W = 4700;
       FINISH_X = 4480;
@@ -3206,6 +3408,7 @@
   phase14Button.addEventListener('click', () => selectPhase(14));
   phase15Button.addEventListener('click', () => selectPhase(15));
   phase16Button.addEventListener('click', () => selectPhase(16));
+  phase17Button.addEventListener('click', () => selectPhase(17));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
