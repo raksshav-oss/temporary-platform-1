@@ -40,6 +40,7 @@
   const phase17Button = document.getElementById('phase17Button');
   const phase18Button = document.getElementById('phase18Button');
   const phase19Button = document.getElementById('phase19Button');
+  const phase20Button = document.getElementById('phase20Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
@@ -71,6 +72,7 @@
   const SAVE_PHASE18_KEY = 'temporary-platforms-phase18-unlocked';
   const SAVE_PHASE19_KEY = 'temporary-platforms-phase19-unlocked';
   const SAVE_PHASE20_KEY = 'temporary-platforms-phase20-unlocked';
+  const SAVE_PHASE21_KEY = 'temporary-platforms-phase21-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -1448,6 +1450,81 @@
     { startX: 8340, x: 8340, y: 348, startY: 348, w: 52, h: 34, range: 72, rangeY: 20, speed: 2.8, phase: 2.7, pattern: 'sweep', shadow: true },
     { startX: 8920, x: 8920, y: 282, startY: 282, w: 48, h: 36, range: 46, rangeY: 28, speed: 2.5, phase: 4.7, pattern: 'hover', shadow: true }
   ];
+  const phase20Ground = [
+    { x: 0, w: 680 }, { x: 860, w: 1040 }, { x: 2080, w: 1040 },
+    { x: 3300, w: 1040 }, { x: 4520, w: 1040 }, { x: 5740, w: 1040 },
+    { x: 6960, w: 1040 }, { x: 8180, w: 1040 }, { x: 9400, w: 600 }
+  ];
+  const phase20Platforms = [
+    { x: 665, y: 350, w: 88, h: 16, magnetPolarity: 'attract', magnetRange: 220, magnetStrength: 1850 },
+    { x: 770, y: 292, w: 96, h: 17, moving: true, startX: 770, startY: 292, rangeX: 34, rangeY: 20, speed: 1.7, phase: .4, magnetPolarity: 'repel', magnetRange: 185, magnetStrength: 2350 },
+    { x: 840, y: 358, w: 82, h: 15, temporary: true, used: false, fade: 0, magnetPolarity: 'attract', magnetRange: 175, magnetStrength: 1650 },
+    { x: 1080, y: 340, w: 98, h: 16, magnetPolarity: 'attract', magnetRange: 210, magnetStrength: 1800 },
+    { x: 1410, y: 282, w: 92, h: 17, moving: true, startX: 1410, startY: 282, rangeX: 46, rangeY: 25, speed: 1.6, phase: 1.3, magnetPolarity: 'repel', magnetRange: 180, magnetStrength: 2300 },
+    { x: 1640, y: 352, w: 86, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 1885, y: 350, w: 88, h: 16, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { x: 1990, y: 296, w: 96, h: 17, moving: true, startX: 1990, startY: 296, rangeX: 32, rangeY: 20, speed: 1.8, phase: 2.2, magnetPolarity: 'attract', magnetRange: 210, magnetStrength: 1850 },
+    { x: 2060, y: 358, w: 82, h: 15, temporary: true, used: false, fade: 0, magnetPolarity: 'repel', magnetRange: 175, magnetStrength: 2200 },
+    { x: 2300, y: 338, w: 98, h: 16, magnetPolarity: 'attract', magnetRange: 210, magnetStrength: 1750 },
+    { x: 2630, y: 280, w: 92, h: 17, moving: true, startX: 2630, startY: 280, rangeX: 48, rangeY: 26, speed: 1.7, phase: 3.1, magnetPolarity: 'repel', magnetRange: 180, magnetStrength: 2350 },
+    { x: 2860, y: 350, w: 86, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 3105, y: 352, w: 88, h: 16, magnetPolarity: 'attract', magnetRange: 210, magnetStrength: 1850 },
+    { x: 3210, y: 298, w: 96, h: 17, moving: true, startX: 3210, startY: 298, rangeX: 34, rangeY: 22, speed: 1.9, phase: 4.1, magnetPolarity: 'repel', magnetRange: 180, magnetStrength: 2350 },
+    { x: 3280, y: 360, w: 82, h: 15, temporary: true, used: false, fade: 0, magnetPolarity: 'attract', magnetRange: 175, magnetStrength: 1650 },
+    { x: 3520, y: 340, w: 98, h: 16, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { x: 3850, y: 278, w: 92, h: 17, moving: true, startX: 3850, startY: 278, rangeX: 48, rangeY: 26, speed: 1.7, phase: 5, magnetPolarity: 'attract', magnetRange: 205, magnetStrength: 1800 },
+    { x: 4080, y: 350, w: 86, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 4325, y: 348, w: 88, h: 16, magnetPolarity: 'attract', magnetRange: 210, magnetStrength: 1850 },
+    { x: 4430, y: 294, w: 96, h: 17, moving: true, startX: 4430, startY: 294, rangeX: 34, rangeY: 20, speed: 1.8, phase: .9, magnetPolarity: 'repel', magnetRange: 180, magnetStrength: 2350 },
+    { x: 4500, y: 358, w: 82, h: 15, temporary: true, used: false, fade: 0, magnetPolarity: 'attract', magnetRange: 175, magnetStrength: 1650 },
+    { x: 4740, y: 338, w: 98, h: 16, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { x: 5070, y: 276, w: 92, h: 17, moving: true, startX: 5070, startY: 276, rangeX: 48, rangeY: 26, speed: 1.7, phase: 2.9, magnetPolarity: 'attract', magnetRange: 205, magnetStrength: 1800 },
+    { x: 5300, y: 348, w: 86, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 5545, y: 350, w: 88, h: 16, magnetPolarity: 'attract', magnetRange: 210, magnetStrength: 1850 },
+    { x: 5650, y: 296, w: 96, h: 17, moving: true, startX: 5650, startY: 296, rangeX: 34, rangeY: 22, speed: 1.9, phase: 3.9, magnetPolarity: 'repel', magnetRange: 180, magnetStrength: 2350 },
+    { x: 5720, y: 360, w: 82, h: 15, temporary: true, used: false, fade: 0, magnetPolarity: 'attract', magnetRange: 175, magnetStrength: 1650 },
+    { x: 5960, y: 340, w: 98, h: 16, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { x: 6290, y: 278, w: 92, h: 17, moving: true, startX: 6290, startY: 278, rangeX: 48, rangeY: 26, speed: 1.7, phase: 4.7, magnetPolarity: 'attract', magnetRange: 205, magnetStrength: 1800 },
+    { x: 6520, y: 350, w: 86, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 6765, y: 352, w: 88, h: 16, magnetPolarity: 'attract', magnetRange: 210, magnetStrength: 1850 },
+    { x: 6870, y: 298, w: 96, h: 17, moving: true, startX: 6870, startY: 298, rangeX: 34, rangeY: 20, speed: 1.8, phase: 1.6, magnetPolarity: 'repel', magnetRange: 180, magnetStrength: 2350 },
+    { x: 6940, y: 360, w: 82, h: 15, temporary: true, used: false, fade: 0, magnetPolarity: 'attract', magnetRange: 175, magnetStrength: 1650 },
+    { x: 7180, y: 340, w: 98, h: 16, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { x: 7510, y: 278, w: 92, h: 17, moving: true, startX: 7510, startY: 278, rangeX: 48, rangeY: 26, speed: 1.7, phase: 3.5, magnetPolarity: 'attract', magnetRange: 205, magnetStrength: 1800 },
+    { x: 7740, y: 350, w: 86, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 7985, y: 348, w: 88, h: 16, magnetPolarity: 'attract', magnetRange: 210, magnetStrength: 1850 },
+    { x: 8090, y: 294, w: 96, h: 17, moving: true, startX: 8090, startY: 294, rangeX: 34, rangeY: 22, speed: 1.9, phase: .8, magnetPolarity: 'repel', magnetRange: 180, magnetStrength: 2350 },
+    { x: 8160, y: 358, w: 82, h: 15, temporary: true, used: false, fade: 0, magnetPolarity: 'attract', magnetRange: 175, magnetStrength: 1650 },
+    { x: 8400, y: 338, w: 98, h: 16, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { x: 8730, y: 276, w: 92, h: 17, moving: true, startX: 8730, startY: 276, rangeX: 48, rangeY: 26, speed: 1.7, phase: 2.5, magnetPolarity: 'attract', magnetRange: 205, magnetStrength: 1800 },
+    { x: 8960, y: 348, w: 86, h: 15, temporary: true, used: false, fade: 0 },
+    { x: 9185, y: 350, w: 88, h: 16, magnetPolarity: 'attract', magnetRange: 210, magnetStrength: 1850 },
+    { x: 9290, y: 296, w: 96, h: 17, moving: true, startX: 9290, startY: 296, rangeX: 34, rangeY: 20, speed: 1.8, phase: 4.2, magnetPolarity: 'repel', magnetRange: 180, magnetStrength: 2350 },
+    { x: 9360, y: 358, w: 82, h: 15, temporary: true, used: false, fade: 0, magnetPolarity: 'attract', magnetRange: 175, magnetStrength: 1650 }
+  ];
+  const phase20Traps = [
+    { x: 1280, y: FLOOR_Y - 22, w: 76, h: 22 }, { x: 2500, y: FLOOR_Y - 22, w: 82, h: 22 },
+    { x: 3720, y: FLOOR_Y - 22, w: 76, h: 22 }, { x: 4940, y: FLOOR_Y - 22, w: 82, h: 22 },
+    { x: 6160, y: FLOOR_Y - 22, w: 76, h: 22 }, { x: 7380, y: FLOOR_Y - 22, w: 82, h: 22 },
+    { x: 8600, y: FLOOR_Y - 22, w: 76, h: 22 }
+  ];
+  const phase20Coins = [
+    { x: 190, y: 390 }, { x: 720, y: 310 }, { x: 1040, y: 390 }, { x: 1530, y: 245 },
+    { x: 2260, y: 390 }, { x: 2750, y: 245 }, { x: 3480, y: 390 }, { x: 3970, y: 245 },
+    { x: 4700, y: 390 }, { x: 5190, y: 245 }, { x: 5920, y: 390 }, { x: 6410, y: 245 },
+    { x: 7140, y: 390 }, { x: 7630, y: 245 }, { x: 8360, y: 390 }, { x: 8850, y: 245 },
+    { x: 9550, y: 390 }
+  ].map(coin => ({ ...coin, collected: false, phase: Math.random() * Math.PI * 2 }));
+  const phase20MagneticObstacles = [
+    { startX: 1180, x: 1180, y: 294, startY: 294, w: 46, h: 40, range: 58, rangeY: 25, speed: 2.1, phase: .4, pattern: 'hover', magnetic: true, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { startX: 2380, x: 2380, y: 330, startY: 330, w: 50, h: 42, range: 72, rangeY: 28, speed: 2.4, phase: 1.5, pattern: 'sweep', magnetic: true, magnetPolarity: 'attract', magnetRange: 180, magnetStrength: 1700 },
+    { startX: 3600, x: 3600, y: 270, startY: 270, w: 46, h: 40, range: 56, rangeY: 30, speed: 2.2, phase: 2.6, pattern: 'zigzag', magnetic: true, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { startX: 4820, x: 4820, y: 326, startY: 326, w: 50, h: 42, range: 70, rangeY: 26, speed: 2.5, phase: 3.4, pattern: 'sweep', magnetic: true, magnetPolarity: 'attract', magnetRange: 180, magnetStrength: 1700 },
+    { startX: 6040, x: 6040, y: 276, startY: 276, w: 46, h: 40, range: 58, rangeY: 28, speed: 2.3, phase: 4.2, pattern: 'hover', magnetic: true, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { startX: 7260, x: 7260, y: 328, startY: 328, w: 50, h: 42, range: 72, rangeY: 26, speed: 2.6, phase: 5.1, pattern: 'sweep', magnetic: true, magnetPolarity: 'attract', magnetRange: 180, magnetStrength: 1700 },
+    { startX: 8480, x: 8480, y: 274, startY: 274, w: 46, h: 40, range: 58, rangeY: 28, speed: 2.4, phase: 1.9, pattern: 'zigzag', magnetic: true, magnetPolarity: 'repel', magnetRange: 190, magnetStrength: 2200 },
+    { startX: 9280, x: 9280, y: 326, startY: 326, w: 50, h: 42, range: 54, rangeY: 26, speed: 2.7, phase: 2.8, pattern: 'sweep', magnetic: true, magnetPolarity: 'attract', magnetRange: 180, magnetStrength: 1700 }
+  ];
 
   let activeGround = ground;
   let activePlatforms = platforms;
@@ -1471,7 +1548,7 @@
   let currentPhase = 1;
 
   const input = { left: false, right: false, jumpHeld: false };
-  const player = { x: 72, y: FLOOR_Y - PLAYER_H, vx: 0, vy: 0, grounded: true, facing: 1, walkTime: 0, invulnerable: 0, supportPlatform: null, inWater: false };
+  const player = { x: 72, y: FLOOR_Y - PLAYER_H, vx: 0, vy: 0, grounded: true, facing: 1, walkTime: 0, invulnerable: 0, supportPlatform: null, inWater: false, magnetStatus: '' };
   let cameraX = 0;
   let portalCooldown = 0;
   let gravityDirection = 1;
@@ -1503,6 +1580,7 @@
   let phase18Unlocked = localStorage.getItem(SAVE_PHASE18_KEY) === 'true';
   let phase19Unlocked = localStorage.getItem(SAVE_PHASE19_KEY) === 'true';
   let phase20Unlocked = localStorage.getItem(SAVE_PHASE20_KEY) === 'true';
+  let phase21Unlocked = localStorage.getItem(SAVE_PHASE21_KEY) === 'true';
 
   updatePhaseNavigation();
 
@@ -1537,6 +1615,7 @@
     phase17Button.hidden = !phase17Unlocked || currentPhase === 17;
     phase18Button.hidden = !phase18Unlocked || currentPhase === 18;
     phase19Button.hidden = !phase19Unlocked || currentPhase === 19;
+    phase20Button.hidden = !phase20Unlocked || currentPhase === 20;
     if (currentPhase === 1) {
       phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
     } else if (currentPhase === 2) {
@@ -1575,6 +1654,8 @@
       phaseLock.textContent = phase19Unlocked ? '🔓 PHASE 19 UNLOCKED' : '🔒 PHASE 19 LOCKED';
     } else if (currentPhase === 19) {
       phaseLock.textContent = phase20Unlocked ? '🔓 PHASE 20 UNLOCKED' : '🔒 PHASE 20 LOCKED';
+    } else if (currentPhase === 20) {
+      phaseLock.textContent = phase21Unlocked ? '🔓 PHASE 21 UNLOCKED' : '🔒 PHASE 21 LOCKED';
     }
   }
 
@@ -1633,6 +1714,40 @@
     );
   }
 
+  function applyMagneticEffects(dt) {
+    let nearestSource = null;
+    let nearestDistance = Infinity;
+    const sources = [
+      ...activePlatforms.filter(platform => !platform.used && platform.magnetPolarity),
+      ...activeMovingObstacles.filter(obstacle => obstacle.magnetic && obstacle.magnetPolarity)
+    ];
+    for (const source of sources) {
+      const dx = player.x + PLAYER_W / 2 - (source.x + source.w / 2);
+      const dy = player.y + PLAYER_H / 2 - (source.y + source.h / 2);
+      const distance = Math.hypot(dx, dy);
+      if (distance >= source.magnetRange || distance === 0) continue;
+      const strength = source.magnetStrength * (1 - distance / source.magnetRange);
+      const polarity = source.magnetPolarity === 'repel' ? 1 : -1;
+      player.vx += dx / distance * strength * dt * polarity;
+      player.vy += dy / distance * strength * dt * polarity;
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestSource = source;
+      }
+    }
+
+    player.vx = Math.max(-550, Math.min(550, player.vx));
+    player.vy = Math.max(-900, Math.min(900, player.vy));
+    const status = nearestSource ? `magnet-${nearestSource.magnetPolarity}` : '';
+    if (status !== player.magnetStatus) {
+      player.magnetStatus = status;
+      if (nearestSource) {
+        const effect = nearestSource.magnetPolarity === 'attract' ? 'pulling' : 'repelling';
+        gameMessage.innerHTML = `<span class="message-dot"></span> Magnetic field ${effect} you — adjust your jump!`;
+      }
+    }
+  }
+
   function landOnSurface(surface, y) {
     player.y = y;
     player.vy = 0;
@@ -1680,6 +1795,7 @@
     player.grounded = true;
     player.supportPlatform = null;
     player.inWater = false;
+    player.magnetStatus = '';
     player.invulnerable = 1.1;
     if (currentPhase === 15) resetFallingBlocks();
     gameMessage.innerHTML = '<span class="message-dot"></span> Oops! Back to the last safe spot — you’ve got this.';
@@ -1801,6 +1917,7 @@
     } else {
       player.vx = direction * RUN_SPEED;
     }
+    if (currentPhase === 20) applyMagneticEffects(dt);
     for (const zone of activeWindZones) {
       const inside = overlaps(player, zone);
       if (inside) {
@@ -2127,7 +2244,7 @@
       completionCopy.textContent = 'You mastered the changing currents and underwater course! Phase 19 is now unlocked.';
       phaseUnlockBadge.textContent = phase19Unlocked ? '🔓 Phase 19 unlocked!' : '🔓 Phase 19 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 18 complete — the ocean path is clear!';
-    } else {
+    } else if (currentPhase === 19) {
       const alreadyUnlocked = localStorage.getItem(SAVE_PHASE20_KEY) === 'true';
       phase20Unlocked = true;
       localStorage.setItem(SAVE_PHASE20_KEY, 'true');
@@ -2136,6 +2253,15 @@
       completionCopy.textContent = 'You escaped the shadow course! Phase 20 is now unlocked.';
       phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 20 already unlocked' : '🔓 Phase 20 unlocked!';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 19 complete — the shadows have cleared!';
+    } else {
+      const alreadyUnlocked = localStorage.getItem(SAVE_PHASE21_KEY) === 'true';
+      phase21Unlocked = true;
+      localStorage.setItem(SAVE_PHASE21_KEY, 'true');
+      completionEyebrow.textContent = 'MAGNETIC GAUNTLET CONQUERED';
+      completionTitle.textContent = 'Phase 20 complete!';
+      completionCopy.textContent = 'You mastered the magnetic course! Phase 21 is now unlocked.';
+      phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 21 already unlocked' : '🔓 Phase 21 unlocked!';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 20 complete — the magnetic field is stable!';
     }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
@@ -2165,7 +2291,11 @@
 
   function drawBackground() {
     const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-    if (currentPhase === 19) {
+    if (currentPhase === 20) {
+      sky.addColorStop(0, '#050b19');
+      sky.addColorStop(.52, '#102440');
+      sky.addColorStop(1, '#17445a');
+    } else if (currentPhase === 19) {
       sky.addColorStop(0, '#080714');
       sky.addColorStop(.52, '#1b1234');
       sky.addColorStop(1, '#39204f');
@@ -2424,40 +2554,46 @@
       ctx.restore();
     }
 
-    ctx.save();
-    const sunX = 770 - cameraX * .05;
-    ctx.fillStyle = currentPhase === 17 ? 'rgba(147, 239, 255, .23)' : (currentPhase === 16 ? 'rgba(255, 100, 34, .27)' : (currentPhase === 15 ? 'rgba(198, 244, 255, .25)' : (currentPhase === 14 ? 'rgba(139, 158, 255, .19)' : (currentPhase === 13 ? 'rgba(176, 97, 255, .19)' : (currentPhase === 12 ? 'rgba(63, 247, 255, .17)' : (currentPhase === 11 ? 'rgba(218, 91, 255, .16)' : (currentPhase === 10 ? 'rgba(54, 241, 255, .13)' : 'rgba(255, 238, 162, .22)')))))));
-    ctx.beginPath(); ctx.arc(sunX, 100, 62, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = currentPhase === 17 ? '#c5fbff' : (currentPhase === 16 ? '#ffc06a' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#a8c4ff' : (currentPhase === 13 ? '#c27bff' : (currentPhase === 12 ? '#65f5ff' : (currentPhase === 11 ? '#df76ff' : (currentPhase === 10 ? '#77f4ff' : '#ffe58d')))))));
-    ctx.beginPath(); ctx.arc(sunX, 100, 37, 0, Math.PI * 2); ctx.fill();
-    if (currentPhase !== 10 && currentPhase !== 11 && currentPhase !== 12 && currentPhase !== 13 && currentPhase !== 14 && currentPhase !== 15 && currentPhase !== 16 && currentPhase !== 17 && currentPhase !== 18) {
-      drawCloud(165 - cameraX * .14 % 1100, 116, .8);
-      drawCloud(520 - cameraX * .11 % 1250, 175, .58);
-      drawCloud(925 - cameraX * .13 % 1400, 90, .72);
+    if (currentPhase !== 20) {
+      ctx.save();
+      const sunX = 770 - cameraX * .05;
+      ctx.fillStyle = currentPhase === 17 ? 'rgba(147, 239, 255, .23)' : (currentPhase === 16 ? 'rgba(255, 100, 34, .27)' : (currentPhase === 15 ? 'rgba(198, 244, 255, .25)' : (currentPhase === 14 ? 'rgba(139, 158, 255, .19)' : (currentPhase === 13 ? 'rgba(176, 97, 255, .19)' : (currentPhase === 12 ? 'rgba(63, 247, 255, .17)' : (currentPhase === 11 ? 'rgba(218, 91, 255, .16)' : (currentPhase === 10 ? 'rgba(54, 241, 255, .13)' : 'rgba(255, 238, 162, .22)')))))));
+      ctx.beginPath(); ctx.arc(sunX, 100, 62, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = currentPhase === 17 ? '#c5fbff' : (currentPhase === 16 ? '#ffc06a' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#a8c4ff' : (currentPhase === 13 ? '#c27bff' : (currentPhase === 12 ? '#65f5ff' : (currentPhase === 11 ? '#df76ff' : (currentPhase === 10 ? '#77f4ff' : '#ffe58d')))))));
+      ctx.beginPath(); ctx.arc(sunX, 100, 37, 0, Math.PI * 2); ctx.fill();
+      if (currentPhase !== 10 && currentPhase !== 11 && currentPhase !== 12 && currentPhase !== 13 && currentPhase !== 14 && currentPhase !== 15 && currentPhase !== 16 && currentPhase !== 17 && currentPhase !== 18) {
+        drawCloud(165 - cameraX * .14 % 1100, 116, .8);
+        drawCloud(520 - cameraX * .11 % 1250, 175, .58);
+        drawCloud(925 - cameraX * .13 % 1400, 90, .72);
+      }
+      ctx.restore();
     }
-    ctx.restore();
 
-    ctx.save();
-    ctx.translate(-(cameraX * .18 % 520), 0);
-    for (let i = -1; i < 4; i++) {
-      const x = i * 520;
-      ctx.fillStyle = currentPhase === 17 ? '#28526b' : (currentPhase === 16 ? '#61252b' : (currentPhase === 15 ? '#214b6d' : (currentPhase === 14 ? '#203456' : (currentPhase === 13 ? '#282453' : (currentPhase === 12 ? '#123853' : (currentPhase === 11 ? '#1b2f58' : (currentPhase === 10 ? '#1a4260' : (currentPhase === 2 ? '#a79cdb' : (currentPhase === 6 ? '#579a9e' : (currentPhase === 7 ? '#bf78a9' : (currentPhase === 8 ? '#28678b' : (currentPhase === 9 ? '#61365f' : '#99d6d1'))))))))))));
-      ctx.beginPath(); ctx.moveTo(x, 388); ctx.lineTo(x + 150, 200); ctx.lineTo(x + 310, 388); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = currentPhase === 17 ? '#4b8797' : (currentPhase === 16 ? '#a34032' : (currentPhase === 15 ? '#407594' : (currentPhase === 14 ? '#2d4b77' : (currentPhase === 13 ? '#42306c' : (currentPhase === 12 ? '#1c4f6a' : (currentPhase === 11 ? '#2b426c' : (currentPhase === 10 ? '#27627a' : (currentPhase === 2 ? '#c8a9d8' : (currentPhase === 6 ? '#78b7a5' : (currentPhase === 7 ? '#e8949d' : (currentPhase === 8 ? '#397b91' : (currentPhase === 9 ? '#853c73' : '#b6e4d7'))))))))))));
-      ctx.beginPath(); ctx.moveTo(x + 190, 388); ctx.lineTo(x + 385, 235); ctx.lineTo(x + 540, 388); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,.62)';
-      ctx.beginPath(); ctx.moveTo(x + 150, 200); ctx.lineTo(x + 105, 258); ctx.lineTo(x + 171, 243); ctx.lineTo(x + 207, 269); ctx.closePath(); ctx.fill();
+    if (currentPhase !== 20) {
+      ctx.save();
+      ctx.translate(-(cameraX * .18 % 520), 0);
+      for (let i = -1; i < 4; i++) {
+        const x = i * 520;
+        ctx.fillStyle = currentPhase === 17 ? '#28526b' : (currentPhase === 16 ? '#61252b' : (currentPhase === 15 ? '#214b6d' : (currentPhase === 14 ? '#203456' : (currentPhase === 13 ? '#282453' : (currentPhase === 12 ? '#123853' : (currentPhase === 11 ? '#1b2f58' : (currentPhase === 10 ? '#1a4260' : (currentPhase === 2 ? '#a79cdb' : (currentPhase === 6 ? '#579a9e' : (currentPhase === 7 ? '#bf78a9' : (currentPhase === 8 ? '#28678b' : (currentPhase === 9 ? '#61365f' : '#99d6d1'))))))))))));
+        ctx.beginPath(); ctx.moveTo(x, 388); ctx.lineTo(x + 150, 200); ctx.lineTo(x + 310, 388); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = currentPhase === 17 ? '#4b8797' : (currentPhase === 16 ? '#a34032' : (currentPhase === 15 ? '#407594' : (currentPhase === 14 ? '#2d4b77' : (currentPhase === 13 ? '#42306c' : (currentPhase === 12 ? '#1c4f6a' : (currentPhase === 11 ? '#2b426c' : (currentPhase === 10 ? '#27627a' : (currentPhase === 2 ? '#c8a9d8' : (currentPhase === 6 ? '#78b7a5' : (currentPhase === 7 ? '#e8949d' : (currentPhase === 8 ? '#397b91' : (currentPhase === 9 ? '#853c73' : '#b6e4d7'))))))))))));
+        ctx.beginPath(); ctx.moveTo(x + 190, 388); ctx.lineTo(x + 385, 235); ctx.lineTo(x + 540, 388); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.62)';
+        ctx.beginPath(); ctx.moveTo(x + 150, 200); ctx.lineTo(x + 105, 258); ctx.lineTo(x + 171, 243); ctx.lineTo(x + 207, 269); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
     }
-    ctx.restore();
 
-    ctx.save();
-    ctx.translate(-(cameraX * .32 % 620), 0);
-    for (let i = -1; i < 3; i++) {
-      const x = i * 620;
-      ctx.fillStyle = currentPhase === 17 ? '#19384f' : (currentPhase === 16 ? '#361b25' : (currentPhase === 15 ? '#173a58' : (currentPhase === 14 ? '#182644' : (currentPhase === 13 ? '#1b183c' : (currentPhase === 12 ? '#0b2442' : (currentPhase === 11 ? '#171c3a' : (currentPhase === 10 ? '#12314f' : (currentPhase === 2 ? '#c77fa8' : (currentPhase === 6 ? '#e19a68' : (currentPhase === 7 ? '#e3637f' : (currentPhase === 8 ? '#1b536f' : (currentPhase === 9 ? '#391e54' : '#77c9a9'))))))))))));
-      ctx.beginPath(); ctx.moveTo(x, 450); ctx.quadraticCurveTo(x + 170, 335, x + 330, 430); ctx.quadraticCurveTo(x + 475, 500, x + 630, 400); ctx.lineTo(x + 630, 480); ctx.lineTo(x, 480); ctx.closePath(); ctx.fill();
+    if (currentPhase !== 20) {
+      ctx.save();
+      ctx.translate(-(cameraX * .32 % 620), 0);
+      for (let i = -1; i < 3; i++) {
+        const x = i * 620;
+        ctx.fillStyle = currentPhase === 17 ? '#19384f' : (currentPhase === 16 ? '#361b25' : (currentPhase === 15 ? '#173a58' : (currentPhase === 14 ? '#182644' : (currentPhase === 13 ? '#1b183c' : (currentPhase === 12 ? '#0b2442' : (currentPhase === 11 ? '#171c3a' : (currentPhase === 10 ? '#12314f' : (currentPhase === 2 ? '#c77fa8' : (currentPhase === 6 ? '#e19a68' : (currentPhase === 7 ? '#e3637f' : (currentPhase === 8 ? '#1b536f' : (currentPhase === 9 ? '#391e54' : '#77c9a9'))))))))))));
+        ctx.beginPath(); ctx.moveTo(x, 450); ctx.quadraticCurveTo(x + 170, 335, x + 330, 430); ctx.quadraticCurveTo(x + 475, 500, x + 630, 400); ctx.lineTo(x + 630, 480); ctx.lineTo(x, 480); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
     }
-    ctx.restore();
 
     if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17) {
       ctx.save();
@@ -2507,11 +2643,62 @@
       }
       ctx.restore();
     }
+    if (currentPhase === 20) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(3, 10, 23, .72)';
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      ctx.strokeStyle = 'rgba(69, 202, 255, .13)';
+      ctx.lineWidth = 1;
+      for (let x = -(cameraX * .16 % 48); x < VIEW_W; x += 48) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, VIEW_H);
+        ctx.stroke();
+      }
+      for (let y = 28; y < VIEW_H; y += 48) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(VIEW_W, y);
+        ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(7, 24, 43, .78)';
+      ctx.strokeStyle = 'rgba(62, 201, 255, .26)';
+      for (let i = 0; i < 9; i++) {
+        const x = i * 126 - (cameraX * .1 % 126);
+        const towerHeight = 48 + (i * 37) % 76;
+        ctx.fillRect(x, 355 - towerHeight, 48, towerHeight);
+        ctx.strokeRect(x + .5, 355 - towerHeight + .5, 47, towerHeight - 1);
+        ctx.fillStyle = 'rgba(85, 220, 255, .34)';
+        for (let lightY = 366 - towerHeight; lightY < 348; lightY += 17) {
+          ctx.fillRect(x + 8, lightY, 4, 3);
+          ctx.fillRect(x + 22, lightY, 4, 3);
+          ctx.fillRect(x + 36, lightY, 4, 3);
+        }
+        ctx.fillStyle = 'rgba(7, 24, 43, .78)';
+      }
+      ctx.strokeStyle = 'rgba(83, 222, 255, .48)';
+      ctx.beginPath();
+      ctx.moveTo(0, 355);
+      ctx.lineTo(VIEW_W, 355);
+      ctx.stroke();
+      for (let i = 0; i < 24; i++) {
+        const x = (i * 181 - cameraX * .08) % (VIEW_W + 16);
+        const y = 22 + (i * 73) % 310;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(105, 227, 255, .76)' : 'rgba(188, 205, 255, .58)';
+        ctx.fillRect(x < 0 ? x + VIEW_W + 16 : x, y, i % 3 === 0 ? 2 : 1, i % 3 === 0 ? 2 : 1);
+      }
+      const glow = ctx.createRadialGradient(744 - cameraX * .035, 132, 8, 744 - cameraX * .035, 132, 156);
+      glow.addColorStop(0, 'rgba(63, 206, 255, .2)');
+      glow.addColorStop(1, 'rgba(63, 206, 255, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(550 - cameraX * .035, 0, 388, 310);
+      ctx.restore();
+    }
   }
 
   function drawTerrain() {
     const challenge = currentPhase === 2;
-    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 19;
+    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 19 || currentPhase === 20;
     if (activeLava) drawRisingLava(activeLava);
     for (const zone of activeGravityZones) {
       const x = zone.x - cameraX;
@@ -2551,14 +2738,14 @@
     for (const section of activeGround) {
       const x = section.x - cameraX;
       if (x + section.w < -10 || x > VIEW_W + 10) continue;
-      ctx.fillStyle = currentPhase === 19 ? '#151026' : (currentPhase === 17 ? '#173a50' : (currentPhase === 16 ? '#321921' : (currentPhase === 15 ? '#163c5b' : (currentPhase === 14 ? '#142747' : (currentPhase === 13 ? '#181638' : (currentPhase === 12 ? '#0d1b3d' : (currentPhase === 11 ? '#17172f' : (currentPhase === 10 ? '#111d3a' : (challenge ? '#805170' : (currentPhase === 9 ? '#321b43' : (currentPhase === 8 ? '#102d48' : (currentPhase === 7 ? '#493d68' : (currentPhase === 6 ? '#375e5b' : '#8b5a47')))))))))))));
+      ctx.fillStyle = currentPhase === 20 ? '#091629' : (currentPhase === 19 ? '#151026' : (currentPhase === 17 ? '#173a50' : (currentPhase === 16 ? '#321921' : (currentPhase === 15 ? '#163c5b' : (currentPhase === 14 ? '#142747' : (currentPhase === 13 ? '#181638' : (currentPhase === 12 ? '#0d1b3d' : (currentPhase === 11 ? '#17172f' : (currentPhase === 10 ? '#111d3a' : (challenge ? '#805170' : (currentPhase === 9 ? '#321b43' : (currentPhase === 8 ? '#102d48' : (currentPhase === 7 ? '#493d68' : (currentPhase === 6 ? '#375e5b' : '#8b5a47'))))))))))))));
       ctx.fillRect(x, FLOOR_Y, section.w, VIEW_H - FLOOR_Y);
-      ctx.fillStyle = currentPhase === 19 ? '#9b6bd3' : (currentPhase === 17 ? '#38c4df' : (currentPhase === 16 ? '#f35626' : (currentPhase === 15 ? '#80d8f3' : (currentPhase === 14 ? '#6aaeff' : (currentPhase === 13 ? '#9a52f0' : (currentPhase === 12 ? '#26dff2' : (currentPhase === 11 ? '#c548ed' : (currentPhase === 10 ? '#1ee5ee' : (challenge ? '#e8799a' : (currentPhase === 9 ? '#ff357d' : (currentPhase === 8 ? '#3de3ee' : (currentPhase === 7 ? '#ff8b67' : (currentPhase === 6 ? '#8bd3a8' : '#5ab777')))))))))))));
+      ctx.fillStyle = currentPhase === 20 ? '#155073' : (currentPhase === 19 ? '#9b6bd3' : (currentPhase === 17 ? '#38c4df' : (currentPhase === 16 ? '#f35626' : (currentPhase === 15 ? '#80d8f3' : (currentPhase === 14 ? '#6aaeff' : (currentPhase === 13 ? '#9a52f0' : (currentPhase === 12 ? '#26dff2' : (currentPhase === 11 ? '#c548ed' : (currentPhase === 10 ? '#1ee5ee' : (challenge ? '#e8799a' : (currentPhase === 9 ? '#ff357d' : (currentPhase === 8 ? '#3de3ee' : (currentPhase === 7 ? '#ff8b67' : (currentPhase === 6 ? '#8bd3a8' : '#5ab777'))))))))))))));
       ctx.fillRect(x, FLOOR_Y, section.w, 12);
-      ctx.fillStyle = currentPhase === 19 ? '#d8c1ff' : (currentPhase === 17 ? '#d5fbff' : (currentPhase === 16 ? '#ffc15a' : (currentPhase === 15 ? '#e9fbff' : (currentPhase === 14 ? '#c3e3ff' : (currentPhase === 13 ? '#e2c2ff' : (currentPhase === 12 ? '#a8fbff' : (currentPhase === 11 ? '#f5bcff' : (currentPhase === 10 ? '#a1ffff' : (challenge ? '#ffb17c' : (currentPhase === 9 ? '#ffb3da' : (currentPhase === 8 ? '#a3f7ff' : (currentPhase === 7 ? '#ffc857' : (currentPhase === 6 ? '#c9f0a8' : '#7ce093')))))))))))));
+      ctx.fillStyle = currentPhase === 20 ? '#8beaff' : (currentPhase === 19 ? '#d8c1ff' : (currentPhase === 17 ? '#d5fbff' : (currentPhase === 16 ? '#ffc15a' : (currentPhase === 15 ? '#e9fbff' : (currentPhase === 14 ? '#c3e3ff' : (currentPhase === 13 ? '#e2c2ff' : (currentPhase === 12 ? '#a8fbff' : (currentPhase === 11 ? '#f5bcff' : (currentPhase === 10 ? '#a1ffff' : (challenge ? '#ffb17c' : (currentPhase === 9 ? '#ffb3da' : (currentPhase === 8 ? '#a3f7ff' : (currentPhase === 7 ? '#ffc857' : (currentPhase === 6 ? '#c9f0a8' : '#7ce093'))))))))))))));
       ctx.fillRect(x, FLOOR_Y, section.w, 4);
       for (let tx = Math.ceil(section.x / 34) * 34; tx < section.x + section.w; tx += 34) {
-        ctx.fillStyle = ((tx / 34) | 0) % 2 ? 'rgba(255,223,151,.15)' : (challenge ? 'rgba(64,39,75,.18)' : 'rgba(37,76,71,.13)');
+        ctx.fillStyle = currentPhase === 20 ? (((tx / 34) | 0) % 2 ? 'rgba(75,215,255,.16)' : 'rgba(133,131,255,.13)') : (((tx / 34) | 0) % 2 ? 'rgba(255,223,151,.15)' : (challenge ? 'rgba(64,39,75,.18)' : 'rgba(37,76,71,.13)'));
         ctx.fillRect(tx - cameraX, FLOOR_Y + 23, 18, 4);
         ctx.fillRect(tx - cameraX + 9, FLOOR_Y + 44, 13, 4);
       }
@@ -2579,7 +2766,7 @@
       if (x + platform.w < -5 || x > VIEW_W + 5) continue;
       if (platform.used && platform.fade <= 0) continue;
       ctx.save();
-      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19;
+      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19 || currentPhase === 20;
       if (platform.invisible) {
         const distance = Math.abs(player.x + PLAYER_W / 2 - (platform.x + platform.w / 2));
         ctx.globalAlpha = distance < 210 ? .48 + Math.sin(now * 4 + platform.x) * .12 : .07;
@@ -2603,19 +2790,36 @@
       }
       if (platform.used) ctx.globalAlpha = Math.min(1, platform.fade / (platform.disappearAfterLanding ? .24 : .18));
       if (platform.collapseTimer != null && platform.collapseTimer < .24 && Math.floor(now * 18) % 2 === 0) ctx.globalAlpha = .42;
-      ctx.shadowColor = neonLevel && platform.moving ? (currentPhase === 17 ? '#85f4ff' : (currentPhase === 16 ? '#ff642d' : (currentPhase === 9 ? '#ff4b9b' : '#49f4ff'))) : 'transparent';
-      ctx.shadowBlur = neonLevel && platform.moving ? 14 : 0;
+      const magnetColor = platform.magnetPolarity === 'repel' ? '#ff6489' : '#55e8ff';
+      if (currentPhase === 20 && platform.magnetPolarity) {
+        const pulse = .65 + Math.sin(now * 4 + platform.x) * .12;
+        ctx.strokeStyle = platform.magnetPolarity === 'repel' ? `rgba(255, 91, 131, ${pulse})` : `rgba(83, 225, 255, ${pulse})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x + platform.w / 2, platform.y + platform.h / 2, 22 + Math.sin(now * 3 + (platform.phase || 0)) * 3, now * 1.2, now * 1.2 + Math.PI * 1.5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x + platform.w / 2, platform.y + platform.h / 2, 30, -now * 1.1, -now * 1.1 + Math.PI * 1.25);
+        ctx.stroke();
+      }
+      ctx.shadowColor = currentPhase === 20 && platform.magnetPolarity ? magnetColor : (neonLevel && platform.moving ? (currentPhase === 17 ? '#85f4ff' : (currentPhase === 16 ? '#ff642d' : (currentPhase === 9 ? '#ff4b9b' : '#49f4ff'))) : 'transparent');
+      ctx.shadowBlur = currentPhase === 20 && platform.magnetPolarity ? 16 : (neonLevel && platform.moving ? 14 : 0);
       roundRect(x, platform.y, platform.w, platform.h, 7);
-      ctx.fillStyle = platform.temporary ? (platform.used ? '#fff1be' : (currentPhase === 17 ? '#65d7eb' : (currentPhase === 16 ? '#f76a30' : (currentPhase === 15 ? '#8bdff5' : (currentPhase === 14 ? '#91bdff' : (currentPhase === 13 ? '#a66bff' : (currentPhase === 12 ? '#45e8f4' : (currentPhase === 11 ? '#c577f5' : (currentPhase === 9 ? '#ff64a5' : (currentPhase === 10 ? '#54e8ff' : (neonLevel ? '#fa70bb' : (disappearing ? '#65d6c4' : '#ef7e8d')))))))))))) : (neonLevel ? (platform.moving ? (currentPhase === 17 ? '#42c9df' : (currentPhase === 16 ? '#ffad3d' : (currentPhase === 9 ? '#ff3d8b' : '#43dce8'))) : (currentPhase === 17 ? '#468ca6' : (currentPhase === 16 ? '#cc4026' : (currentPhase === 9 ? '#9a56ee' : '#5d78ed')))) : (challenge ? '#d68cd0' : '#eaa15f')); ctx.fill();
+      ctx.fillStyle = currentPhase === 20 ? (platform.used ? '#9e9eb6' : (platform.magnetPolarity === 'repel' ? '#7c324e' : (platform.temporary ? '#8c6b37' : '#155b7b'))) : (platform.temporary ? (platform.used ? '#fff1be' : (currentPhase === 17 ? '#65d7eb' : (currentPhase === 16 ? '#f76a30' : (currentPhase === 15 ? '#8bdff5' : (currentPhase === 14 ? '#91bdff' : (currentPhase === 13 ? '#a66bff' : (currentPhase === 12 ? '#45e8f4' : (currentPhase === 11 ? '#c577f5' : (currentPhase === 9 ? '#ff64a5' : (currentPhase === 10 ? '#54e8ff' : (neonLevel ? '#fa70bb' : (disappearing ? '#65d6c4' : '#ef7e8d')))))))))))) : (neonLevel ? (platform.moving ? (currentPhase === 17 ? '#42c9df' : (currentPhase === 16 ? '#ffad3d' : (currentPhase === 9 ? '#ff3d8b' : '#43dce8'))) : (currentPhase === 17 ? '#468ca6' : (currentPhase === 16 ? '#cc4026' : (currentPhase === 9 ? '#9a56ee' : '#5d78ed')))) : (challenge ? '#d68cd0' : '#eaa15f'))); ctx.fill();
       roundRect(x, platform.y, platform.w, 8, 5);
-      ctx.fillStyle = platform.temporary ? (currentPhase === 17 ? '#d9fcff' : (currentPhase === 16 ? '#ffd16e' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#d5e8ff' : (currentPhase === 13 ? '#e2c8ff' : (currentPhase === 12 ? '#c8ffff' : (currentPhase === 11 ? '#f3d0ff' : (currentPhase === 10 ? '#c2ffff' : (neonLevel ? '#ffd0f0' : (disappearing ? '#c9f0a8' : '#ffd07d')))))))))) : (neonLevel ? (currentPhase === 17 ? '#b9f5ff' : (currentPhase === 16 ? '#ffbd58' : (currentPhase === 9 ? '#ffc3df' : '#a9fbff'))) : (challenge ? '#f3b3e1' : '#ffd083')); ctx.fill();
-      ctx.fillStyle = 'rgba(114,70,70,.28)';
+      ctx.fillStyle = currentPhase === 20 ? (platform.magnetPolarity === 'repel' ? '#ff9bb2' : '#9af3ff') : (platform.temporary ? (currentPhase === 17 ? '#d9fcff' : (currentPhase === 16 ? '#ffd16e' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#d5e8ff' : (currentPhase === 13 ? '#e2c8ff' : (currentPhase === 12 ? '#c8ffff' : (currentPhase === 11 ? '#f3d0ff' : (currentPhase === 10 ? '#c2ffff' : (neonLevel ? '#ffd0f0' : (disappearing ? '#c9f0a8' : '#ffd07d')))))))))) : (neonLevel ? (currentPhase === 17 ? '#b9f5ff' : (currentPhase === 16 ? '#ffbd58' : (currentPhase === 9 ? '#ffc3df' : '#a9fbff'))) : (challenge ? '#f3b3e1' : '#ffd083'))); ctx.fill();
+      ctx.fillStyle = currentPhase === 20 ? 'rgba(148,239,255,.5)' : 'rgba(114,70,70,.28)';
       for (let px = x + 16; px < x + platform.w - 6; px += 24) ctx.fillRect(px, platform.y + 12, 9, 2);
       if (platform.temporary && !platform.used) {
         ctx.fillStyle = 'rgba(255,255,255,.82)';
         ctx.font = '700 9px "DM Sans", sans-serif';
         const label = platform.collapseTimer != null ? `${platform.collapseTimer.toFixed(1)}s` : (platform.disappearAfterLanding ? 'WAIT' : '1×');
         ctx.fillText(label, x + Math.max(4, platform.w - 31), platform.y - 5);
+      }
+      if (currentPhase === 20 && platform.magnetPolarity) {
+        ctx.fillStyle = '#f2fbff';
+        ctx.font = '800 7px "DM Sans", sans-serif';
+        ctx.fillText(platform.magnetPolarity === 'attract' ? 'PULL' : 'PUSH', x + 3, platform.y + platform.h - 3);
       }
       ctx.restore();
     }
@@ -2639,7 +2843,7 @@
       for (let i = 0; i < count; i++) {
         const sw = spike.w / count;
         ctx.beginPath(); ctx.moveTo(x + i * sw, FLOOR_Y); ctx.lineTo(x + (i + .5) * sw, spike.y); ctx.lineTo(x + (i + 1) * sw, FLOOR_Y); ctx.closePath();
-        ctx.fillStyle = currentPhase === 17 ? (i % 2 ? '#abf7ff' : '#3aaac4') : (currentPhase === 16 ? (i % 2 ? '#ffd05e' : '#ff5b24') : (currentPhase === 15 ? (i % 2 ? '#d9faff' : '#72c8f2') : (currentPhase === 14 ? (i % 2 ? '#ffb24d' : '#5beaff') : (currentPhase === 13 ? (i % 2 ? '#ff68c8' : '#a66bff') : (currentPhase === 12 ? (i % 2 ? '#6d7cff' : '#b044ff') : (currentPhase === 11 ? (i % 2 ? '#fa7aff' : '#cf43ef') : (currentPhase === 10 ? (i % 2 ? '#ff7d9d' : '#ff3e73') : (disappearing ? (i % 2 ? '#ff795e' : '#db3a34') : (i % 2 ? '#f07878' : '#e65f76'))))))))); ctx.fill();
+        ctx.fillStyle = currentPhase === 20 ? (i % 2 ? '#ff83a0' : '#40dbff') : (currentPhase === 17 ? (i % 2 ? '#abf7ff' : '#3aaac4') : (currentPhase === 16 ? (i % 2 ? '#ffd05e' : '#ff5b24') : (currentPhase === 15 ? (i % 2 ? '#d9faff' : '#72c8f2') : (currentPhase === 14 ? (i % 2 ? '#ffb24d' : '#5beaff') : (currentPhase === 13 ? (i % 2 ? '#ff68c8' : '#a66bff') : (currentPhase === 12 ? (i % 2 ? '#6d7cff' : '#b044ff') : (currentPhase === 11 ? (i % 2 ? '#fa7aff' : '#cf43ef') : (currentPhase === 10 ? (i % 2 ? '#ff7d9d' : '#ff3e73') : (disappearing ? (i % 2 ? '#ff795e' : '#db3a34') : (i % 2 ? '#f07878' : '#e65f76')))))))))); ctx.fill();
         ctx.strokeStyle = disappearing ? 'rgba(115,38,43,.55)' : 'rgba(133,55,79,.45)'; ctx.lineWidth = 1; ctx.stroke();
       }
     }
@@ -2839,6 +3043,40 @@
       ctx.ellipse(-obstacle.w * .16, -obstacle.h * .04, 2.4, 3.3, 0, 0, Math.PI * 2);
       ctx.ellipse(obstacle.w * .16, -obstacle.h * .04, 2.4, 3.3, 0, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
+      return;
+    }
+    if (obstacle.magnetic) {
+      const color = obstacle.magnetPolarity === 'repel' ? '#ff527c' : '#42e5ff';
+      ctx.save();
+      ctx.translate(x + obstacle.w / 2, obstacle.y + obstacle.h / 2 + bob);
+      ctx.rotate(now * .7 + obstacle.phase);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, obstacle.w * .78, obstacle.h * .42, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.rotate(-now * 1.4);
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, obstacle.w * .52, obstacle.h * .82, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const core = ctx.createRadialGradient(-5, -6, 2, 0, 0, obstacle.w * .55);
+      core.addColorStop(0, '#f4fdff');
+      core.addColorStop(.24, color);
+      core.addColorStop(1, '#13243e');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.min(obstacle.w, obstacle.h) * .44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#f5fdff';
+      ctx.font = '800 8px "DM Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(obstacle.magnetPolarity === 'repel' ? 'N' : 'S', 0, 3);
       ctx.restore();
       return;
     }
@@ -3289,6 +3527,7 @@
     const finalFlag = currentPhase === 7;
     const levelTwoFlag = currentPhase >= 8 && currentPhase <= 15;
     const levelThreeFlag = currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19;
+    const levelFourFlag = currentPhase === 20;
     const laserFlag = currentPhase === 9;
     const phaseTenFlag = currentPhase === 10;
     const phaseElevenFlag = currentPhase === 11;
@@ -3313,14 +3552,15 @@
       16: ['#ffe0a0', '#f65b2b', '#ffbd4b'],
       17: ['#e9fcff', '#42cce3', '#b7f7ff'],
       18: ['#e4fff8', '#16c5d0', '#1b9ed0'],
-      19: ['#f1e7ff', '#a16add', '#d2aaff']
+      19: ['#f1e7ff', '#a16add', '#d2aaff'],
+      20: ['#e5fbff', '#42dfff', '#ff6b91']
     };
     const flagPalette = phaseFlagPalettes[currentPhase] || ['#fff4d5', '#5e72c8', '#ff6f80'];
     ctx.fillStyle = flagPalette[0]; ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
     ctx.fillStyle = flagPalette[1]; ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
     ctx.fillStyle = flagPalette[2];
-    ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag || levelThreeFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
-    const flagLabel = phaseNineteenFlag ? 'PHASE 19' : phaseEighteenFlag ? 'PHASE 18' : phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
+    ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag || levelThreeFlag || levelFourFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
+    const flagLabel = levelFourFlag ? 'PHASE 20' : phaseNineteenFlag ? 'PHASE 19' : phaseEighteenFlag ? 'PHASE 18' : phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
     ctx.fillStyle = '#fff'; ctx.font = '800 10px "DM Sans", sans-serif'; ctx.fillText(flagLabel, x + 12, FLOOR_Y - 108);
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.beginPath(); ctx.ellipse(x + 2, FLOOR_Y + 2, 25, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
@@ -3390,6 +3630,7 @@
     player.invulnerable = 0;
     player.supportPlatform = null;
     player.inWater = false;
+    player.magnetStatus = '';
     cameraX = 0;
     portalCooldown = 0;
     gravityDirection = 1;
@@ -3459,8 +3700,10 @@
     if (phase === 17 && !phase17Unlocked) return;
     if (phase === 18 && !phase18Unlocked) return;
     if (phase === 19 && !phase19Unlocked) return;
+    if (phase === 20 && !phase20Unlocked) return;
     currentPhase = phase;
     document.querySelector('.game-shell').classList.toggle('shadow-theme', phase === 19);
+    document.querySelector('.game-shell').classList.toggle('magnetic-theme', phase === 20);
     gravityDirection = 1;
     activeLasers = [];
     activeRotatingHazards = [];
@@ -3794,6 +4037,23 @@
       gameSubtitle.textContent = 'Read the hidden steps, outrun living shadows, and cross each gap before the platforms vanish.';
       canvas.setAttribute('aria-label', 'Level 4 Phase 19 shadow platform challenge. Reveal invisible platforms by approaching them, leap across gaps on temporary platforms, and avoid moving shadow hazards. Use left and right arrows or A and D to move. Press Space or W to jump. Reach the finish flag to unlock Phase 20.');
       document.getElementById('game').setAttribute('aria-label', 'Level 4 Phase 19 shadow gauntlet');
+    } else if (phase === 20) {
+      WORLD_W = 10000;
+      FINISH_X = 9780;
+      activeGround = phase20Ground;
+      activePlatforms = phase20Platforms;
+      activeCrates = [];
+      activeSpikes = phase20Traps;
+      activeCoins = phase20Coins;
+      activeMovingObstacles = phase20MagneticObstacles;
+      activeCheckpoints = [1000, 2200, 3400, 4600, 5800, 7000, 8200, 9400];
+      phaseLabel.textContent = 'LEVEL 5 · PHASE 20';
+      phaseName.textContent = 'MAGNETIC GAUNTLET';
+      gameEyebrow.textContent = 'POLARITY SYSTEMS ONLINE';
+      gameTitle.innerHTML = 'Polarity shift <span aria-hidden="true">⌁</span>';
+      gameSubtitle.textContent = 'Attract and repel magnetic platforms, ride shifting ledges, and dodge charged drones across the gaps.';
+      canvas.setAttribute('aria-label', 'Level 5 Phase 20 futuristic magnetic platform challenge. Magnetic platforms and charged drones attract or repel the player. Cross gaps using moving and temporary platforms, avoid magnetic hazards, collect stars, and reach the finish flag to unlock Phase 21. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Level 5 Phase 20 magnetic gauntlet');
     } else {
       WORLD_W = 4700;
       FINISH_X = 4480;
@@ -3838,6 +4098,7 @@
   phase17Button.addEventListener('click', () => selectPhase(17));
   phase18Button.addEventListener('click', () => selectPhase(18));
   phase19Button.addEventListener('click', () => selectPhase(19));
+  phase20Button.addEventListener('click', () => selectPhase(20));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
