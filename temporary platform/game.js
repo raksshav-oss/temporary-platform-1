@@ -38,6 +38,7 @@
   const phase15Button = document.getElementById('phase15Button');
   const phase16Button = document.getElementById('phase16Button');
   const phase17Button = document.getElementById('phase17Button');
+  const phase18Button = document.getElementById('phase18Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
@@ -46,6 +47,7 @@
   const GRAVITY = 1850;
   const RUN_SPEED = 315;
   const JUMP_SPEED = 690;
+  const SWIM_STROKE_SPEED = 450;
   const PLAYER_W = 34;
   const PLAYER_H = 48;
   let FINISH_X = 4480;
@@ -66,6 +68,7 @@
   const SAVE_PHASE16_KEY = 'temporary-platforms-phase16-unlocked';
   const SAVE_PHASE17_KEY = 'temporary-platforms-phase17-unlocked';
   const SAVE_PHASE18_KEY = 'temporary-platforms-phase18-unlocked';
+  const SAVE_PHASE19_KEY = 'temporary-platforms-phase19-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -1308,6 +1311,72 @@
     { x: 6900, y: 80, w: 470, h: 370, forceX: 700, forceY: -2100, label: 'TAILWIND', inside: false },
     { x: 7980, y: 80, w: 450, h: 370, forceX: -820, forceY: 900, label: 'HEADWIND', inside: false }
   ];
+  const phase18Ground = [
+    { x: 0, w: 700 }, { x: 900, w: 920 }, { x: 2020, w: 920 },
+    { x: 3140, w: 920 }, { x: 4260, w: 920 }, { x: 5380, w: 920 },
+    { x: 6500, w: 920 }, { x: 7620, w: 920 }, { x: 8740, w: 560 }
+  ];
+  const phase18Platforms = [
+    { x: 650, y: 356, w: 82, h: 16, temporary: true, used: false, fade: 0, floating: true },
+    { x: 770, y: 316, w: 104, h: 17, moving: true, startX: 770, startY: 316, rangeX: 30, rangeY: 22, speed: 1.5, phase: .3, floating: true },
+    { x: 850, y: 360, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 1120, y: 338, w: 82, h: 16, temporary: true, used: false, fade: 0, floating: true },
+    { x: 1765, y: 354, w: 82, h: 16, temporary: true, used: false, fade: 0, floating: true },
+    { x: 1885, y: 300, w: 102, h: 17, moving: true, startX: 1885, startY: 300, rangeX: 34, rangeY: 26, speed: 1.7, phase: 1.4, floating: true },
+    { x: 1965, y: 358, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 2885, y: 354, w: 82, h: 16, temporary: true, used: false, fade: 0, floating: true },
+    { x: 3005, y: 312, w: 104, h: 17, moving: true, startX: 3005, startY: 312, rangeX: 34, rangeY: 22, speed: 1.6, phase: 2.5, floating: true },
+    { x: 3085, y: 358, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 4005, y: 354, w: 82, h: 16, temporary: true, used: false, fade: 0, floating: true },
+    { x: 4125, y: 300, w: 102, h: 17, moving: true, startX: 4125, startY: 300, rangeX: 36, rangeY: 27, speed: 1.8, phase: 3.3, floating: true },
+    { x: 4205, y: 358, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 5125, y: 354, w: 82, h: 16, temporary: true, used: false, fade: 0, floating: true },
+    { x: 5245, y: 312, w: 104, h: 17, moving: true, startX: 5245, startY: 312, rangeX: 34, rangeY: 23, speed: 1.7, phase: 4.2, floating: true },
+    { x: 5325, y: 358, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 6245, y: 354, w: 82, h: 16, temporary: true, used: false, fade: 0, floating: true },
+    { x: 6365, y: 300, w: 102, h: 17, moving: true, startX: 6365, startY: 300, rangeX: 36, rangeY: 26, speed: 1.9, phase: 5.2, floating: true },
+    { x: 6445, y: 358, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 7365, y: 354, w: 82, h: 16, temporary: true, used: false, fade: 0, floating: true },
+    { x: 7485, y: 312, w: 104, h: 17, moving: true, startX: 7485, startY: 312, rangeX: 34, rangeY: 23, speed: 1.7, phase: 5.9, floating: true },
+    { x: 7565, y: 358, w: 74, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 8485, y: 354, w: 82, h: 16, temporary: true, used: false, fade: 0, floating: true },
+    { x: 8605, y: 308, w: 104, h: 17, moving: true, startX: 8605, startY: 308, rangeX: 32, rangeY: 24, speed: 1.6, phase: 2.2, floating: true }
+  ];
+  const phase18Traps = [
+    { x: 1120, y: FLOOR_Y - 22, w: 78, h: 22 }, { x: 2250, y: FLOOR_Y - 22, w: 82, h: 22 },
+    { x: 3370, y: FLOOR_Y - 22, w: 78, h: 22 }, { x: 4490, y: FLOOR_Y - 22, w: 82, h: 22 },
+    { x: 5610, y: FLOOR_Y - 22, w: 78, h: 22 }, { x: 6730, y: FLOOR_Y - 22, w: 82, h: 22 },
+    { x: 7850, y: FLOOR_Y - 22, w: 78, h: 22 }, { x: 8890, y: FLOOR_Y - 22, w: 82, h: 22 }
+  ];
+  const phase18Coins = [
+    { x: 160, y: 390 }, { x: 670, y: 320 }, { x: 1030, y: 390 }, { x: 1570, y: 280 },
+    { x: 2130, y: 390 }, { x: 2690, y: 285 }, { x: 3250, y: 390 }, { x: 3810, y: 280 },
+    { x: 4370, y: 390 }, { x: 4930, y: 285 }, { x: 5490, y: 390 }, { x: 6050, y: 280 },
+    { x: 6610, y: 390 }, { x: 7170, y: 285 }, { x: 7730, y: 390 }, { x: 8290, y: 280 },
+    { x: 8890, y: 390 }
+  ].map(coin => ({ ...coin, collected: false, phase: Math.random() * Math.PI * 2 }));
+  const phase18MovingObstacles = [
+    { startX: 620, x: 620, y: 308, startY: 308, w: 44, h: 30, range: 60, rangeY: 28, speed: 2.1, phase: .5, pattern: 'hover', underwater: true },
+    { startX: 1450, x: 1450, y: 352, startY: 352, w: 46, h: 30, range: 78, rangeY: 22, speed: 2.5, phase: 1.6, pattern: 'sweep', underwater: true },
+    { startX: 2520, x: 2520, y: 296, startY: 296, w: 44, h: 30, range: 62, rangeY: 32, speed: 2.2, phase: 2.4, pattern: 'zigzag', underwater: true },
+    { startX: 3600, x: 3600, y: 350, startY: 350, w: 48, h: 32, range: 82, rangeY: 24, speed: 2.6, phase: 3.2, pattern: 'sweep', underwater: true },
+    { startX: 4680, x: 4680, y: 300, startY: 300, w: 44, h: 30, range: 64, rangeY: 30, speed: 2.3, phase: 4.1, pattern: 'hover', underwater: true },
+    { startX: 5760, x: 5760, y: 354, startY: 354, w: 48, h: 32, range: 82, rangeY: 24, speed: 2.7, phase: 5.0, pattern: 'sweep', underwater: true },
+    { startX: 6840, x: 6840, y: 298, startY: 298, w: 44, h: 30, range: 66, rangeY: 32, speed: 2.4, phase: 1.8, pattern: 'zigzag', underwater: true },
+    { startX: 7920, x: 7920, y: 350, startY: 350, w: 48, h: 32, range: 82, rangeY: 24, speed: 2.8, phase: 2.7, pattern: 'sweep', underwater: true },
+    { startX: 8700, x: 8700, y: 300, startY: 300, w: 44, h: 30, range: 56, rangeY: 30, speed: 2.5, phase: 4.7, pattern: 'hover', underwater: true }
+  ];
+  const phase18WaterZones = [
+    { x: 260, w: 970, baseY: 330, amplitude: 58, period: 6.4, phase: .3, y: 330, h: FLOOR_Y - 330 },
+    { x: 1320, w: 970, baseY: 295, amplitude: 68, period: 7.6, phase: 1.2, y: 295, h: FLOOR_Y - 295 },
+    { x: 2380, w: 970, baseY: 340, amplitude: 55, period: 6.1, phase: 2.1, y: 340, h: FLOOR_Y - 340 },
+    { x: 3440, w: 970, baseY: 300, amplitude: 72, period: 8.2, phase: 3, y: 300, h: FLOOR_Y - 300 },
+    { x: 4500, w: 970, baseY: 335, amplitude: 58, period: 6.8, phase: 4.2, y: 335, h: FLOOR_Y - 335 },
+    { x: 5560, w: 970, baseY: 295, amplitude: 68, period: 7.4, phase: 5, y: 295, h: FLOOR_Y - 295 },
+    { x: 6620, w: 970, baseY: 338, amplitude: 60, period: 6.6, phase: 1.6, y: 338, h: FLOOR_Y - 338 },
+    { x: 7680, w: 970, baseY: 300, amplitude: 70, period: 8, phase: 2.6, y: 300, h: FLOOR_Y - 300 },
+    { x: 8500, w: 800, baseY: 335, amplitude: 54, period: 6.7, phase: 4.4, y: 335, h: FLOOR_Y - 335 }
+  ];
 
   let activeGround = ground;
   let activePlatforms = platforms;
@@ -1315,6 +1384,7 @@
   let activeSpikes = spikes;
   let activeCoins = phase1Coins;
   let activeMovingObstacles = [];
+  let activeWaterZones = [];
   let activeLasers = [];
   let activeRotatingHazards = [];
   let activePortals = [];
@@ -1330,7 +1400,7 @@
   let currentPhase = 1;
 
   const input = { left: false, right: false, jumpHeld: false };
-  const player = { x: 72, y: FLOOR_Y - PLAYER_H, vx: 0, vy: 0, grounded: true, facing: 1, walkTime: 0, invulnerable: 0, supportPlatform: null };
+  const player = { x: 72, y: FLOOR_Y - PLAYER_H, vx: 0, vy: 0, grounded: true, facing: 1, walkTime: 0, invulnerable: 0, supportPlatform: null, inWater: false };
   let cameraX = 0;
   let portalCooldown = 0;
   let gravityDirection = 1;
@@ -1360,6 +1430,7 @@
   let phase16Unlocked = localStorage.getItem(SAVE_PHASE16_KEY) === 'true';
   let phase17Unlocked = localStorage.getItem(SAVE_PHASE17_KEY) === 'true';
   let phase18Unlocked = localStorage.getItem(SAVE_PHASE18_KEY) === 'true';
+  let phase19Unlocked = localStorage.getItem(SAVE_PHASE19_KEY) === 'true';
 
   updatePhaseNavigation();
 
@@ -1392,6 +1463,7 @@
     phase15Button.hidden = !phase15Unlocked || currentPhase === 15;
     phase16Button.hidden = !phase16Unlocked || currentPhase === 16;
     phase17Button.hidden = !phase17Unlocked || currentPhase === 17;
+    phase18Button.hidden = !phase18Unlocked || currentPhase === 18;
     if (currentPhase === 1) {
       phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
     } else if (currentPhase === 2) {
@@ -1426,6 +1498,8 @@
       phaseLock.textContent = phase17Unlocked ? '🔓 PHASE 17 UNLOCKED' : '🔒 PHASE 17 LOCKED';
     } else if (currentPhase === 17) {
       phaseLock.textContent = phase18Unlocked ? '🔓 PHASE 18 UNLOCKED' : '🔒 PHASE 18 LOCKED';
+    } else if (currentPhase === 18) {
+      phaseLock.textContent = phase19Unlocked ? '🔓 PHASE 19 UNLOCKED' : '🔒 PHASE 19 LOCKED';
     }
   }
 
@@ -1446,7 +1520,11 @@
     if (key === ' ' || key === 'w' || key === 'arrowup') {
       if (isDown && !input.jumpHeld) {
         startGame();
-        if (player.grounded && !complete) {
+        if (currentPhase === 18 && isPlayerInWater() && !complete) {
+          player.vy = Math.min(player.vy, -SWIM_STROKE_SPEED);
+          player.grounded = false;
+          player.supportPlatform = null;
+        } else if (player.grounded && !complete) {
           player.vy = -JUMP_SPEED * gravityDirection;
           player.grounded = false;
           player.supportPlatform = null;
@@ -1471,6 +1549,15 @@
     return a.x < b.x + b.w && a.x + width > b.x && a.y < b.y + b.h && a.y + height > b.y;
   }
 
+  function isPlayerInWater() {
+    return activeWaterZones.some(zone =>
+      player.x + PLAYER_W > zone.x &&
+      player.x < zone.x + zone.w &&
+      player.y + PLAYER_H > zone.y &&
+      player.y < FLOOR_Y
+    );
+  }
+
   function landOnSurface(surface, y) {
     player.y = y;
     player.vy = 0;
@@ -1486,7 +1573,7 @@
     } else {
       surface.source.used = true;
       surface.source.fade = .18;
-      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17) score += 25;
+      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18) score += 25;
     }
   }
 
@@ -1517,6 +1604,7 @@
     player.vy = 0;
     player.grounded = true;
     player.supportPlatform = null;
+    player.inWater = false;
     player.invulnerable = 1.1;
     if (currentPhase === 15) resetFallingBlocks();
     gameMessage.innerHTML = '<span class="message-dot"></span> Oops! Back to the last safe spot — you’ve got this.';
@@ -1526,6 +1614,10 @@
     now += dt;
     portalCooldown = Math.max(0, portalCooldown - dt);
     if (player.invulnerable > 0) player.invulnerable -= dt;
+    for (const zone of activeWaterZones) {
+      zone.y = zone.baseY + Math.sin((now / zone.period) * Math.PI * 2 + zone.phase) * zone.amplitude;
+      zone.h = FLOOR_Y - zone.y;
+    }
     if (!started || complete) return;
     elapsed += dt;
 
@@ -1619,9 +1711,14 @@
       activePlatforms.some(platform => platform.slippery && !platform.used && player.x + PLAYER_W > platform.x && player.x < platform.x + platform.w)
     );
     const inWindZone = currentPhase === 17 && activeWindZones.some(zone => overlaps(player, zone));
-    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17) {
-      const desiredVelocity = direction * RUN_SPEED;
-      const acceleration = currentPhase === 15
+    const inWater = currentPhase === 18 && isPlayerInWater();
+    if (inWater && !player.inWater) gameMessage.innerHTML = '<span class="message-dot"></span> Dive into the current — tap Space, W, or Up for a swim stroke.';
+    player.inWater = inWater;
+    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18) {
+      const desiredVelocity = direction * RUN_SPEED * (inWater ? .72 : 1);
+      const acceleration = inWater
+        ? (direction ? 1050 : 850)
+        : currentPhase === 15
         ? (direction ? 1050 : (onSlipperyPath ? 115 : 2200))
         : (currentPhase === 17 && inWindZone ? (direction ? 1400 : 950) : (direction ? 1850 : 2200));
       const velocityChange = Math.max(-acceleration * dt, Math.min(acceleration * dt, desiredVelocity - player.vx));
@@ -1672,7 +1769,12 @@
 
     const previousTop = player.y;
     const previousBottom = player.y + PLAYER_H;
-    player.vy += GRAVITY * gravityDirection * dt;
+    if (inWater) {
+      player.vy += (GRAVITY * .24 * gravityDirection - 420) * dt;
+      player.vy = Math.max(-520, Math.min(500, player.vy));
+    } else {
+      player.vy += GRAVITY * gravityDirection * dt;
+    }
     player.y += player.vy * dt;
     if (currentPhase === 17 && player.y < 8) {
       player.y = 8;
@@ -1934,7 +2036,7 @@
       completionCopy.textContent = 'You outran the rising lava and mastered the fire course! Phase 17 is now unlocked.';
       phaseUnlockBadge.textContent = phase17Unlocked ? '🔓 Phase 17 unlocked!' : '🔓 Phase 17 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 16 complete — the lava falls back!';
-    } else {
+    } else if (currentPhase === 17) {
       phase18Unlocked = localStorage.getItem(SAVE_PHASE18_KEY) !== 'true';
       localStorage.setItem(SAVE_PHASE18_KEY, 'true');
       completionEyebrow.textContent = 'WIND GAUNTLET CONQUERED';
@@ -1942,6 +2044,14 @@
       completionCopy.textContent = 'You mastered the gusts and crossed the skyway! Phase 18 is now unlocked.';
       phaseUnlockBadge.textContent = phase18Unlocked ? '🔓 Phase 18 unlocked!' : '🔓 Phase 18 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 17 complete — the skies are clear!';
+    } else {
+      phase19Unlocked = localStorage.getItem(SAVE_PHASE19_KEY) !== 'true';
+      localStorage.setItem(SAVE_PHASE19_KEY, 'true');
+      completionEyebrow.textContent = 'TIDAL GAUNTLET CONQUERED';
+      completionTitle.textContent = 'Phase 18 complete!';
+      completionCopy.textContent = 'You mastered the changing currents and underwater course! Phase 19 is now unlocked.';
+      phaseUnlockBadge.textContent = phase19Unlocked ? '🔓 Phase 19 unlocked!' : '🔓 Phase 19 unlocked';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 18 complete — the ocean path is clear!';
     }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
@@ -1971,7 +2081,11 @@
 
   function drawBackground() {
     const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-    if (currentPhase === 17) {
+    if (currentPhase === 18) {
+      sky.addColorStop(0, '#062b48');
+      sky.addColorStop(.52, '#087e9d');
+      sky.addColorStop(1, '#a0f1df');
+    } else if (currentPhase === 17) {
       sky.addColorStop(0, '#07182c');
       sky.addColorStop(.52, '#174867');
       sky.addColorStop(1, '#a8e8e8');
@@ -2171,6 +2285,23 @@
       }
       ctx.restore();
     }
+    if (currentPhase === 18) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(177, 251, 255, .16)';
+      ctx.lineWidth = 1;
+      for (let x = -((cameraX * .2) % 58); x < VIEW_W; x += 58) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, VIEW_H); ctx.stroke();
+      }
+      for (let i = 0; i < 32; i++) {
+        const x = (i * 197 - cameraX * .14) % (VIEW_W + 24);
+        const y = 24 + (i * 73) % 300;
+        ctx.fillStyle = i % 2 ? 'rgba(181, 249, 246, .62)' : 'rgba(80, 224, 232, .7)';
+        ctx.beginPath();
+        ctx.arc(x < 0 ? x + VIEW_W + 24 : x, y, i % 5 === 0 ? 2 : 1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
     if (currentPhase === 13) {
       ctx.save();
       ctx.strokeStyle = 'rgba(86, 230, 255, .15)';
@@ -2211,7 +2342,7 @@
     ctx.beginPath(); ctx.arc(sunX, 100, 62, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = currentPhase === 17 ? '#c5fbff' : (currentPhase === 16 ? '#ffc06a' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#a8c4ff' : (currentPhase === 13 ? '#c27bff' : (currentPhase === 12 ? '#65f5ff' : (currentPhase === 11 ? '#df76ff' : (currentPhase === 10 ? '#77f4ff' : '#ffe58d')))))));
     ctx.beginPath(); ctx.arc(sunX, 100, 37, 0, Math.PI * 2); ctx.fill();
-    if (currentPhase !== 10 && currentPhase !== 11 && currentPhase !== 12 && currentPhase !== 13 && currentPhase !== 14 && currentPhase !== 15 && currentPhase !== 16 && currentPhase !== 17) {
+    if (currentPhase !== 10 && currentPhase !== 11 && currentPhase !== 12 && currentPhase !== 13 && currentPhase !== 14 && currentPhase !== 15 && currentPhase !== 16 && currentPhase !== 17 && currentPhase !== 18) {
       drawCloud(165 - cameraX * .14 % 1100, 116, .8);
       drawCloud(520 - cameraX * .11 % 1250, 175, .58);
       drawCloud(925 - cameraX * .13 % 1400, 90, .72);
@@ -2323,12 +2454,14 @@
       }
     }
 
+    for (const zone of activeWaterZones) drawWaterZone(zone);
+
     for (const platform of activePlatforms) {
       const x = platform.x - cameraX;
       if (x + platform.w < -5 || x > VIEW_W + 5) continue;
       if (platform.used && platform.fade <= 0) continue;
       ctx.save();
-      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17;
+      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18;
       if (platform.used) ctx.globalAlpha = Math.min(1, platform.fade / (platform.disappearAfterLanding ? .24 : .18));
       if (platform.collapseTimer != null && platform.collapseTimer < .24 && Math.floor(now * 18) % 2 === 0) ctx.globalAlpha = .42;
       ctx.shadowColor = neonLevel && platform.moving ? (currentPhase === 17 ? '#85f4ff' : (currentPhase === 16 ? '#ff642d' : (currentPhase === 9 ? '#ff4b9b' : '#49f4ff'))) : 'transparent';
@@ -2474,6 +2607,45 @@
     ctx.restore();
   }
 
+  function drawWaterZone(zone) {
+    const x = zone.x - cameraX;
+    if (x + zone.w < 0 || x > VIEW_W) return;
+    const surfaceY = zone.y;
+    const water = ctx.createLinearGradient(0, surfaceY, 0, FLOOR_Y);
+    water.addColorStop(0, 'rgba(57, 224, 240, .54)');
+    water.addColorStop(.16, 'rgba(20, 142, 183, .72)');
+    water.addColorStop(1, 'rgba(5, 47, 100, .9)');
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x, surfaceY);
+    for (let offset = 0; offset <= zone.w; offset += 28) {
+      ctx.lineTo(x + offset, surfaceY + Math.sin((zone.x + offset) * .027 + now * 2.8) * 4);
+    }
+    ctx.lineTo(x + zone.w, FLOOR_Y);
+    ctx.lineTo(x, FLOOR_Y);
+    ctx.closePath();
+    ctx.fillStyle = water;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(192, 255, 250, .88)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let offset = 0; offset <= zone.w; offset += 28) {
+      const y = surfaceY + Math.sin((zone.x + offset) * .027 + now * 2.8) * 4;
+      if (offset === 0) ctx.moveTo(x + offset, y);
+      else ctx.lineTo(x + offset, y);
+    }
+    ctx.stroke();
+    for (let i = 0; i < 9; i++) {
+      const bubbleX = x + 24 + ((i * 113 + now * (18 + i % 3 * 7)) % Math.max(1, zone.w - 24));
+      const bubbleY = surfaceY + 22 + ((i * 47 + now * (25 + i % 4 * 5)) % Math.max(1, FLOOR_Y - surfaceY - 30));
+      ctx.fillStyle = 'rgba(201, 255, 249, .52)';
+      ctx.beginPath();
+      ctx.arc(bubbleX, bubbleY, i % 3 === 0 ? 3 : 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function drawFireHazard(hazard) {
     const x = hazard.x - cameraX;
     if (x + hazard.w < -10 || x > VIEW_W + 10) return;
@@ -2506,6 +2678,39 @@
     const x = obstacle.x - cameraX;
     if (x + obstacle.w < -10 || x > VIEW_W + 10) return;
     const bob = Math.sin(now * 10 + obstacle.phase) * 2;
+    if (obstacle.underwater) {
+      ctx.save();
+      ctx.translate(x + obstacle.w / 2, obstacle.y + obstacle.h / 2 + bob);
+      ctx.shadowColor = '#7bfff1';
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = '#22b8c5';
+      ctx.beginPath();
+      ctx.moveTo(-obstacle.w * .48, 0);
+      ctx.lineTo(-obstacle.w * .72, -obstacle.h * .38);
+      ctx.lineTo(-obstacle.w * .68, obstacle.h * .38);
+      ctx.closePath();
+      ctx.fill();
+      const fish = ctx.createLinearGradient(-obstacle.w / 2, 0, obstacle.w / 2, 0);
+      fish.addColorStop(0, '#34cfda');
+      fish.addColorStop(1, '#e1fff1');
+      ctx.fillStyle = fish;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, obstacle.w * .48, obstacle.h * .42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#083e68';
+      ctx.beginPath();
+      ctx.arc(obstacle.w * .22, -obstacle.h * .08, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(217, 255, 246, .8)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-obstacle.w * .05, -obstacle.h * .34);
+      ctx.quadraticCurveTo(obstacle.w * .08, -obstacle.h * .6, obstacle.w * .28, -obstacle.h * .28);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
     if (obstacle.floating) {
       ctx.save();
       ctx.translate(x + obstacle.w / 2, obstacle.y + obstacle.h / 2 + bob);
@@ -2919,7 +3124,7 @@
     if (x < -50 || x > VIEW_W + 50) return;
     const finalFlag = currentPhase === 7;
     const levelTwoFlag = currentPhase >= 8 && currentPhase <= 15;
-    const levelThreeFlag = currentPhase === 16 || currentPhase === 17;
+    const levelThreeFlag = currentPhase === 16 || currentPhase === 17 || currentPhase === 18;
     const laserFlag = currentPhase === 9;
     const phaseTenFlag = currentPhase === 10;
     const phaseElevenFlag = currentPhase === 11;
@@ -2929,11 +3134,27 @@
     const phaseFifteenFlag = currentPhase === 15;
     const phaseSixteenFlag = currentPhase === 16;
     const phaseSeventeenFlag = currentPhase === 17;
-    ctx.fillStyle = phaseSeventeenFlag ? '#e9fcff' : (phaseSixteenFlag ? '#ffe0a0' : (phaseFifteenFlag ? '#e9fbff' : (phaseFourteenFlag ? '#bddfff' : (phaseThirteenFlag ? '#e5c5ff' : (phaseTwelveFlag ? '#a8fbff' : (laserFlag ? '#fff2fa' : (phaseElevenFlag ? '#f3c4ff' : (phaseTenFlag ? '#a1ffff' : (levelTwoFlag ? '#c4fbff' : (finalFlag ? '#fff8d6' : '#fff4d5')))))))))); ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
-    ctx.fillStyle = phaseSeventeenFlag ? '#42cce3' : (phaseSixteenFlag ? '#f65b2b' : (phaseFifteenFlag ? '#75cce8' : (phaseFourteenFlag ? '#72aaff' : (phaseThirteenFlag ? '#ad64ff' : (phaseTwelveFlag ? '#26dff2' : (laserFlag ? '#ff4b9b' : (phaseElevenFlag ? '#d34cff' : (phaseTenFlag ? '#54e8ff' : (levelTwoFlag ? '#52f0e2' : (finalFlag ? '#ffe066' : '#5e72c8')))))))))); ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
-    ctx.fillStyle = phaseSeventeenFlag ? '#b7f7ff' : (phaseSixteenFlag ? '#ffbd4b' : (phaseFifteenFlag ? '#c7efff' : (phaseFourteenFlag ? '#ad7aff' : (phaseThirteenFlag ? '#46e7ff' : (phaseTwelveFlag ? '#657aff' : (laserFlag ? '#ff2d79' : (phaseElevenFlag ? '#8e4de4' : (phaseTenFlag ? '#9567ff' : (levelTwoFlag ? '#5479ff' : (finalFlag ? '#39d6c0' : '#ff6f80'))))))))));
+    const phaseEighteenFlag = currentPhase === 18;
+    const phaseFlagPalettes = {
+      7: ['#fff8d6', '#ffe066', '#39d6c0'],
+      8: ['#c4fbff', '#52f0e2', '#5479ff'],
+      9: ['#fff2fa', '#ff4b9b', '#ff2d79'],
+      10: ['#a1ffff', '#54e8ff', '#9567ff'],
+      11: ['#f3c4ff', '#d34cff', '#8e4de4'],
+      12: ['#a8fbff', '#26dff2', '#657aff'],
+      13: ['#e5c5ff', '#ad64ff', '#46e7ff'],
+      14: ['#bddfff', '#72aaff', '#ad7aff'],
+      15: ['#e9fbff', '#75cce8', '#c7efff'],
+      16: ['#ffe0a0', '#f65b2b', '#ffbd4b'],
+      17: ['#e9fcff', '#42cce3', '#b7f7ff'],
+      18: ['#e4fff8', '#16c5d0', '#1b9ed0']
+    };
+    const flagPalette = phaseFlagPalettes[currentPhase] || ['#fff4d5', '#5e72c8', '#ff6f80'];
+    ctx.fillStyle = flagPalette[0]; ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
+    ctx.fillStyle = flagPalette[1]; ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
+    ctx.fillStyle = flagPalette[2];
     ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag || levelThreeFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
-    const flagLabel = phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
+    const flagLabel = phaseEighteenFlag ? 'PHASE 18' : phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
     ctx.fillStyle = '#fff'; ctx.font = '800 10px "DM Sans", sans-serif'; ctx.fillText(flagLabel, x + 12, FLOOR_Y - 108);
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.beginPath(); ctx.ellipse(x + 2, FLOOR_Y + 2, 25, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
@@ -3002,6 +3223,7 @@
     player.walkTime = 0;
     player.invulnerable = 0;
     player.supportPlatform = null;
+    player.inWater = false;
     cameraX = 0;
     portalCooldown = 0;
     gravityDirection = 1;
@@ -3069,6 +3291,7 @@
     if (phase === 15 && !phase15Unlocked) return;
     if (phase === 16 && !phase16Unlocked) return;
     if (phase === 17 && !phase17Unlocked) return;
+    if (phase === 18 && !phase18Unlocked) return;
     currentPhase = phase;
     gravityDirection = 1;
     activeLasers = [];
@@ -3079,6 +3302,7 @@
     activeFallingBlocks = [];
     activeFireHazards = [];
     activeWindZones = [];
+    activeWaterZones = [];
     activeLava = null;
     activeDoors = [];
     activeKeys = [];
@@ -3367,6 +3591,24 @@
       gameSubtitle.textContent = 'Read the gusts, ride the updrafts, and keep your footing on narrow moving platforms.';
       canvas.setAttribute('aria-label', 'Level 3 Phase 17 wind platform challenge. Strong wind zones push the player horizontally and vertically. Avoid floating obstacles and floor traps, and cross gaps using temporary and moving platforms. Use left and right arrows or A and D to move. Press Space or W to jump.');
       document.getElementById('game').setAttribute('aria-label', 'Level 3 Phase 17 wind challenge');
+    } else if (phase === 18) {
+      WORLD_W = 9300;
+      FINISH_X = 9120;
+      activeGround = phase18Ground;
+      activePlatforms = phase18Platforms;
+      activeCrates = [];
+      activeSpikes = phase18Traps;
+      activeCoins = phase18Coins;
+      activeMovingObstacles = phase18MovingObstacles;
+      activeWaterZones = phase18WaterZones;
+      activeCheckpoints = [1000, 2120, 3240, 4360, 5480, 6600, 7720, 8840];
+      phaseLabel.textContent = 'LEVEL 3 · PHASE 18';
+      phaseName.textContent = 'RISING TIDE CHALLENGE';
+      gameEyebrow.textContent = 'AQUATIC SYSTEMS ONLINE';
+      gameTitle.innerHTML = 'Into the blue <span aria-hidden="true">≈</span>';
+      gameSubtitle.textContent = 'Swim through shifting tides, dodge underwater hazards, and keep moving across floating, one-landing platforms.';
+      canvas.setAttribute('aria-label', 'Level 3 Phase 18 water platform challenge. Rising and falling water zones reduce gravity and slow movement. Tap Space, W, or Up to swim upward. Avoid underwater moving hazards, floor traps, and gaps. Temporary platforms disappear after one landing. Use left and right arrows or A and D to move. Reach the finish flag to unlock Phase 19.');
+      document.getElementById('game').setAttribute('aria-label', 'Level 3 Phase 18 rising tide challenge');
     } else {
       WORLD_W = 4700;
       FINISH_X = 4480;
@@ -3409,6 +3651,7 @@
   phase15Button.addEventListener('click', () => selectPhase(15));
   phase16Button.addEventListener('click', () => selectPhase(16));
   phase17Button.addEventListener('click', () => selectPhase(17));
+  phase18Button.addEventListener('click', () => selectPhase(18));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
