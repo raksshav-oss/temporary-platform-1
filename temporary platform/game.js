@@ -36,6 +36,7 @@
   const phase13Button = document.getElementById('phase13Button');
   const phase14Button = document.getElementById('phase14Button');
   const phase15Button = document.getElementById('phase15Button');
+  const phase16Button = document.getElementById('phase16Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
@@ -62,6 +63,7 @@
   const SAVE_PHASE14_KEY = 'temporary-platforms-phase14-unlocked';
   const SAVE_PHASE15_KEY = 'temporary-platforms-phase15-unlocked';
   const SAVE_PHASE16_KEY = 'temporary-platforms-phase16-unlocked';
+  const SAVE_PHASE17_KEY = 'temporary-platforms-phase17-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -1184,6 +1186,69 @@
     { x: 6760, startX: 6760, y: 75, startY: 75, w: 54, h: 50, triggerRange: 180, triggered: false, warning: 0, falling: false, settled: false, vy: 0, settleTimer: 0 },
     { x: 7860, startX: 7860, y: 75, startY: 75, w: 56, h: 52, triggerRange: 180, triggered: false, warning: 0, falling: false, settled: false, vy: 0, settleTimer: 0 }
   ];
+  const phase16Ground = [
+    { x: 0, w: 650 }, { x: 900, w: 840 }, { x: 1980, w: 840 },
+    { x: 3060, w: 840 }, { x: 4140, w: 840 }, { x: 5220, w: 840 },
+    { x: 6300, w: 840 }, { x: 7380, w: 840 }, { x: 8460, w: 540 }
+  ];
+  const phase16Platforms = [
+    { x: 600, y: 356, w: 88, h: 17, temporary: true, used: false, fade: 0 },
+    { x: 760, y: 322, w: 104, h: 17, moving: true, startX: 760, startY: 322, rangeX: 28, rangeY: 12, speed: 1.5, phase: .4 },
+    { x: 840, y: 366, w: 76, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 1690, y: 356, w: 88, h: 17, temporary: true, used: false, fade: 0 },
+    { x: 1840, y: 318, w: 108, h: 17, moving: true, startX: 1840, startY: 318, rangeX: 32, rangeY: 14, speed: 1.7, phase: 1.2 },
+    { x: 1925, y: 366, w: 76, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 2770, y: 356, w: 88, h: 17, temporary: true, used: false, fade: 0 },
+    { x: 2920, y: 320, w: 104, h: 17, moving: true, startX: 2920, startY: 320, rangeX: 30, rangeY: 12, speed: 1.6, phase: 2.1 },
+    { x: 3005, y: 366, w: 76, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 3850, y: 356, w: 88, h: 17, temporary: true, used: false, fade: 0 },
+    { x: 4000, y: 318, w: 108, h: 17, moving: true, startX: 4000, startY: 318, rangeX: 32, rangeY: 14, speed: 1.8, phase: 3.2 },
+    { x: 4085, y: 366, w: 76, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 4930, y: 356, w: 88, h: 17, temporary: true, used: false, fade: 0 },
+    { x: 5080, y: 322, w: 104, h: 17, moving: true, startX: 5080, startY: 322, rangeX: 30, rangeY: 12, speed: 1.6, phase: 4.1 },
+    { x: 5165, y: 366, w: 76, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 6010, y: 356, w: 88, h: 17, temporary: true, used: false, fade: 0 },
+    { x: 6160, y: 318, w: 108, h: 17, moving: true, startX: 6160, startY: 318, rangeX: 32, rangeY: 14, speed: 1.8, phase: 5.1 },
+    { x: 6245, y: 366, w: 76, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 7090, y: 356, w: 88, h: 17, temporary: true, used: false, fade: 0 },
+    { x: 7240, y: 322, w: 104, h: 17, moving: true, startX: 7240, startY: 322, rangeX: 30, rangeY: 12, speed: 1.7, phase: 5.8 },
+    { x: 7325, y: 366, w: 76, h: 16, temporary: true, used: false, fade: 0 },
+    { x: 8170, y: 356, w: 88, h: 17, temporary: true, used: false, fade: 0 },
+    { x: 8320, y: 320, w: 104, h: 17, moving: true, startX: 8320, startY: 320, rangeX: 28, rangeY: 12, speed: 1.6, phase: 2.8 }
+  ];
+  const phase16Traps = [
+    { x: 1120, y: FLOOR_Y - 22, w: 72, h: 22 }, { x: 2260, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 3340, y: FLOOR_Y - 22, w: 74, h: 22 }, { x: 4420, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 5500, y: FLOOR_Y - 22, w: 76, h: 22 }, { x: 6580, y: FLOOR_Y - 22, w: 74, h: 22 },
+    { x: 7660, y: FLOOR_Y - 22, w: 78, h: 22 }, { x: 8590, y: FLOOR_Y - 22, w: 72, h: 22 }
+  ];
+  const phase16Coins = [
+    { x: 160, y: 390 }, { x: 620, y: 315 }, { x: 1040, y: 390 }, { x: 1580, y: 280 },
+    { x: 2120, y: 390 }, { x: 2660, y: 280 }, { x: 3200, y: 390 }, { x: 3740, y: 280 },
+    { x: 4280, y: 390 }, { x: 4820, y: 280 }, { x: 5360, y: 390 }, { x: 5900, y: 280 },
+    { x: 6440, y: 390 }, { x: 6980, y: 280 }, { x: 7520, y: 390 }, { x: 8060, y: 280 },
+    { x: 8660, y: 390 }
+  ].map(coin => ({ ...coin, collected: false, phase: Math.random() * Math.PI * 2 }));
+  const phase16MovingObstacles = [
+    { startX: 1280, x: 1280, y: 288, startY: 288, w: 42, h: 42, range: 24, rangeY: 48, speed: 2.6, phase: .5, pattern: 'hover', fire: true },
+    { startX: 2460, x: 2460, y: 300, startY: 300, w: 44, h: 44, range: 76, rangeY: 22, speed: 2.9, phase: 1.7, pattern: 'sweep', fire: true },
+    { startX: 3540, x: 3540, y: 278, startY: 278, w: 42, h: 42, range: 28, rangeY: 46, speed: 2.8, phase: 2.8, pattern: 'zigzag', fire: true },
+    { startX: 4620, x: 4620, y: 300, startY: 300, w: 44, h: 44, range: 80, rangeY: 20, speed: 3.0, phase: 3.9, pattern: 'sweep', fire: true },
+    { startX: 5700, x: 5700, y: 278, startY: 278, w: 42, h: 42, range: 28, rangeY: 46, speed: 2.9, phase: 4.8, pattern: 'hover', fire: true },
+    { startX: 6780, x: 6780, y: 300, startY: 300, w: 44, h: 44, range: 84, rangeY: 20, speed: 3.1, phase: 5.6, pattern: 'sweep', fire: true },
+    { startX: 7860, x: 7860, y: 278, startY: 278, w: 42, h: 42, range: 28, rangeY: 46, speed: 3.0, phase: 1.2, pattern: 'zigzag', fire: true }
+  ];
+  const phase16FireHazards = [
+    { x: 480, y: FLOOR_Y - 90, w: 36, h: 90, period: 2.3, phase: .3, active: true },
+    { x: 1510, y: FLOOR_Y - 118, w: 40, h: 118, period: 2.7, phase: 1.2, active: true },
+    { x: 2550, y: FLOOR_Y - 92, w: 36, h: 92, period: 2.4, phase: 2.3, active: true },
+    { x: 3630, y: FLOOR_Y - 122, w: 42, h: 122, period: 2.9, phase: .8, active: true },
+    { x: 4710, y: FLOOR_Y - 96, w: 38, h: 96, period: 2.5, phase: 1.8, active: true },
+    { x: 5790, y: FLOOR_Y - 122, w: 42, h: 122, period: 2.8, phase: 2.9, active: true },
+    { x: 6870, y: FLOOR_Y - 94, w: 38, h: 94, period: 2.4, phase: .6, active: true },
+    { x: 7950, y: FLOOR_Y - 120, w: 42, h: 120, period: 2.8, phase: 1.6, active: true }
+  ];
+  const phase16Lava = { y: VIEW_H - 5, startY: VIEW_H - 5, minY: FLOOR_Y + 5, riseSpeed: 3.8 };
 
   let activeGround = ground;
   let activePlatforms = platforms;
@@ -1197,6 +1262,8 @@
   let activeCeilings = [];
   let activeGravityZones = [];
   let activeFallingBlocks = [];
+  let activeFireHazards = [];
+  let activeLava = null;
   let activeDoors = [];
   let activeKeys = [];
   let activeCheckpoints = [1250, 2170, 3020, 3910];
@@ -1231,6 +1298,7 @@
   let phase14Unlocked = localStorage.getItem(SAVE_PHASE14_KEY) === 'true';
   let phase15Unlocked = localStorage.getItem(SAVE_PHASE15_KEY) === 'true';
   let phase16Unlocked = localStorage.getItem(SAVE_PHASE16_KEY) === 'true';
+  let phase17Unlocked = localStorage.getItem(SAVE_PHASE17_KEY) === 'true';
 
   updatePhaseNavigation();
 
@@ -1261,6 +1329,7 @@
     phase13Button.hidden = !phase13Unlocked || currentPhase === 13;
     phase14Button.hidden = !phase14Unlocked || currentPhase === 14;
     phase15Button.hidden = !phase15Unlocked || currentPhase === 15;
+    phase16Button.hidden = !phase16Unlocked || currentPhase === 16;
     if (currentPhase === 1) {
       phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
     } else if (currentPhase === 2) {
@@ -1291,6 +1360,8 @@
       phaseLock.textContent = phase15Unlocked ? '🔓 PHASE 15 UNLOCKED' : '🔒 PHASE 15 LOCKED';
     } else if (currentPhase === 15) {
       phaseLock.textContent = phase16Unlocked ? '🔓 PHASE 16 UNLOCKED' : '🔒 PHASE 16 LOCKED';
+    } else if (currentPhase === 16) {
+      phaseLock.textContent = phase17Unlocked ? '🔓 PHASE 17 UNLOCKED' : '🔒 PHASE 17 LOCKED';
     }
   }
 
@@ -1351,7 +1422,7 @@
     } else {
       surface.source.used = true;
       surface.source.fade = .18;
-      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15) score += 25;
+      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16) score += 25;
     }
   }
 
@@ -1440,6 +1511,10 @@
       laser.active = laser.alwaysOn || Math.sin(cycle) > -.12;
     }
     for (const hazard of activeRotatingHazards) hazard.angle += hazard.speed * dt;
+    for (const hazard of activeFireHazards) {
+      hazard.active = Math.sin((now / hazard.period) * Math.PI * 2 + hazard.phase) > -.22;
+    }
+    if (activeLava) activeLava.y = Math.max(activeLava.minY, activeLava.y - activeLava.riseSpeed * dt);
     for (const block of activeFallingBlocks) {
       if (block.settled) {
         block.settleTimer -= dt;
@@ -1479,7 +1554,7 @@
       activeGround.some(section => section.slippery && player.x + PLAYER_W > section.x && player.x < section.x + section.w) ||
       activePlatforms.some(platform => platform.slippery && !platform.used && player.x + PLAYER_W > platform.x && player.x < platform.x + platform.w)
     );
-    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15) {
+    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16) {
       const desiredVelocity = direction * RUN_SPEED;
       const acceleration = currentPhase === 15
         ? (direction ? 1050 : (onSlipperyPath ? 115 : 2200))
@@ -1569,6 +1644,11 @@
       const hazard = { x: spike.x + 5, y: spike.y + 8, w: spike.w - 10, h: spike.h - 8 };
       if (player.invulnerable <= 0 && overlaps(player, hazard)) respawn();
     }
+
+    for (const hazard of activeFireHazards) {
+      if (hazard.active && player.invulnerable <= 0 && overlaps(player, hazard)) respawn();
+    }
+    if (activeLava && player.invulnerable <= 0 && player.y + PLAYER_H >= activeLava.y) respawn();
 
     for (const obstacle of activeMovingObstacles) {
       if (player.invulnerable <= 0 && overlaps(player, obstacle)) respawn();
@@ -1756,7 +1836,7 @@
       completionCopy.textContent = 'You mastered both gravity fields! Phase 15 is now unlocked.';
       phaseUnlockBadge.textContent = phase15Unlocked ? '🔓 Phase 15 unlocked!' : '🔓 Phase 15 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 14 complete — gravity stabilized!';
-    } else {
+    } else if (currentPhase === 15) {
       phase16Unlocked = localStorage.getItem(SAVE_PHASE16_KEY) !== 'true';
       localStorage.setItem(SAVE_PHASE16_KEY, 'true');
       completionEyebrow.textContent = 'FROST FRONTIER CONQUERED';
@@ -1764,6 +1844,14 @@
       completionCopy.textContent = 'You crossed the frozen course! Phase 16 is now unlocked.';
       phaseUnlockBadge.textContent = phase16Unlocked ? '🔓 Phase 16 unlocked!' : '🔓 Phase 16 unlocked';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 15 complete — the ice has thawed!';
+    } else {
+      phase17Unlocked = localStorage.getItem(SAVE_PHASE17_KEY) !== 'true';
+      localStorage.setItem(SAVE_PHASE17_KEY, 'true');
+      completionEyebrow.textContent = 'FIRESTORM FRONTIER CONQUERED';
+      completionTitle.textContent = 'Phase 16 complete!';
+      completionCopy.textContent = 'You outran the rising lava and mastered the fire course! Phase 17 is now unlocked.';
+      phaseUnlockBadge.textContent = phase17Unlocked ? '🔓 Phase 17 unlocked!' : '🔓 Phase 17 unlocked';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 16 complete — the lava falls back!';
     }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
@@ -1793,7 +1881,11 @@
 
   function drawBackground() {
     const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-    if (currentPhase === 15) {
+    if (currentPhase === 16) {
+      sky.addColorStop(0, '#170817');
+      sky.addColorStop(.52, '#71232b');
+      sky.addColorStop(1, '#f17332');
+    } else if (currentPhase === 15) {
       sky.addColorStop(0, '#07182e');
       sky.addColorStop(.5, '#174b70');
       sky.addColorStop(1, '#b7e8f4');
@@ -1953,6 +2045,24 @@
       }
       ctx.restore();
     }
+    if (currentPhase === 16) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 115, 39, .14)';
+      ctx.lineWidth = 1;
+      for (let x = -((cameraX * .24) % 46); x < VIEW_W; x += 46) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 430); ctx.stroke();
+      }
+      for (let y = 24; y < 430; y += 46) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VIEW_W, y); ctx.stroke();
+      }
+      for (let i = 0; i < 32; i++) {
+        const x = (i * 181 - cameraX * .18) % (VIEW_W + 24);
+        const y = (i * 73 + now * (18 + i % 4 * 5)) % (VIEW_H - 100);
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 215, 125, .8)' : 'rgba(255, 111, 44, .7)';
+        ctx.fillRect(x < 0 ? x + VIEW_W + 24 : x, y, i % 5 === 0 ? 3 : 2, i % 5 === 0 ? 3 : 2);
+      }
+      ctx.restore();
+    }
     if (currentPhase === 13) {
       ctx.save();
       ctx.strokeStyle = 'rgba(86, 230, 255, .15)';
@@ -1989,11 +2099,11 @@
 
     ctx.save();
     const sunX = 770 - cameraX * .05;
-    ctx.fillStyle = currentPhase === 15 ? 'rgba(198, 244, 255, .25)' : (currentPhase === 14 ? 'rgba(139, 158, 255, .19)' : (currentPhase === 13 ? 'rgba(176, 97, 255, .19)' : (currentPhase === 12 ? 'rgba(63, 247, 255, .17)' : (currentPhase === 11 ? 'rgba(218, 91, 255, .16)' : (currentPhase === 10 ? 'rgba(54, 241, 255, .13)' : 'rgba(255, 238, 162, .22)')))));
+    ctx.fillStyle = currentPhase === 16 ? 'rgba(255, 100, 34, .27)' : (currentPhase === 15 ? 'rgba(198, 244, 255, .25)' : (currentPhase === 14 ? 'rgba(139, 158, 255, .19)' : (currentPhase === 13 ? 'rgba(176, 97, 255, .19)' : (currentPhase === 12 ? 'rgba(63, 247, 255, .17)' : (currentPhase === 11 ? 'rgba(218, 91, 255, .16)' : (currentPhase === 10 ? 'rgba(54, 241, 255, .13)' : 'rgba(255, 238, 162, .22)'))))));
     ctx.beginPath(); ctx.arc(sunX, 100, 62, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#a8c4ff' : (currentPhase === 13 ? '#c27bff' : (currentPhase === 12 ? '#65f5ff' : (currentPhase === 11 ? '#df76ff' : (currentPhase === 10 ? '#77f4ff' : '#ffe58d')))));
+    ctx.fillStyle = currentPhase === 16 ? '#ffc06a' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#a8c4ff' : (currentPhase === 13 ? '#c27bff' : (currentPhase === 12 ? '#65f5ff' : (currentPhase === 11 ? '#df76ff' : (currentPhase === 10 ? '#77f4ff' : '#ffe58d'))))));
     ctx.beginPath(); ctx.arc(sunX, 100, 37, 0, Math.PI * 2); ctx.fill();
-    if (currentPhase !== 10 && currentPhase !== 11 && currentPhase !== 12 && currentPhase !== 13 && currentPhase !== 14 && currentPhase !== 15) {
+    if (currentPhase !== 10 && currentPhase !== 11 && currentPhase !== 12 && currentPhase !== 13 && currentPhase !== 14 && currentPhase !== 15 && currentPhase !== 16) {
       drawCloud(165 - cameraX * .14 % 1100, 116, .8);
       drawCloud(520 - cameraX * .11 % 1250, 175, .58);
       drawCloud(925 - cameraX * .13 % 1400, 90, .72);
@@ -2004,9 +2114,9 @@
     ctx.translate(-(cameraX * .18 % 520), 0);
     for (let i = -1; i < 4; i++) {
       const x = i * 520;
-      ctx.fillStyle = currentPhase === 15 ? '#214b6d' : (currentPhase === 14 ? '#203456' : (currentPhase === 13 ? '#282453' : (currentPhase === 12 ? '#123853' : (currentPhase === 11 ? '#1b2f58' : (currentPhase === 10 ? '#1a4260' : (currentPhase === 2 ? '#a79cdb' : (currentPhase === 6 ? '#579a9e' : (currentPhase === 7 ? '#bf78a9' : (currentPhase === 8 ? '#28678b' : (currentPhase === 9 ? '#61365f' : '#99d6d1'))))))))));
+      ctx.fillStyle = currentPhase === 16 ? '#61252b' : (currentPhase === 15 ? '#214b6d' : (currentPhase === 14 ? '#203456' : (currentPhase === 13 ? '#282453' : (currentPhase === 12 ? '#123853' : (currentPhase === 11 ? '#1b2f58' : (currentPhase === 10 ? '#1a4260' : (currentPhase === 2 ? '#a79cdb' : (currentPhase === 6 ? '#579a9e' : (currentPhase === 7 ? '#bf78a9' : (currentPhase === 8 ? '#28678b' : (currentPhase === 9 ? '#61365f' : '#99d6d1')))))))))));
       ctx.beginPath(); ctx.moveTo(x, 388); ctx.lineTo(x + 150, 200); ctx.lineTo(x + 310, 388); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = currentPhase === 15 ? '#407594' : (currentPhase === 14 ? '#2d4b77' : (currentPhase === 13 ? '#42306c' : (currentPhase === 12 ? '#1c4f6a' : (currentPhase === 11 ? '#2b426c' : (currentPhase === 10 ? '#27627a' : (currentPhase === 2 ? '#c8a9d8' : (currentPhase === 6 ? '#78b7a5' : (currentPhase === 7 ? '#e8949d' : (currentPhase === 8 ? '#397b91' : (currentPhase === 9 ? '#853c73' : '#b6e4d7'))))))))));
+      ctx.fillStyle = currentPhase === 16 ? '#a34032' : (currentPhase === 15 ? '#407594' : (currentPhase === 14 ? '#2d4b77' : (currentPhase === 13 ? '#42306c' : (currentPhase === 12 ? '#1c4f6a' : (currentPhase === 11 ? '#2b426c' : (currentPhase === 10 ? '#27627a' : (currentPhase === 2 ? '#c8a9d8' : (currentPhase === 6 ? '#78b7a5' : (currentPhase === 7 ? '#e8949d' : (currentPhase === 8 ? '#397b91' : (currentPhase === 9 ? '#853c73' : '#b6e4d7')))))))))));
       ctx.beginPath(); ctx.moveTo(x + 190, 388); ctx.lineTo(x + 385, 235); ctx.lineTo(x + 540, 388); ctx.closePath(); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.62)';
       ctx.beginPath(); ctx.moveTo(x + 150, 200); ctx.lineTo(x + 105, 258); ctx.lineTo(x + 171, 243); ctx.lineTo(x + 207, 269); ctx.closePath(); ctx.fill();
@@ -2017,25 +2127,25 @@
     ctx.translate(-(cameraX * .32 % 620), 0);
     for (let i = -1; i < 3; i++) {
       const x = i * 620;
-      ctx.fillStyle = currentPhase === 15 ? '#173a58' : (currentPhase === 14 ? '#182644' : (currentPhase === 13 ? '#1b183c' : (currentPhase === 12 ? '#0b2442' : (currentPhase === 11 ? '#171c3a' : (currentPhase === 10 ? '#12314f' : (currentPhase === 2 ? '#c77fa8' : (currentPhase === 6 ? '#e19a68' : (currentPhase === 7 ? '#e3637f' : (currentPhase === 8 ? '#1b536f' : (currentPhase === 9 ? '#391e54' : '#77c9a9'))))))))));
+      ctx.fillStyle = currentPhase === 16 ? '#361b25' : (currentPhase === 15 ? '#173a58' : (currentPhase === 14 ? '#182644' : (currentPhase === 13 ? '#1b183c' : (currentPhase === 12 ? '#0b2442' : (currentPhase === 11 ? '#171c3a' : (currentPhase === 10 ? '#12314f' : (currentPhase === 2 ? '#c77fa8' : (currentPhase === 6 ? '#e19a68' : (currentPhase === 7 ? '#e3637f' : (currentPhase === 8 ? '#1b536f' : (currentPhase === 9 ? '#391e54' : '#77c9a9')))))))))));
       ctx.beginPath(); ctx.moveTo(x, 450); ctx.quadraticCurveTo(x + 170, 335, x + 330, 430); ctx.quadraticCurveTo(x + 475, 500, x + 630, 400); ctx.lineTo(x + 630, 480); ctx.lineTo(x, 480); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
 
-    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15) {
+    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16) {
       ctx.save();
-      ctx.translate(-(cameraX * (currentPhase === 15 ? .34 : (currentPhase === 14 ? .32 : (currentPhase === 13 ? .3 : (currentPhase === 12 ? .28 : (currentPhase === 11 ? .24 : .2))))) % 280), 0);
+      ctx.translate(-(cameraX * (currentPhase === 16 ? .35 : (currentPhase === 15 ? .34 : (currentPhase === 14 ? .32 : (currentPhase === 13 ? .3 : (currentPhase === 12 ? .28 : (currentPhase === 11 ? .24 : .2)))))) % 280), 0);
       for (let i = -1; i < 6; i++) {
         const x = i * 280;
-        ctx.fillStyle = currentPhase === 15 ? (i % 2 ? '#214c6d' : '#2c5e7d') : (currentPhase === 14 ? (i % 2 ? '#1c3150' : '#29325d') : (currentPhase === 13 ? (i % 2 ? '#221b48' : '#302057') : (currentPhase === 12 ? (i % 2 ? '#103a55' : '#16445d') : (currentPhase === 11 ? (i % 2 ? '#1c2045' : '#28204e') : (i % 2 ? '#132849' : '#182f52')))));
+        ctx.fillStyle = currentPhase === 16 ? (i % 2 ? '#44212a' : '#5e272b') : (currentPhase === 15 ? (i % 2 ? '#214c6d' : '#2c5e7d') : (currentPhase === 14 ? (i % 2 ? '#1c3150' : '#29325d') : (currentPhase === 13 ? (i % 2 ? '#221b48' : '#302057') : (currentPhase === 12 ? (i % 2 ? '#103a55' : '#16445d') : (currentPhase === 11 ? (i % 2 ? '#1c2045' : '#28204e') : (i % 2 ? '#132849' : '#182f52'))))));
         ctx.fillRect(x, 188 + (i % 3) * 28, 194, 240);
-        ctx.fillStyle = currentPhase === 15 ? 'rgba(220, 248, 255, .72)' : (currentPhase === 14 ? 'rgba(145, 210, 255, .55)' : (currentPhase === 13 ? 'rgba(192, 112, 255, .58)' : (currentPhase === 12 ? 'rgba(67, 242, 255, .58)' : (currentPhase === 11 ? 'rgba(196, 103, 255, .5)' : 'rgba(62, 223, 239, .48)'))));
+        ctx.fillStyle = currentPhase === 16 ? 'rgba(255, 177, 80, .72)' : (currentPhase === 15 ? 'rgba(220, 248, 255, .72)' : (currentPhase === 14 ? 'rgba(145, 210, 255, .55)' : (currentPhase === 13 ? 'rgba(192, 112, 255, .58)' : (currentPhase === 12 ? 'rgba(67, 242, 255, .58)' : (currentPhase === 11 ? 'rgba(196, 103, 255, .5)' : 'rgba(62, 223, 239, .48)')))));
         for (let wx = x + 17; wx < x + 182; wx += 31) {
           for (let wy = 206 + (i % 3) * 28; wy < 390; wy += 31) {
             if ((Math.floor(wx / 31) + Math.floor(wy / 31) + i) % 3 !== 0) ctx.fillRect(wx, wy, 8, 12);
           }
         }
-        ctx.fillStyle = currentPhase === 15 ? '#c7efff' : (currentPhase === 14 ? '#8bbdff' : (currentPhase === 13 ? '#c16aff' : (currentPhase === 12 ? '#42f7ff' : (currentPhase === 11 ? '#d34cff' : '#24d8e8'))));
+        ctx.fillStyle = currentPhase === 16 ? '#ff642d' : (currentPhase === 15 ? '#c7efff' : (currentPhase === 14 ? '#8bbdff' : (currentPhase === 13 ? '#c16aff' : (currentPhase === 12 ? '#42f7ff' : (currentPhase === 11 ? '#d34cff' : '#24d8e8')))));
         ctx.fillRect(x + 24, 188 + (i % 3) * 28, 4, 240);
       }
       ctx.restore();
@@ -2044,7 +2154,8 @@
 
   function drawTerrain() {
     const challenge = currentPhase === 2;
-    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15;
+    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16;
+    if (activeLava) drawRisingLava(activeLava);
     for (const zone of activeGravityZones) {
       const x = zone.x - cameraX;
       if (x + zone.w < 0 || x > VIEW_W) continue;
@@ -2082,11 +2193,11 @@
     for (const section of activeGround) {
       const x = section.x - cameraX;
       if (x + section.w < -10 || x > VIEW_W + 10) continue;
-      ctx.fillStyle = currentPhase === 15 ? '#163c5b' : (currentPhase === 14 ? '#142747' : (currentPhase === 13 ? '#181638' : (currentPhase === 12 ? '#0d1b3d' : (currentPhase === 11 ? '#17172f' : (currentPhase === 10 ? '#111d3a' : (challenge ? '#805170' : (currentPhase === 9 ? '#321b43' : (currentPhase === 8 ? '#102d48' : (currentPhase === 7 ? '#493d68' : (currentPhase === 6 ? '#375e5b' : '#8b5a47'))))))))));
+      ctx.fillStyle = currentPhase === 16 ? '#321921' : (currentPhase === 15 ? '#163c5b' : (currentPhase === 14 ? '#142747' : (currentPhase === 13 ? '#181638' : (currentPhase === 12 ? '#0d1b3d' : (currentPhase === 11 ? '#17172f' : (currentPhase === 10 ? '#111d3a' : (challenge ? '#805170' : (currentPhase === 9 ? '#321b43' : (currentPhase === 8 ? '#102d48' : (currentPhase === 7 ? '#493d68' : (currentPhase === 6 ? '#375e5b' : '#8b5a47')))))))))));
       ctx.fillRect(x, FLOOR_Y, section.w, VIEW_H - FLOOR_Y);
-      ctx.fillStyle = currentPhase === 15 ? '#80d8f3' : (currentPhase === 14 ? '#6aaeff' : (currentPhase === 13 ? '#9a52f0' : (currentPhase === 12 ? '#26dff2' : (currentPhase === 11 ? '#c548ed' : (currentPhase === 10 ? '#1ee5ee' : (challenge ? '#e8799a' : (currentPhase === 9 ? '#ff357d' : (currentPhase === 8 ? '#3de3ee' : (currentPhase === 7 ? '#ff8b67' : (currentPhase === 6 ? '#8bd3a8' : '#5ab777'))))))))));
+      ctx.fillStyle = currentPhase === 16 ? '#f35626' : (currentPhase === 15 ? '#80d8f3' : (currentPhase === 14 ? '#6aaeff' : (currentPhase === 13 ? '#9a52f0' : (currentPhase === 12 ? '#26dff2' : (currentPhase === 11 ? '#c548ed' : (currentPhase === 10 ? '#1ee5ee' : (challenge ? '#e8799a' : (currentPhase === 9 ? '#ff357d' : (currentPhase === 8 ? '#3de3ee' : (currentPhase === 7 ? '#ff8b67' : (currentPhase === 6 ? '#8bd3a8' : '#5ab777')))))))))));
       ctx.fillRect(x, FLOOR_Y, section.w, 12);
-      ctx.fillStyle = currentPhase === 15 ? '#e9fbff' : (currentPhase === 14 ? '#c3e3ff' : (currentPhase === 13 ? '#e2c2ff' : (currentPhase === 12 ? '#a8fbff' : (currentPhase === 11 ? '#f5bcff' : (currentPhase === 10 ? '#a1ffff' : (challenge ? '#ffb17c' : (currentPhase === 9 ? '#ffb3da' : (currentPhase === 8 ? '#a3f7ff' : (currentPhase === 7 ? '#ffc857' : (currentPhase === 6 ? '#c9f0a8' : '#7ce093'))))))))));
+      ctx.fillStyle = currentPhase === 16 ? '#ffc15a' : (currentPhase === 15 ? '#e9fbff' : (currentPhase === 14 ? '#c3e3ff' : (currentPhase === 13 ? '#e2c2ff' : (currentPhase === 12 ? '#a8fbff' : (currentPhase === 11 ? '#f5bcff' : (currentPhase === 10 ? '#a1ffff' : (challenge ? '#ffb17c' : (currentPhase === 9 ? '#ffb3da' : (currentPhase === 8 ? '#a3f7ff' : (currentPhase === 7 ? '#ffc857' : (currentPhase === 6 ? '#c9f0a8' : '#7ce093')))))))))));
       ctx.fillRect(x, FLOOR_Y, section.w, 4);
       for (let tx = Math.ceil(section.x / 34) * 34; tx < section.x + section.w; tx += 34) {
         ctx.fillStyle = ((tx / 34) | 0) % 2 ? 'rgba(255,223,151,.15)' : (challenge ? 'rgba(64,39,75,.18)' : 'rgba(37,76,71,.13)');
@@ -2108,15 +2219,15 @@
       if (x + platform.w < -5 || x > VIEW_W + 5) continue;
       if (platform.used && platform.fade <= 0) continue;
       ctx.save();
-      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15;
+      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16;
       if (platform.used) ctx.globalAlpha = Math.min(1, platform.fade / (platform.disappearAfterLanding ? .24 : .18));
       if (platform.collapseTimer != null && platform.collapseTimer < .24 && Math.floor(now * 18) % 2 === 0) ctx.globalAlpha = .42;
-      ctx.shadowColor = neonLevel && platform.moving ? (currentPhase === 9 ? '#ff4b9b' : '#49f4ff') : 'transparent';
+      ctx.shadowColor = neonLevel && platform.moving ? (currentPhase === 16 ? '#ff642d' : (currentPhase === 9 ? '#ff4b9b' : '#49f4ff')) : 'transparent';
       ctx.shadowBlur = neonLevel && platform.moving ? 14 : 0;
       roundRect(x, platform.y, platform.w, platform.h, 7);
-      ctx.fillStyle = platform.temporary ? (platform.used ? '#fff1be' : (currentPhase === 15 ? '#8bdff5' : (currentPhase === 14 ? '#91bdff' : (currentPhase === 13 ? '#a66bff' : (currentPhase === 12 ? '#45e8f4' : (currentPhase === 11 ? '#c577f5' : (currentPhase === 9 ? '#ff64a5' : (currentPhase === 10 ? '#54e8ff' : (neonLevel ? '#fa70bb' : (disappearing ? '#65d6c4' : '#ef7e8d')))))))))) : (neonLevel ? (platform.moving ? (currentPhase === 9 ? '#ff3d8b' : '#43dce8') : (currentPhase === 9 ? '#9a56ee' : '#5d78ed')) : (challenge ? '#d68cd0' : '#eaa15f')); ctx.fill();
+      ctx.fillStyle = platform.temporary ? (platform.used ? '#fff1be' : (currentPhase === 16 ? '#f76a30' : (currentPhase === 15 ? '#8bdff5' : (currentPhase === 14 ? '#91bdff' : (currentPhase === 13 ? '#a66bff' : (currentPhase === 12 ? '#45e8f4' : (currentPhase === 11 ? '#c577f5' : (currentPhase === 9 ? '#ff64a5' : (currentPhase === 10 ? '#54e8ff' : (neonLevel ? '#fa70bb' : (disappearing ? '#65d6c4' : '#ef7e8d'))))))))))) : (neonLevel ? (platform.moving ? (currentPhase === 16 ? '#ffad3d' : (currentPhase === 9 ? '#ff3d8b' : '#43dce8')) : (currentPhase === 16 ? '#cc4026' : (currentPhase === 9 ? '#9a56ee' : '#5d78ed'))) : (challenge ? '#d68cd0' : '#eaa15f')); ctx.fill();
       roundRect(x, platform.y, platform.w, 8, 5);
-      ctx.fillStyle = platform.temporary ? (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#d5e8ff' : (currentPhase === 13 ? '#e2c8ff' : (currentPhase === 12 ? '#c8ffff' : (currentPhase === 11 ? '#f3d0ff' : (currentPhase === 10 ? '#c2ffff' : (neonLevel ? '#ffd0f0' : (disappearing ? '#c9f0a8' : '#ffd07d')))))))) : (neonLevel ? (currentPhase === 9 ? '#ffc3df' : '#a9fbff') : (challenge ? '#f3b3e1' : '#ffd083')); ctx.fill();
+      ctx.fillStyle = platform.temporary ? (currentPhase === 16 ? '#ffd16e' : (currentPhase === 15 ? '#e5fbff' : (currentPhase === 14 ? '#d5e8ff' : (currentPhase === 13 ? '#e2c8ff' : (currentPhase === 12 ? '#c8ffff' : (currentPhase === 11 ? '#f3d0ff' : (currentPhase === 10 ? '#c2ffff' : (neonLevel ? '#ffd0f0' : (disappearing ? '#c9f0a8' : '#ffd07d'))))))))) : (neonLevel ? (currentPhase === 16 ? '#ffbd58' : (currentPhase === 9 ? '#ffc3df' : '#a9fbff')) : (challenge ? '#f3b3e1' : '#ffd083')); ctx.fill();
       ctx.fillStyle = 'rgba(114,70,70,.28)';
       for (let px = x + 16; px < x + platform.w - 6; px += 24) ctx.fillRect(px, platform.y + 12, 9, 2);
       if (platform.temporary && !platform.used) {
@@ -2147,11 +2258,12 @@
       for (let i = 0; i < count; i++) {
         const sw = spike.w / count;
         ctx.beginPath(); ctx.moveTo(x + i * sw, FLOOR_Y); ctx.lineTo(x + (i + .5) * sw, spike.y); ctx.lineTo(x + (i + 1) * sw, FLOOR_Y); ctx.closePath();
-        ctx.fillStyle = currentPhase === 15 ? (i % 2 ? '#d9faff' : '#72c8f2') : (currentPhase === 14 ? (i % 2 ? '#ffb24d' : '#5beaff') : (currentPhase === 13 ? (i % 2 ? '#ff68c8' : '#a66bff') : (currentPhase === 12 ? (i % 2 ? '#6d7cff' : '#b044ff') : (currentPhase === 11 ? (i % 2 ? '#fa7aff' : '#cf43ef') : (currentPhase === 10 ? (i % 2 ? '#ff7d9d' : '#ff3e73') : (disappearing ? (i % 2 ? '#ff795e' : '#db3a34') : (i % 2 ? '#f07878' : '#e65f76'))))))); ctx.fill();
+        ctx.fillStyle = currentPhase === 16 ? (i % 2 ? '#ffd05e' : '#ff5b24') : (currentPhase === 15 ? (i % 2 ? '#d9faff' : '#72c8f2') : (currentPhase === 14 ? (i % 2 ? '#ffb24d' : '#5beaff') : (currentPhase === 13 ? (i % 2 ? '#ff68c8' : '#a66bff') : (currentPhase === 12 ? (i % 2 ? '#6d7cff' : '#b044ff') : (currentPhase === 11 ? (i % 2 ? '#fa7aff' : '#cf43ef') : (currentPhase === 10 ? (i % 2 ? '#ff7d9d' : '#ff3e73') : (disappearing ? (i % 2 ? '#ff795e' : '#db3a34') : (i % 2 ? '#f07878' : '#e65f76')))))))); ctx.fill();
         ctx.strokeStyle = disappearing ? 'rgba(115,38,43,.55)' : 'rgba(133,55,79,.45)'; ctx.lineWidth = 1; ctx.stroke();
       }
     }
 
+    for (const hazard of activeFireHazards) drawFireHazard(hazard);
     for (const obstacle of activeMovingObstacles) drawMovingObstacle(obstacle);
     for (const laser of activeLasers) drawLaser(laser);
     for (const hazard of activeRotatingHazards) drawRotatingHazard(hazard);
@@ -2174,10 +2286,100 @@
     drawFinishFlag(FINISH_X, cameraX);
   }
 
+  function drawRisingLava(lava) {
+    const surfaceY = lava.y + Math.sin(now * 2.4) * 2;
+    const gradient = ctx.createLinearGradient(0, surfaceY, 0, VIEW_H);
+    gradient.addColorStop(0, '#ffd269');
+    gradient.addColorStop(.14, '#ff762b');
+    gradient.addColorStop(1, '#8e1c24');
+    ctx.save();
+    ctx.shadowColor = '#ff4b1f';
+    ctx.shadowBlur = 22;
+    ctx.beginPath();
+    ctx.moveTo(0, surfaceY);
+    for (let x = 0; x <= VIEW_W; x += 32) {
+      ctx.lineTo(x, surfaceY + Math.sin(x * .025 + now * 3.2) * 4);
+    }
+    ctx.lineTo(VIEW_W, VIEW_H);
+    ctx.lineTo(0, VIEW_H);
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255, 224, 112, .95)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let x = 0; x <= VIEW_W; x += 32) {
+      const y = surfaceY + Math.sin(x * .025 + now * 3.2) * 4;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    for (let i = 0; i < 13; i++) {
+      const x = (i * 97 + now * (16 + i % 3 * 7)) % (VIEW_W + 24);
+      const y = surfaceY + 12 + (i * 19) % Math.max(14, VIEW_H - surfaceY - 18);
+      ctx.fillStyle = i % 2 ? 'rgba(255, 222, 113, .8)' : 'rgba(255, 109, 35, .9)';
+      ctx.beginPath();
+      ctx.arc(x < 0 ? x + VIEW_W + 24 : x, y, i % 4 === 0 ? 3 : 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawFireHazard(hazard) {
+    const x = hazard.x - cameraX;
+    if (x + hazard.w < -10 || x > VIEW_W + 10) return;
+    const flicker = Math.sin(now * 18 + hazard.phase) * 4;
+    const flame = ctx.createLinearGradient(0, hazard.y, 0, hazard.y + hazard.h);
+    flame.addColorStop(0, '#fff3a0');
+    flame.addColorStop(.3, '#ff9d32');
+    flame.addColorStop(1, '#e33120');
+    ctx.save();
+    ctx.globalAlpha = hazard.active ? .96 : .2;
+    ctx.shadowColor = '#ff4a1f';
+    ctx.shadowBlur = hazard.active ? 18 : 4;
+    ctx.fillStyle = flame;
+    ctx.beginPath();
+    ctx.moveTo(x + 2, hazard.y + hazard.h);
+    ctx.quadraticCurveTo(x + 4, hazard.y + hazard.h * .57, x + hazard.w * .34, hazard.y + hazard.h * .37 + flicker);
+    ctx.lineTo(x + hazard.w * .28, hazard.y + hazard.h * .67);
+    ctx.quadraticCurveTo(x + hazard.w * .55, hazard.y + hazard.h * .25 - flicker, x + hazard.w * .56, hazard.y);
+    ctx.quadraticCurveTo(x + hazard.w * .82, hazard.y + hazard.h * .36 + flicker, x + hazard.w - 2, hazard.y + hazard.h);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 232, 150, .88)';
+    ctx.beginPath();
+    ctx.ellipse(x + hazard.w / 2, hazard.y + hazard.h * .7, hazard.w * .17, hazard.h * .2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawMovingObstacle(obstacle) {
     const x = obstacle.x - cameraX;
     if (x + obstacle.w < -10 || x > VIEW_W + 10) return;
     const bob = Math.sin(now * 10 + obstacle.phase) * 2;
+    if (obstacle.fire) {
+      const flicker = Math.sin(now * 16 + obstacle.phase) * 3;
+      const fire = ctx.createRadialGradient(x + obstacle.w / 2, obstacle.y + obstacle.h / 2, 2, x + obstacle.w / 2, obstacle.y + obstacle.h / 2, obstacle.w * .7);
+      fire.addColorStop(0, '#fff4a8');
+      fire.addColorStop(.35, '#ff9d32');
+      fire.addColorStop(1, '#e63820');
+      ctx.save();
+      ctx.shadowColor = '#ff4b22';
+      ctx.shadowBlur = 20;
+      ctx.fillStyle = fire;
+      ctx.beginPath();
+      ctx.moveTo(x + obstacle.w / 2, obstacle.y - 5 + flicker);
+      ctx.quadraticCurveTo(x + obstacle.w + 8, obstacle.y + obstacle.h / 2, x + obstacle.w / 2, obstacle.y + obstacle.h + 4);
+      ctx.quadraticCurveTo(x - 8, obstacle.y + obstacle.h / 2, x + obstacle.w / 2, obstacle.y - 5 + flicker);
+      ctx.fill();
+      ctx.fillStyle = '#fff2b0';
+      ctx.beginPath();
+      ctx.ellipse(x + obstacle.w / 2, obstacle.y + obstacle.h / 2, obstacle.w * .18, obstacle.h * .2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
     if ((currentPhase === 10 || currentPhase === 11) && obstacle.barrier) {
       ctx.save();
       ctx.shadowColor = obstacle.color;
@@ -2537,6 +2739,7 @@
     if (x < -50 || x > VIEW_W + 50) return;
     const finalFlag = currentPhase === 7;
     const levelTwoFlag = currentPhase >= 8 && currentPhase <= 15;
+    const levelThreeFlag = currentPhase === 16;
     const laserFlag = currentPhase === 9;
     const phaseTenFlag = currentPhase === 10;
     const phaseElevenFlag = currentPhase === 11;
@@ -2544,11 +2747,12 @@
     const phaseThirteenFlag = currentPhase === 13;
     const phaseFourteenFlag = currentPhase === 14;
     const phaseFifteenFlag = currentPhase === 15;
-    ctx.fillStyle = phaseFifteenFlag ? '#e9fbff' : (phaseFourteenFlag ? '#bddfff' : (phaseThirteenFlag ? '#e5c5ff' : (phaseTwelveFlag ? '#a8fbff' : (laserFlag ? '#fff2fa' : (phaseElevenFlag ? '#f3c4ff' : (phaseTenFlag ? '#a1ffff' : (levelTwoFlag ? '#c4fbff' : (finalFlag ? '#fff8d6' : '#fff4d5')))))))); ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
-    ctx.fillStyle = phaseFifteenFlag ? '#75cce8' : (phaseFourteenFlag ? '#72aaff' : (phaseThirteenFlag ? '#ad64ff' : (phaseTwelveFlag ? '#26dff2' : (laserFlag ? '#ff4b9b' : (phaseElevenFlag ? '#d34cff' : (phaseTenFlag ? '#54e8ff' : (levelTwoFlag ? '#52f0e2' : (finalFlag ? '#ffe066' : '#5e72c8')))))))); ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
-    ctx.fillStyle = phaseFifteenFlag ? '#c7efff' : (phaseFourteenFlag ? '#ad7aff' : (phaseThirteenFlag ? '#46e7ff' : (phaseTwelveFlag ? '#657aff' : (laserFlag ? '#ff2d79' : (phaseElevenFlag ? '#8e4de4' : (phaseTenFlag ? '#9567ff' : (levelTwoFlag ? '#5479ff' : (finalFlag ? '#39d6c0' : '#ff6f80'))))))));
-    ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
-    const flagLabel = phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
+    const phaseSixteenFlag = currentPhase === 16;
+    ctx.fillStyle = phaseSixteenFlag ? '#ffe0a0' : (phaseFifteenFlag ? '#e9fbff' : (phaseFourteenFlag ? '#bddfff' : (phaseThirteenFlag ? '#e5c5ff' : (phaseTwelveFlag ? '#a8fbff' : (laserFlag ? '#fff2fa' : (phaseElevenFlag ? '#f3c4ff' : (phaseTenFlag ? '#a1ffff' : (levelTwoFlag ? '#c4fbff' : (finalFlag ? '#fff8d6' : '#fff4d5'))))))))); ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
+    ctx.fillStyle = phaseSixteenFlag ? '#f65b2b' : (phaseFifteenFlag ? '#75cce8' : (phaseFourteenFlag ? '#72aaff' : (phaseThirteenFlag ? '#ad64ff' : (phaseTwelveFlag ? '#26dff2' : (laserFlag ? '#ff4b9b' : (phaseElevenFlag ? '#d34cff' : (phaseTenFlag ? '#54e8ff' : (levelTwoFlag ? '#52f0e2' : (finalFlag ? '#ffe066' : '#5e72c8'))))))))); ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
+    ctx.fillStyle = phaseSixteenFlag ? '#ffbd4b' : (phaseFifteenFlag ? '#c7efff' : (phaseFourteenFlag ? '#ad7aff' : (phaseThirteenFlag ? '#46e7ff' : (phaseTwelveFlag ? '#657aff' : (laserFlag ? '#ff2d79' : (phaseElevenFlag ? '#8e4de4' : (phaseTenFlag ? '#9567ff' : (levelTwoFlag ? '#5479ff' : (finalFlag ? '#39d6c0' : '#ff6f80')))))))));
+    ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag || levelThreeFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
+    const flagLabel = phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
     ctx.fillStyle = '#fff'; ctx.font = '800 10px "DM Sans", sans-serif'; ctx.fillText(flagLabel, x + 12, FLOOR_Y - 108);
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.beginPath(); ctx.ellipse(x + 2, FLOOR_Y + 2, 25, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
@@ -2627,6 +2831,7 @@
     lastCheckpoint = 72;
     lastCheckpointY = FLOOR_Y - PLAYER_H;
     lastCheckpointGravity = 1;
+    if (activeLava) activeLava.y = activeLava.startY;
     for (const coin of activeCoins) coin.collected = false;
     for (const key of activeKeys) key.collected = false;
     for (const door of activeDoors) door.open = false;
@@ -2643,6 +2848,9 @@
     for (const obstacle of activeMovingObstacles) {
       if (obstacle.startY != null) obstacle.y = obstacle.startY;
       obstacle.x = obstacle.startX;
+    }
+    for (const hazard of activeFireHazards) {
+      hazard.active = Math.sin((now / hazard.period) * Math.PI * 2 + hazard.phase) > -.22;
     }
     for (const laser of activeLasers) {
       laser.x = laser.startX;
@@ -2677,6 +2885,7 @@
     if (phase === 13 && !phase13Unlocked) return;
     if (phase === 14 && !phase14Unlocked) return;
     if (phase === 15 && !phase15Unlocked) return;
+    if (phase === 16 && !phase16Unlocked) return;
     currentPhase = phase;
     gravityDirection = 1;
     activeLasers = [];
@@ -2685,6 +2894,8 @@
     activeCeilings = [];
     activeGravityZones = [];
     activeFallingBlocks = [];
+    activeFireHazards = [];
+    activeLava = null;
     activeDoors = [];
     activeKeys = [];
     if (phase === 2) {
@@ -2935,6 +3146,25 @@
       gameSubtitle.textContent = 'Glide across slick ice, outrun falling blocks, and keep moving over one-landing platforms.';
       canvas.setAttribute('aria-label', 'Level 3 Phase 15 icy platform challenge. Slippery paths reduce traction. Avoid falling ice blocks, moving obstacles, floor traps, and gaps. Temporary platforms disappear after one landing. Use left and right arrows or A and D to move. Press Space or W to jump.');
       document.getElementById('game').setAttribute('aria-label', 'Level 3 Phase 15 icy challenge');
+    } else if (phase === 16) {
+      WORLD_W = 9000;
+      FINISH_X = 8840;
+      activeGround = phase16Ground;
+      activePlatforms = phase16Platforms;
+      activeCrates = [];
+      activeSpikes = phase16Traps;
+      activeCoins = phase16Coins;
+      activeMovingObstacles = phase16MovingObstacles;
+      activeFireHazards = phase16FireHazards;
+      activeLava = phase16Lava;
+      activeCheckpoints = [1000, 2080, 3160, 4240, 5320, 6400, 7480, 8560];
+      phaseLabel.textContent = 'LEVEL 3 · PHASE 16';
+      phaseName.textContent = 'RISING LAVA CHALLENGE';
+      gameEyebrow.textContent = 'THERMAL CORE OVERLOAD';
+      gameTitle.innerHTML = 'Lava run <span aria-hidden="true">🔥</span>';
+      gameSubtitle.textContent = 'Keep moving as the lava rises, time your jumps past fire vents, and cross the narrow moving bridges.';
+      canvas.setAttribute('aria-label', 'Level 3 Phase 16 fire and lava platform challenge. Avoid rising lava, timed fire vents, moving fire hazards, and floor traps. Temporary platforms disappear after one landing. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Level 3 Phase 16 rising lava challenge');
     } else {
       WORLD_W = 4700;
       FINISH_X = 4480;
@@ -2975,6 +3205,7 @@
   phase13Button.addEventListener('click', () => selectPhase(13));
   phase14Button.addEventListener('click', () => selectPhase(14));
   phase15Button.addEventListener('click', () => selectPhase(15));
+  phase16Button.addEventListener('click', () => selectPhase(16));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
