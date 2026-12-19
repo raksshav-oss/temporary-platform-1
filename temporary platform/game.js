@@ -50,6 +50,8 @@
   const phase27Button = document.getElementById('phase27Button');
   const phase28Button = document.getElementById('phase28Button');
   const phase29Button = document.getElementById('phase29Button');
+  const phase30Button = document.getElementById('phase30Button');
+  const phase31Button = document.getElementById('phase31Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
@@ -91,6 +93,8 @@
   const SAVE_PHASE28_KEY = 'temporary-platforms-phase28-unlocked';
   const SAVE_PHASE29_KEY = 'temporary-platforms-phase29-unlocked';
   const SAVE_PHASE30_KEY = 'temporary-platforms-phase30-unlocked';
+  const SAVE_PHASE31_KEY = 'temporary-platforms-phase31-unlocked';
+  const SAVE_PHASE32_KEY = 'temporary-platforms-phase32-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -2181,6 +2185,147 @@
       hologramEnemy: true, color: index % 2 ? '#61e7ff' : '#b08cff'
     };
   });
+  const phase30Ground = [
+    { x: 0, w: 800 }, { x: 970, w: 820 }, { x: 1960, w: 830 },
+    { x: 2960, w: 830 }, { x: 3960, w: 830 }, { x: 4960, w: 830 },
+    { x: 5960, w: 830 }, { x: 6960, w: 830 }, { x: 7960, w: 830 },
+    { x: 8960, w: 1040 }
+  ];
+  const phase30Platforms = [];
+  const phase30GapStarts = [800, 1790, 2790, 3790, 4790, 5790, 6790, 7790, 8790];
+  phase30GapStarts.forEach((gapStart, index) => {
+    const phase = index * .79;
+    phase30Platforms.push(
+      {
+        x: gapStart + 10, y: 350, w: 94, h: 18,
+        temporary: true, used: false, fade: 0
+      },
+      {
+        x: gapStart + 104, y: 292, w: 92, h: 17,
+        moving: true, startX: gapStart + 104, startY: 292,
+        rangeX: 32, rangeY: 26, speed: 1.42, phase
+      },
+      {
+        x: gapStart + 176, y: 352, w: 82, h: 15,
+        temporary: true, used: false, fade: 0,
+        moving: true, startX: gapStart + 176, startY: 352,
+        rangeX: 20, rangeY: 12, speed: 1.24, phase: phase + .52
+      }
+    );
+  });
+  const phase30Traps = [
+    { x: 1110, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 2110, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 3110, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 4110, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 5110, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 6110, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 7110, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 8110, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 9110, y: FLOOR_Y - 22, w: 78, h: 22 }
+  ];
+  const phase30Coins = Array.from({ length: 18 }, (_, index) => ({
+    x: 190 + index * 535,
+    y: index % 2 ? 248 : 390,
+    collected: false,
+    phase: index * .67
+  }));
+  const phase30Lasers = Array.from({ length: 9 }, (_, index) => {
+    const x = 750 + index * 1000;
+    return {
+      startX: x, startY: index % 2 ? 252 : 330,
+      x, y: index % 2 ? 252 : 330,
+      w: index % 2 ? 10 : 180, h: index % 2 ? 128 : 9,
+      axis: index % 2 ? 'vertical' : 'horizontal',
+      moving: true, rangeX: index % 2 ? 30 : 0, rangeY: index % 2 ? 0 : 28,
+      period: 2.1 + index % 3 * .21, phase: index * .84
+    };
+  });
+  const phase30Robots = Array.from({ length: 11 }, (_, index) => {
+    const x = 590 + index * 890;
+    return {
+      startX: x, x, y: index % 2 ? 274 : 228, startY: index % 2 ? 274 : 228,
+      w: 50, h: 38, range: 76 + index % 3 * 18, rangeY: 40 + index % 2 * 12,
+      speed: 3.2 + index % 3 * .28, phase: index * .87,
+      pattern: index % 3 === 0 ? 'zigzag' : (index % 2 ? 'sweep' : 'hover'),
+      robot: true, color: index % 2 ? '#58efc7' : '#69aaff'
+    };
+  });
+  const phase30ElectricHazards = Array.from({ length: 9 }, (_, index) => ({
+    x: 1260 + index * 990,
+    y: FLOOR_Y - 56,
+    w: 58,
+    h: 56,
+    phase: index * .79,
+    period: 1.7,
+    active: true,
+    electric: true
+  }));
+  const phase31Ground = [
+    { x: 0, w: 650 }, { x: 860, w: 850 }, { x: 1910, w: 850 },
+    { x: 2960, w: 850 }, { x: 4010, w: 850 }, { x: 5060, w: 850 },
+    { x: 6110, w: 850 }, { x: 7160, w: 850 }, { x: 8210, w: 850 },
+    { x: 9260, w: 740 }
+  ];
+  const phase31Platforms = [];
+  const phase31GapStarts = [650, 1710, 2760, 3810, 4860, 5910, 6960, 8010, 9060];
+  phase31GapStarts.forEach((gapStart, index) => {
+    const phase = index * .72;
+    phase31Platforms.push(
+      {
+        x: gapStart + 10, y: 352, w: 92, h: 16,
+        invisible: true
+      },
+      {
+        x: gapStart + 102, y: 286, w: 92, h: 16,
+        moving: true, startX: gapStart + 102, startY: 286,
+        rangeX: 34, rangeY: 24, speed: 1.42, phase
+      },
+      {
+        x: gapStart + 176, y: 352, w: 82, h: 15,
+        temporary: true, used: false, fade: 0,
+        moving: true, startX: gapStart + 176, startY: 352,
+        rangeX: 18, rangeY: 10, speed: 1.26, phase: phase + .5
+      }
+    );
+  });
+  const phase31Traps = [
+    { x: 1040, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 2090, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 3140, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 4190, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 5240, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 6290, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 7340, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 8390, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 9440, y: FLOOR_Y - 22, w: 76, h: 22 }
+  ];
+  const phase31Coins = Array.from({ length: 18 }, (_, index) => ({
+    x: 185 + index * 535,
+    y: index % 2 ? 248 : 390,
+    collected: false,
+    phase: index * .68
+  }));
+  const phase31Keys = [
+    { id: 'maze-key-cyan', x: 2380, y: 390, collected: false, phase: .4, color: '#55eaff' },
+    { id: 'maze-key-violet', x: 4780, y: 390, collected: false, phase: 2.2, color: '#b585ff' },
+    { id: 'maze-key-gold', x: 7180, y: 390, collected: false, phase: 4.1, color: '#ffd166' }
+  ];
+  const phase31Doors = [
+    { id: 'maze-door-cyan', x: 2860, y: 230, w: 40, h: 220, requiredKey: 'maze-key-cyan', open: false, color: '#55eaff' },
+    { id: 'maze-door-violet', x: 5260, y: 230, w: 40, h: 220, requiredKey: 'maze-key-violet', open: false, color: '#b585ff' },
+    { id: 'maze-door-gold', x: 7660, y: 230, w: 40, h: 220, requiredKey: 'maze-key-gold', open: false, color: '#ffd166' }
+  ];
+  const phase31MovingObstacles = Array.from({ length: 10 }, (_, index) => {
+    const x = 610 + index * 970;
+    return {
+      startX: x, x, y: index % 2 ? 274 : 228, startY: index % 2 ? 274 : 228,
+      w: 48, h: 34, range: 76, rangeY: 40,
+      speed: 3.2 + index % 3 * .28, phase: index * .87,
+      pattern: index % 3 === 0 ? 'zigzag' : (index % 2 ? 'sweep' : 'hover'),
+      enemy: true, color: index % 2 ? '#758cff' : '#b585ff'
+    };
+  });
 
   let activeGround = ground;
   let activePlatforms = platforms;
@@ -2247,6 +2392,8 @@
   let phase28Unlocked = localStorage.getItem(SAVE_PHASE28_KEY) === 'true';
   let phase29Unlocked = localStorage.getItem(SAVE_PHASE29_KEY) === 'true';
   let phase30Unlocked = localStorage.getItem(SAVE_PHASE30_KEY) === 'true';
+  let phase31Unlocked = localStorage.getItem(SAVE_PHASE31_KEY) === 'true';
+  let phase32Unlocked = localStorage.getItem(SAVE_PHASE32_KEY) === 'true';
 
   updatePhaseNavigation();
 
@@ -2291,6 +2438,8 @@
     phase27Button.hidden = !phase27Unlocked || currentPhase === 27;
     phase28Button.hidden = !phase28Unlocked || currentPhase === 28;
     phase29Button.hidden = !phase29Unlocked || currentPhase === 29;
+    phase30Button.hidden = !phase30Unlocked || currentPhase === 30;
+    phase31Button.hidden = !phase31Unlocked || currentPhase === 31;
     if (currentPhase === 1) {
       phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
     } else if (currentPhase === 2) {
@@ -2349,6 +2498,10 @@
       phaseLock.textContent = phase29Unlocked ? '🔓 PHASE 29 UNLOCKED' : '🔒 PHASE 29 LOCKED';
     } else if (currentPhase === 29) {
       phaseLock.textContent = phase30Unlocked ? '🔓 PHASE 30 UNLOCKED' : '🔒 PHASE 30 LOCKED';
+    } else if (currentPhase === 30) {
+      phaseLock.textContent = phase31Unlocked ? '🔓 PHASE 31 UNLOCKED' : '🔒 PHASE 31 LOCKED';
+    } else if (currentPhase === 31) {
+      phaseLock.textContent = phase32Unlocked ? '🔓 PHASE 32 UNLOCKED' : '🔒 PHASE 32 LOCKED';
     }
   }
 
@@ -2470,7 +2623,7 @@
     } else {
       surface.source.used = true;
       surface.source.fade = .18;
-      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19 || currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29) score += 25;
+      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19 || currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29 || currentPhase === 30 || currentPhase === 31) score += 25;
     }
   }
 
@@ -2580,7 +2733,7 @@
     }
     for (const hazard of activeRotatingHazards) hazard.angle += hazard.speed * dt;
     for (const hazard of activeFireHazards) {
-      hazard.active = currentPhase === 27 || Math.sin((now / hazard.period) * Math.PI * 2 + hazard.phase) > -.22;
+      hazard.active = currentPhase === 27 || currentPhase === 30 || Math.sin((now / hazard.period) * Math.PI * 2 + hazard.phase) > -.22;
     }
     if (activeLava) activeLava.y = Math.max(activeLava.minY, activeLava.y - activeLava.riseSpeed * dt);
     for (const block of activeFallingBlocks) {
@@ -2626,13 +2779,13 @@
     const inWater = currentPhase === 18 && isPlayerInWater();
     if (inWater && !player.inWater) gameMessage.innerHTML = '<span class="message-dot"></span> Dive into the current — tap Space, W, or Up for a swim stroke.';
     player.inWater = inWater;
-    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29) {
+    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29 || currentPhase === 30 || currentPhase === 31) {
       const desiredVelocity = direction * RUN_SPEED * (inWater ? .72 : 1);
       const acceleration = inWater
         ? (direction ? 1050 : 850)
         : currentPhase === 15
         ? (direction ? 1050 : (onSlipperyPath ? 115 : 2200))
-        : (currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29 ? (direction ? 1450 : 1200) : (currentPhase === 17 && inWindZone ? (direction ? 1400 : 950) : (direction ? 1850 : 2200)));
+        : (currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29 || currentPhase === 30 || currentPhase === 31 ? (direction ? 1450 : 1200) : (currentPhase === 17 && inWindZone ? (direction ? 1400 : 950) : (direction ? 1850 : 2200)));
       const velocityChange = Math.max(-acceleration * dt, Math.min(acceleration * dt, desiredVelocity - player.vx));
       player.vx += velocityChange;
     } else {
@@ -3057,7 +3210,7 @@
       completionCopy.textContent = 'You conquered the neon cyber city! Phase 29 is now unlocked.';
       phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 29 already unlocked' : '🔓 Phase 29 unlocked!';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 28 complete — the cyber grid is secure!';
-    } else {
+    } else if (currentPhase === 29) {
       const alreadyUnlocked = localStorage.getItem(SAVE_PHASE30_KEY) === 'true';
       phase30Unlocked = true;
       localStorage.setItem(SAVE_PHASE30_KEY, 'true');
@@ -3066,6 +3219,24 @@
       completionCopy.textContent = 'You crossed the hologram grid! Phase 30 is now unlocked.';
       phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 30 already unlocked' : '🔓 Phase 30 unlocked!';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 29 complete — the hologram grid is stable!';
+    } else if (currentPhase === 30) {
+      const alreadyUnlocked = localStorage.getItem(SAVE_PHASE31_KEY) === 'true';
+      phase31Unlocked = true;
+      localStorage.setItem(SAVE_PHASE31_KEY, 'true');
+      completionEyebrow.textContent = 'ROBOT NETWORK CLEARED';
+      completionTitle.textContent = 'Phase 30 complete!';
+      completionCopy.textContent = 'You broke through the robot network! Phase 31 is now unlocked.';
+      phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 31 already unlocked' : '🔓 Phase 31 unlocked!';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 30 complete — the robot network is offline!';
+    } else {
+      const alreadyUnlocked = localStorage.getItem(SAVE_PHASE32_KEY) === 'true';
+      phase32Unlocked = true;
+      localStorage.setItem(SAVE_PHASE32_KEY, 'true');
+      completionEyebrow.textContent = 'DIGITAL MAZE CLEARED';
+      completionTitle.textContent = 'Phase 31 complete!';
+      completionCopy.textContent = 'You decoded the digital maze! Phase 32 is now unlocked.';
+      phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 32 already unlocked' : '🔓 Phase 32 unlocked!';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 31 complete — the maze is decoded!';
     }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
@@ -3095,7 +3266,15 @@
 
   function drawBackground() {
     const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-    if (currentPhase === 29) {
+    if (currentPhase === 31) {
+      sky.addColorStop(0, '#050817');
+      sky.addColorStop(.52, '#141b3a');
+      sky.addColorStop(1, '#30235c');
+    } else if (currentPhase === 30) {
+      sky.addColorStop(0, '#020c12');
+      sky.addColorStop(.52, '#0b2930');
+      sky.addColorStop(1, '#1c4c56');
+    } else if (currentPhase === 29) {
       sky.addColorStop(0, '#09051e');
       sky.addColorStop(.52, '#22124a');
       sky.addColorStop(1, '#34356f');
@@ -3479,7 +3658,53 @@
       }
       ctx.restore();
     }
-    if (currentPhase === 29) {
+    if (currentPhase === 31) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(5, 8, 28, .48)';
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      ctx.strokeStyle = 'rgba(117, 140, 255, .16)';
+      ctx.lineWidth = 1;
+      for (let x = -(cameraX * .09 % 54); x < VIEW_W; x += 54) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, VIEW_H);
+        ctx.stroke();
+      }
+      for (let y = 30; y < VIEW_H; y += 54) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(VIEW_W, y);
+        ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(126, 111, 255, .14)';
+      for (let index = 0; index < 10; index++) {
+        const x = index * 112 - (cameraX * .12 % 112);
+        const h = 58 + index % 4 * 24;
+        ctx.fillRect(x, 380 - h, 44, h);
+      }
+      ctx.restore();
+    } else if (currentPhase === 30) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(2, 15, 18, .54)';
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      for (let index = 0; index < 74; index++) {
+        const x = (index * 139 - cameraX * .08) % (VIEW_W + 20);
+        const y = 18 + (index * 75) % 355;
+        ctx.fillStyle = index % 9 === 0 ? 'rgba(111, 248, 214, .92)' : 'rgba(111, 186, 255, .62)';
+        ctx.fillRect(x < 0 ? x + VIEW_W + 20 : x, y, index % 9 === 0 ? 2 : 1, index % 9 === 0 ? 2 : 1);
+      }
+      ctx.strokeStyle = 'rgba(82, 236, 204, .19)';
+      ctx.lineWidth = 2;
+      for (let index = 0; index < 7; index++) {
+        const x = index * 152 - (cameraX * .1 % 152);
+        ctx.beginPath();
+        ctx.moveTo(x, 380);
+        ctx.lineTo(x + 58, 190 + index % 3 * 28);
+        ctx.lineTo(x + 124, 380);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (currentPhase === 29) {
       ctx.save();
       ctx.fillStyle = 'rgba(9, 5, 24, .48)';
       ctx.fillRect(0, 0, VIEW_W, VIEW_H);
@@ -3707,7 +3932,7 @@
 
   function drawTerrain() {
     const challenge = currentPhase === 2;
-    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 19 || currentPhase === 20 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29;
+    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 19 || currentPhase === 20 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29 || currentPhase === 30 || currentPhase === 31;
     if (activeLava) drawRisingLava(activeLava);
     for (const zone of activeGravityZones) {
       const x = zone.x - cameraX;
@@ -3747,7 +3972,7 @@
     for (const section of activeGround) {
       const x = section.x - cameraX;
       if (x + section.w < -10 || x > VIEW_W + 10) continue;
-      const groundColors = { 29:'#15103a', 28:'#081329', 27:'#173a32', 26:'#28121d', 25:'#071723', 24:'#120c20', 23:'#0b1026', 22:'#211128', 21:'#0c1027', 20:'#091629', 19:'#151026', 17:'#173a50', 16:'#321921', 15:'#163c5b', 14:'#142747', 13:'#181638', 12:'#0d1b3d', 11:'#17172f', 10:'#111d3a', 9:'#321b43', 8:'#102d48', 7:'#493d68', 6:'#375e5b', 2:'#805170' };
+      const groundColors = { 31:'#111636', 30:'#092327', 29:'#15103a', 28:'#081329', 27:'#173a32', 26:'#28121d', 25:'#071723', 24:'#120c20', 23:'#0b1026', 22:'#211128', 21:'#0c1027', 20:'#091629', 19:'#151026', 17:'#173a50', 16:'#321921', 15:'#163c5b', 14:'#142747', 13:'#181638', 12:'#0d1b3d', 11:'#17172f', 10:'#111d3a', 9:'#321b43', 8:'#102d48', 7:'#493d68', 6:'#375e5b', 2:'#805170' };
       ctx.fillStyle = groundColors[currentPhase] || '#8b5a47';
       ctx.fillRect(x, FLOOR_Y, section.w, VIEW_H - FLOOR_Y);
       const groundTopColors = { 22:'#713142', 21:'#394677', 20:'#155073', 19:'#9b6bd3', 17:'#38c4df', 16:'#f35626', 15:'#80d8f3', 14:'#6aaeff', 13:'#9a52f0', 12:'#26dff2', 11:'#c548ed', 10:'#1ee5ee', 9:'#ff357d', 8:'#3de3ee', 7:'#ff8b67', 6:'#8bd3a8', 2:'#e8799a' };
@@ -3788,7 +4013,7 @@
         continue;
       }
       ctx.save();
-      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19 || currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29;
+      const neonLevel = currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19 || currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29 || currentPhase === 30 || currentPhase === 31;
       if (platform.rotating) {
         ctx.translate(x + platform.w / 2, platform.y + platform.h / 2);
         ctx.rotate(platform.angle);
@@ -3855,7 +4080,11 @@
       ctx.shadowBlur = currentPhase === 22 && platform.rocketBoost ? 18 : (currentPhase === 21 && platform.floating ? 13 : (currentPhase === 20 && platform.magnetPolarity ? 16 : (neonLevel && platform.moving ? 14 : 0)));
       roundRect(x, platform.y, platform.w, platform.h, 7);
       let platformFill = '#eaa15f';
-      if (currentPhase === 29) {
+      if (currentPhase === 31) {
+        platformFill = platform.invisible ? '#4b3b91' : (platform.temporary ? '#5d54b3' : '#3e61a8');
+      } else if (currentPhase === 30) {
+        platformFill = platform.temporary ? '#2f7f79' : '#2f5f84';
+      } else if (currentPhase === 29) {
         platformFill = platform.hologram ? '#6f65d4' : (platform.temporary ? '#4e54ae' : '#2f83a8');
       } else if (currentPhase === 28) {
         platformFill = platform.temporary ? '#2e7591' : (platform.elevator ? '#6d46aa' : '#1f9bb4');
@@ -3887,7 +4116,11 @@
       ctx.fill();
       roundRect(x, platform.y, platform.w, 8, 5);
       let platformTop = '#ffd083';
-      if (currentPhase === 29) {
+      if (currentPhase === 31) {
+        platformTop = '#a8b3ff';
+      } else if (currentPhase === 30) {
+        platformTop = '#91f8dc';
+      } else if (currentPhase === 29) {
         platformTop = platform.hologram ? '#a9b9ff' : '#78eaff';
       } else if (currentPhase === 28) {
         platformTop = platform.elevator ? '#c7a8ff' : '#70efff';
@@ -4141,6 +4374,28 @@
       ctx.restore();
       return;
     }
+    if (hazard.electric) {
+      ctx.save();
+      ctx.translate(x + hazard.w / 2, hazard.y + hazard.h);
+      ctx.shadowColor = '#58efc7';
+      ctx.shadowBlur = 18;
+      ctx.strokeStyle = '#58efc7';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      for (let index = 1; index <= 5; index++) {
+        const px = (index % 2 ? -1 : 1) * (8 + index % 2 * 5);
+        const py = -hazard.h * index / 5;
+        ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#b8fff0';
+      ctx.beginPath();
+      ctx.arc(0, -hazard.h, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
     const flicker = Math.sin(now * 18 + hazard.phase) * 4;
     const flame = ctx.createLinearGradient(0, hazard.y, 0, hazard.y + hazard.h);
     flame.addColorStop(0, '#fff3a0');
@@ -4170,6 +4425,35 @@
     const x = obstacle.x - cameraX;
     if (x + obstacle.w < -10 || x > VIEW_W + 10) return;
     const bob = Math.sin(now * 10 + obstacle.phase) * 2;
+    if (obstacle.robot) {
+      ctx.save();
+      ctx.translate(x + obstacle.w / 2, obstacle.y + obstacle.h / 2 + bob);
+      ctx.shadowColor = obstacle.color;
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = '#1b4e58';
+      ctx.beginPath();
+      ctx.roundRect(-obstacle.w * .42, -obstacle.h * .34, obstacle.w * .84, obstacle.h * .68, 8);
+      ctx.fill();
+      ctx.strokeStyle = obstacle.color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#091b25';
+      ctx.fillRect(-obstacle.w * .31, -obstacle.h * .19, obstacle.w * .62, obstacle.h * .26);
+      ctx.fillStyle = '#cafff4';
+      ctx.beginPath();
+      ctx.arc(-obstacle.w * .18, -obstacle.h * .06, 3, 0, Math.PI * 2);
+      ctx.arc(obstacle.w * .18, -obstacle.h * .06, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = obstacle.color;
+      ctx.beginPath();
+      ctx.moveTo(-obstacle.w * .28, obstacle.h * .28);
+      ctx.lineTo(-obstacle.w * .43, obstacle.h * .55);
+      ctx.moveTo(obstacle.w * .28, obstacle.h * .28);
+      ctx.lineTo(obstacle.w * .43, obstacle.h * .55);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
     if (obstacle.alien) {
       ctx.save();
       ctx.translate(x + obstacle.w / 2, obstacle.y + obstacle.h / 2 + bob);
@@ -4418,7 +4702,7 @@
       ctx.restore();
       return;
     }
-    if ((currentPhase === 10 || currentPhase === 11 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 25 || currentPhase === 28) && obstacle.enemy) {
+    if ((currentPhase === 10 || currentPhase === 11 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 25 || currentPhase === 28 || currentPhase === 31) && obstacle.enemy) {
       ctx.save();
       ctx.shadowColor = obstacle.color;
       ctx.shadowBlur = 12;
@@ -4809,7 +5093,7 @@
     const finalFlag = currentPhase === 7;
     const levelTwoFlag = currentPhase >= 8 && currentPhase <= 15;
     const levelThreeFlag = currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19;
-    const levelFourFlag = currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29;
+    const levelFourFlag = currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 || currentPhase === 25 || currentPhase === 26 || currentPhase === 27 || currentPhase === 28 || currentPhase === 29 || currentPhase === 30 || currentPhase === 31;
     const phaseTwentyFlag = currentPhase === 20;
     const phaseTwentyOneFlag = currentPhase === 21;
     const phaseTwentyTwoFlag = currentPhase === 22;
@@ -4820,6 +5104,8 @@
     const phaseTwentySevenFlag = currentPhase === 27;
     const phaseTwentyEightFlag = currentPhase === 28;
     const phaseTwentyNineFlag = currentPhase === 29;
+    const phaseThirtyFlag = currentPhase === 30;
+    const phaseThirtyOneFlag = currentPhase === 31;
     const laserFlag = currentPhase === 9;
     const phaseTenFlag = currentPhase === 10;
     const phaseElevenFlag = currentPhase === 11;
@@ -4854,14 +5140,16 @@
       26: ['#fff0d6', '#ff7544', '#ffd05e'],
       27: ['#effff1', '#72f2a7', '#b7ef72'],
       28: ['#effcff', '#43ddff', '#b168ff'],
-      29: ['#f5efff', '#8f86ff', '#61e7ff']
+      29: ['#f5efff', '#8f86ff', '#61e7ff'],
+      30: ['#effff8', '#58efc7', '#69aaff'],
+      31: ['#f3efff', '#758cff', '#a76fff']
     };
     const flagPalette = phaseFlagPalettes[currentPhase] || ['#fff4d5', '#5e72c8', '#ff6f80'];
     ctx.fillStyle = flagPalette[0]; ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
     ctx.fillStyle = flagPalette[1]; ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
     ctx.fillStyle = flagPalette[2];
     ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag || levelThreeFlag || levelFourFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
-    const flagLabel = phaseTwentyNineFlag ? 'PHASE 29' : phaseTwentyEightFlag ? 'PHASE 28' : phaseTwentySevenFlag ? 'PHASE 27' : phaseTwentySixFlag ? 'PHASE 26' : phaseTwentyFiveFlag ? 'PHASE 25' : phaseTwentyFourFlag ? 'PHASE 24' : phaseTwentyThreeFlag ? 'PHASE 23' : phaseTwentyTwoFlag ? 'PHASE 22' : phaseTwentyOneFlag ? 'PHASE 21' : phaseTwentyFlag ? 'PHASE 20' : phaseNineteenFlag ? 'PHASE 19' : phaseEighteenFlag ? 'PHASE 18' : phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
+    const flagLabel = phaseThirtyOneFlag ? 'PHASE 31' : phaseThirtyFlag ? 'PHASE 30' : phaseTwentyNineFlag ? 'PHASE 29' : phaseTwentyEightFlag ? 'PHASE 28' : phaseTwentySevenFlag ? 'PHASE 27' : phaseTwentySixFlag ? 'PHASE 26' : phaseTwentyFiveFlag ? 'PHASE 25' : phaseTwentyFourFlag ? 'PHASE 24' : phaseTwentyThreeFlag ? 'PHASE 23' : phaseTwentyTwoFlag ? 'PHASE 22' : phaseTwentyOneFlag ? 'PHASE 21' : phaseTwentyFlag ? 'PHASE 20' : phaseNineteenFlag ? 'PHASE 19' : phaseEighteenFlag ? 'PHASE 18' : phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
     ctx.fillStyle = '#fff'; ctx.font = '800 10px "DM Sans", sans-serif'; ctx.fillText(flagLabel, x + 12, FLOOR_Y - 108);
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.beginPath(); ctx.ellipse(x + 2, FLOOR_Y + 2, 25, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
@@ -4961,7 +5249,7 @@
       obstacle.x = obstacle.startX;
     }
     for (const hazard of activeFireHazards) {
-      hazard.active = currentPhase === 27 || Math.sin((now / hazard.period) * Math.PI * 2 + hazard.phase) > -.22;
+      hazard.active = currentPhase === 27 || currentPhase === 30 || Math.sin((now / hazard.period) * Math.PI * 2 + hazard.phase) > -.22;
     }
     for (const zone of activeWindZones) zone.inside = false;
     for (const laser of activeLasers) {
@@ -5011,6 +5299,8 @@
     if (phase === 27 && !phase27Unlocked) return;
     if (phase === 28 && !phase28Unlocked) return;
     if (phase === 29 && !phase29Unlocked) return;
+    if (phase === 30 && !phase30Unlocked) return;
+    if (phase === 31 && !phase31Unlocked) return;
     currentPhase = phase;
     document.querySelector('.game-shell').classList.toggle('shadow-theme', phase === 19);
     document.querySelector('.game-shell').classList.toggle('magnetic-theme', phase === 20);
@@ -5022,6 +5312,8 @@
     document.querySelector('.game-shell').classList.toggle('alien-theme', phase === 27);
     document.querySelector('.game-shell').classList.toggle('cyber-theme', phase === 28);
     document.querySelector('.game-shell').classList.toggle('hologram-theme', phase === 29);
+    document.querySelector('.game-shell').classList.toggle('robot-theme', phase === 30);
+    document.querySelector('.game-shell').classList.toggle('maze-theme', phase === 31);
     gravityDirection = 1;
     activeLasers = [];
     activeRotatingHazards = [];
@@ -5534,6 +5826,44 @@
       gameSubtitle.textContent = 'Read flickering hologram platforms, ride moving ledges, and evade laser traps and holographic enemies.';
       canvas.setAttribute('aria-label', 'Level 4 Phase 29 hologram challenge. Holographic platforms appear and disappear. Cross gaps using temporary and moving platforms, avoid laser traps and holographic enemies, collect stars, and reach the finish flag to unlock Phase 30. Use left and right arrows or A and D to move. Press Space or W to jump.');
       document.getElementById('game').setAttribute('aria-label', 'Level 4 Phase 29 hologram grid');
+    } else if (phase === 30) {
+      WORLD_W = 10000;
+      FINISH_X = 9820;
+      activeGround = phase30Ground;
+      activePlatforms = phase30Platforms;
+      activeCrates = [];
+      activeSpikes = phase30Traps;
+      activeCoins = phase30Coins;
+      activeMovingObstacles = phase30Robots;
+      activeLasers = phase30Lasers;
+      activeFireHazards = phase30ElectricHazards;
+      activeCheckpoints = [970, 1960, 2960, 3960, 4960, 5960, 6960, 7960, 8960];
+      phaseLabel.textContent = 'LEVEL 4 · PHASE 30';
+      phaseName.textContent = 'ROBOT NETWORK';
+      gameEyebrow.textContent = 'CYBER ROBOT GRID ACTIVE';
+      gameTitle.innerHTML = 'Machine uprising <span aria-hidden="true">⌁</span>';
+      gameSubtitle.textContent = 'Outmaneuver moving robots, dodge electric traps and laser barriers, and cross the network gaps.';
+      canvas.setAttribute('aria-label', 'Level 4 Phase 30 cyber robot challenge. Moving robots use hover, sweep, and zigzag patterns. Cross gaps using temporary and moving platforms, avoid laser barriers and electric traps, collect stars, and reach the finish flag to unlock Phase 31. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Level 4 Phase 30 robot network');
+    } else if (phase === 31) {
+      WORLD_W = 10000;
+      FINISH_X = 9820;
+      activeGround = phase31Ground;
+      activePlatforms = phase31Platforms;
+      activeCrates = [];
+      activeSpikes = phase31Traps;
+      activeCoins = phase31Coins;
+      activeMovingObstacles = phase31MovingObstacles;
+      activeDoors = phase31Doors;
+      activeKeys = phase31Keys;
+      activeCheckpoints = [860, 1910, 2960, 4010, 5060, 6110, 7160, 8210, 9260];
+      phaseLabel.textContent = 'LEVEL 4 · PHASE 31';
+      phaseName.textContent = 'DIGITAL MAZE';
+      gameEyebrow.textContent = 'MAZE PROTOCOL ACTIVE';
+      gameTitle.innerHTML = 'Decode the maze <span aria-hidden="true">⌁</span>';
+      gameSubtitle.textContent = 'Find hidden paths, collect access keys, unlock maze doors, and dodge moving obstacles.';
+      canvas.setAttribute('aria-label', 'Level 4 Phase 31 digital maze challenge. Hidden paths reveal when approached. Collect keys to unlock matching doors, cross gaps using temporary and moving platforms, and avoid moving obstacles. Use left and right arrows or A and D to move. Press Space or W to jump. Reach the finish flag to unlock Phase 32.');
+      document.getElementById('game').setAttribute('aria-label', 'Level 4 Phase 31 digital maze');
     } else {
       WORLD_W = 4700;
       FINISH_X = 4480;
@@ -5588,6 +5918,8 @@
   phase27Button.addEventListener('click', () => selectPhase(27));
   phase28Button.addEventListener('click', () => selectPhase(28));
   phase29Button.addEventListener('click', () => selectPhase(29));
+  phase30Button.addEventListener('click', () => selectPhase(30));
+  phase31Button.addEventListener('click', () => selectPhase(31));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
