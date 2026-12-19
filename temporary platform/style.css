@@ -73,6 +73,12 @@ button { font: inherit; }
 .meteor-theme .brand-mark { border-color: rgba(255, 138, 83, .44); color: #ff8a53; background: rgba(255, 138, 83, .12); }
 .meteor-theme .progress-track span { background: linear-gradient(90deg, #ff623c, #ffd05e); }
 .meteor-theme .canvas-wrap { border-color: rgba(255, 138, 83, .34); background: #120912; }
+.game-shell.alien-theme .game-panel { border-color: rgba(123, 255, 160, .36); background: linear-gradient(145deg, rgba(24, 54, 50, .98), rgba(16, 31, 48, .99)); box-shadow: 0 28px 90px rgba(3, 21, 17, .68), inset 0 1px rgba(184, 255, 206, .1); }
+.alien-theme .phase-dot, .alien-theme .message-dot { background: #72f2a7; box-shadow: 0 0 12px rgba(114, 242, 167, .82); }
+.alien-theme .brand strong, .alien-theme .phase-select-primary { color: #9af7b7; }
+.alien-theme .brand-mark { border-color: rgba(114, 242, 167, .44); color: #72f2a7; background: rgba(114, 242, 167, .12); }
+.alien-theme .progress-track span { background: linear-gradient(90deg, #46d98c, #b5ef70); }
+.alien-theme .canvas-wrap { border-color: rgba(114, 242, 167, .34); background: #071712; }
 .game-shell.rocket-theme .game-panel { border-color: rgba(255, 154, 91, .34); background: linear-gradient(145deg, rgba(53, 31, 50, .97), rgba(24, 20, 47, .98)); box-shadow: 0 28px 90px rgba(20, 5, 12, .58), inset 0 1px rgba(255, 193, 149, .08); }
 .rocket-theme .phase-dot, .rocket-theme .message-dot { background: #ff9c63; box-shadow: 0 0 12px rgba(255, 156, 99, .78); }
 .rocket-theme .brand strong, .rocket-theme .phase-select-primary { color: #ffc17f; }
