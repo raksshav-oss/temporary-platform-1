@@ -67,6 +67,12 @@ button { font: inherit; }
 .station-theme .brand-mark { border-color: rgba(84, 232, 255, .44); color: #54e8ff; background: rgba(84, 232, 255, .12); }
 .station-theme .progress-track span { background: linear-gradient(90deg, #24c8e8, #8e80ff); }
 .station-theme .canvas-wrap { border-color: rgba(84, 232, 255, .34); background: #050d18; }
+.game-shell.meteor-theme .game-panel { border-color: rgba(255, 123, 83, .36); background: linear-gradient(145deg, rgba(50, 22, 38, .98), rgba(22, 13, 34, .99)); box-shadow: 0 28px 90px rgba(27, 5, 17, .68), inset 0 1px rgba(255, 187, 132, .1); }
+.meteor-theme .phase-dot, .meteor-theme .message-dot { background: #ff8a53; box-shadow: 0 0 12px rgba(255, 138, 83, .82); }
+.meteor-theme .brand strong, .meteor-theme .phase-select-primary { color: #ffb174; }
+.meteor-theme .brand-mark { border-color: rgba(255, 138, 83, .44); color: #ff8a53; background: rgba(255, 138, 83, .12); }
+.meteor-theme .progress-track span { background: linear-gradient(90deg, #ff623c, #ffd05e); }
+.meteor-theme .canvas-wrap { border-color: rgba(255, 138, 83, .34); background: #120912; }
 .game-shell.rocket-theme .game-panel { border-color: rgba(255, 154, 91, .34); background: linear-gradient(145deg, rgba(53, 31, 50, .97), rgba(24, 20, 47, .98)); box-shadow: 0 28px 90px rgba(20, 5, 12, .58), inset 0 1px rgba(255, 193, 149, .08); }
 .rocket-theme .phase-dot, .rocket-theme .message-dot { background: #ff9c63; box-shadow: 0 0 12px rgba(255, 156, 99, .78); }
 .rocket-theme .brand strong, .rocket-theme .phase-select-primary { color: #ffc17f; }
