@@ -115,6 +115,12 @@ button { font: inherit; }
 .boss-theme .brand-mark { border-color: rgba(255, 104, 75, .46); color: #ff684b; background: rgba(255, 104, 75, .14); }
 .boss-theme .progress-track span { background: linear-gradient(90deg, #ff4d52, #ffbd57); }
 .boss-theme .canvas-wrap { border-color: rgba(255, 104, 75, .38); background: #18090d; }
+.game-shell.escape-theme .game-panel { border-color: rgba(255, 104, 75, .42); background: linear-gradient(145deg, rgba(52, 21, 31, .98), rgba(19, 12, 39, .99)); box-shadow: 0 28px 90px rgba(27, 4, 17, .72), inset 0 1px rgba(255, 160, 123, .12); }
+.escape-theme .phase-dot, .escape-theme .message-dot { background: #ff704b; box-shadow: 0 0 12px rgba(255, 112, 75, .86); }
+.escape-theme .brand strong, .escape-theme .phase-select-primary { color: #ff9a76; }
+.escape-theme .brand-mark { border-color: rgba(255, 112, 75, .46); color: #ff704b; background: rgba(255, 112, 75, .14); }
+.escape-theme .progress-track span { background: linear-gradient(90deg, #ff3f56, #ffb45c); }
+.escape-theme .canvas-wrap { border-color: rgba(255, 112, 75, .38); background: #16080e; }
 .game-shell.rocket-theme .game-panel { border-color: rgba(255, 154, 91, .34); background: linear-gradient(145deg, rgba(53, 31, 50, .97), rgba(24, 20, 47, .98)); box-shadow: 0 28px 90px rgba(20, 5, 12, .58), inset 0 1px rgba(255, 193, 149, .08); }
 .rocket-theme .phase-dot, .rocket-theme .message-dot { background: #ff9c63; box-shadow: 0 0 12px rgba(255, 156, 99, .78); }
 .rocket-theme .brand strong, .rocket-theme .phase-select-primary { color: #ffc17f; }
