@@ -43,6 +43,7 @@
   const phase20Button = document.getElementById('phase20Button');
   const phase21Button = document.getElementById('phase21Button');
   const phase22Button = document.getElementById('phase22Button');
+  const phase23Button = document.getElementById('phase23Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
@@ -77,6 +78,7 @@
   const SAVE_PHASE21_KEY = 'temporary-platforms-phase21-unlocked';
   const SAVE_PHASE22_KEY = 'temporary-platforms-phase22-unlocked';
   const SAVE_PHASE23_KEY = 'temporary-platforms-phase23-unlocked';
+  const SAVE_PHASE24_KEY = 'temporary-platforms-phase24-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -1628,6 +1630,82 @@
       asteroid: true, rotationSpeed: index % 2 ? -.72 : .58
     };
   });
+  const phase23Ground = [
+    { x: 0, w: 790 }, { x: 940, w: 820 }, { x: 1930, w: 850 },
+    { x: 2950, w: 850 }, { x: 3970, w: 850 }, { x: 4990, w: 850 },
+    { x: 6010, w: 850 }, { x: 7030, w: 850 }, { x: 8050, w: 850 },
+    { x: 9070, w: 930 }
+  ];
+  const phase23Ceilings = [
+    { x: 700, y: 72, w: 1120, h: 20 },
+    { x: 2910, y: 72, w: 1120, h: 20 },
+    { x: 5120, y: 72, w: 1120, h: 20 },
+    { x: 7330, y: 72, w: 1120, h: 20 },
+    { x: 8910, y: 72, w: 1090, h: 20 }
+  ];
+  const phase23GravityZones = [
+    { x: 720, y: 30, w: 74, h: 440, direction: -1, label: 'INVERT' },
+    { x: 1770, y: 30, w: 74, h: 440, direction: 1, label: 'NORMAL' },
+    { x: 2930, y: 30, w: 74, h: 440, direction: -1, label: 'INVERT' },
+    { x: 3830, y: 30, w: 74, h: 440, direction: 1, label: 'NORMAL' },
+    { x: 5140, y: 30, w: 74, h: 440, direction: -1, label: 'INVERT' },
+    { x: 5870, y: 30, w: 74, h: 440, direction: 1, label: 'NORMAL' },
+    { x: 7350, y: 30, w: 74, h: 440, direction: -1, label: 'INVERT' },
+    { x: 7970, y: 30, w: 74, h: 440, direction: 1, label: 'NORMAL' },
+    { x: 8930, y: 30, w: 74, h: 440, direction: -1, label: 'INVERT' },
+    { x: 9700, y: 30, w: 74, h: 440, direction: 1, label: 'NORMAL' }
+  ];
+  const phase23Platforms = [];
+  const phase23GapStarts = [790, 1760, 2780, 3800, 4820, 5840, 6860, 7880, 8900];
+  phase23GapStarts.forEach((gapStart, index) => {
+    const phase = index * .82;
+    phase23Platforms.push(
+      {
+        x: gapStart + 10, y: 350, w: 94, h: 18,
+        gravitySwitch: -1, switchLabel: 'GRAVITY',
+        temporary: index % 2 === 0, used: false, fade: 0
+      },
+      {
+        x: gapStart + 104, y: 286, w: 88, h: 16,
+        moving: true, startX: gapStart + 104, startY: 286,
+        rangeX: 28, rangeY: 18, speed: 1.42, phase
+      },
+      {
+        x: gapStart + 172, y: 350, w: 82, h: 15,
+        temporary: true, used: false, fade: 0,
+        moving: true, startX: gapStart + 172, startY: 350,
+        rangeX: 18, rangeY: 10, speed: 1.25, phase: phase + .55
+      }
+    );
+  });
+  const phase23Traps = [
+    { x: 1110, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 2140, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 3160, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 4180, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 5200, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 6220, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 7240, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 8260, y: FLOOR_Y - 22, w: 78, h: 22 },
+    { x: 9280, y: FLOOR_Y - 22, w: 78, h: 22 }
+  ];
+  const phase23Coins = Array.from({ length: 18 }, (_, index) => ({
+    x: 185 + index * 530,
+    y: index % 2 ? 250 : 390,
+    collected: false,
+    phase: index * .71
+  }));
+  const phase23MovingObstacles = Array.from({ length: 10 }, (_, index) => {
+    const x = 530 + index * 960;
+    return {
+      startX: x, x, y: index % 2 ? 286 : 240, startY: index % 2 ? 286 : 240,
+      w: index % 2 ? 50 : 56, h: index % 2 ? 44 : 50,
+      range: 70, rangeY: 34, speed: 1.55 + index % 3 * .19,
+      phase: index * .83, pattern: index % 3 === 0 ? 'zigzag' : (index % 2 ? 'sweep' : 'hover'),
+      asteroid: index % 2 === 0, spaceMine: index % 2 === 1,
+      rotationSpeed: index % 2 ? -.72 : .58
+    };
+  });
 
   let activeGround = ground;
   let activePlatforms = platforms;
@@ -1686,6 +1764,7 @@
   let phase21Unlocked = localStorage.getItem(SAVE_PHASE21_KEY) === 'true';
   let phase22Unlocked = localStorage.getItem(SAVE_PHASE22_KEY) === 'true';
   let phase23Unlocked = localStorage.getItem(SAVE_PHASE23_KEY) === 'true';
+  let phase24Unlocked = localStorage.getItem(SAVE_PHASE24_KEY) === 'true';
 
   updatePhaseNavigation();
 
@@ -1723,6 +1802,7 @@
     phase20Button.hidden = !phase20Unlocked || currentPhase === 20;
     phase21Button.hidden = !phase21Unlocked || currentPhase === 21;
     phase22Button.hidden = !phase22Unlocked || currentPhase === 22;
+    phase23Button.hidden = !phase23Unlocked || currentPhase === 23;
     if (currentPhase === 1) {
       phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
     } else if (currentPhase === 2) {
@@ -1767,6 +1847,8 @@
       phaseLock.textContent = phase22Unlocked ? '🔓 PHASE 22 UNLOCKED' : '🔒 PHASE 22 LOCKED';
     } else if (currentPhase === 22) {
       phaseLock.textContent = phase23Unlocked ? '🔓 PHASE 23 UNLOCKED' : '🔒 PHASE 23 LOCKED';
+    } else if (currentPhase === 23) {
+      phaseLock.textContent = phase24Unlocked ? '🔓 PHASE 24 UNLOCKED' : '🔒 PHASE 24 LOCKED';
     }
   }
 
@@ -1871,6 +1953,13 @@
       gameMessage.innerHTML = '<span class="message-dot"></span> Rocket boost — launch upward!';
       return;
     }
+    if (currentPhase === 23 && surface.source.gravitySwitch && gravityDirection !== surface.source.gravitySwitch) {
+      gravityDirection = surface.source.gravitySwitch;
+      player.vy = 0;
+      player.grounded = false;
+      player.supportPlatform = null;
+      gameMessage.innerHTML = '<span class="message-dot"></span> Gravity-switch platform — ceiling pull engaged!';
+    }
     if (!surface.source.temporary) return;
     if (surface.source.disappearAfterLanding != null) {
       if (!surface.source.landed) {
@@ -1881,7 +1970,7 @@
     } else {
       surface.source.used = true;
       surface.source.fade = .18;
-      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19 || currentPhase === 20 || currentPhase === 21 || currentPhase === 22) score += 25;
+      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19 || currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23) score += 25;
     }
   }
 
@@ -1902,7 +1991,7 @@
 
   function respawn() {
     player.x = lastCheckpoint;
-    if (currentPhase === 14) {
+    if (currentPhase === 14 || currentPhase === 23) {
       player.y = lastCheckpointY;
       gravityDirection = lastCheckpointGravity;
     } else {
@@ -2023,13 +2112,13 @@
     const inWater = currentPhase === 18 && isPlayerInWater();
     if (inWater && !player.inWater) gameMessage.innerHTML = '<span class="message-dot"></span> Dive into the current — tap Space, W, or Up for a swim stroke.';
     player.inWater = inWater;
-    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 21 || currentPhase === 22) {
+    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23) {
       const desiredVelocity = direction * RUN_SPEED * (inWater ? .72 : 1);
       const acceleration = inWater
         ? (direction ? 1050 : 850)
         : currentPhase === 15
         ? (direction ? 1050 : (onSlipperyPath ? 115 : 2200))
-        : (currentPhase === 21 || currentPhase === 22 ? (direction ? 1450 : 1200) : (currentPhase === 17 && inWindZone ? (direction ? 1400 : 950) : (direction ? 1850 : 2200)));
+        : (currentPhase === 21 || currentPhase === 22 || currentPhase === 23 ? (direction ? 1450 : 1200) : (currentPhase === 17 && inWindZone ? (direction ? 1400 : 950) : (direction ? 1850 : 2200)));
       const velocityChange = Math.max(-acceleration * dt, Math.min(acceleration * dt, desiredVelocity - player.vx));
       player.vx += velocityChange;
     } else {
@@ -2202,7 +2291,7 @@
     for (const checkpoint of activeCheckpoints) {
       if (player.x >= checkpoint && lastCheckpoint < checkpoint) {
         lastCheckpoint = checkpoint;
-        if (currentPhase === 14) {
+        if (currentPhase === 14 || currentPhase === 23) {
           lastCheckpointY = player.y;
           lastCheckpointGravity = gravityDirection;
         }
@@ -2390,7 +2479,7 @@
       completionCopy.textContent = 'You crossed the space course! Phase 22 is now unlocked.';
       phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 22 already unlocked' : '🔓 Phase 22 unlocked!';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 21 complete — mission accomplished!';
-    } else {
+    } else if (currentPhase === 22) {
       const alreadyUnlocked = localStorage.getItem(SAVE_PHASE23_KEY) === 'true';
       phase23Unlocked = true;
       localStorage.setItem(SAVE_PHASE23_KEY, 'true');
@@ -2399,6 +2488,15 @@
       completionCopy.textContent = 'You launched across the rocket course! Phase 23 is now unlocked.';
       phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 23 already unlocked' : '🔓 Phase 23 unlocked!';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 22 complete — the launch sequence is complete!';
+    } else {
+      const alreadyUnlocked = localStorage.getItem(SAVE_PHASE24_KEY) === 'true';
+      phase24Unlocked = true;
+      localStorage.setItem(SAVE_PHASE24_KEY, 'true');
+      completionEyebrow.textContent = 'GRAVITY CURRENT CONQUERED';
+      completionTitle.textContent = 'Phase 23 complete!';
+      completionCopy.textContent = 'You mastered the changing gravity current! Phase 24 is now unlocked.';
+      phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 24 already unlocked' : '🔓 Phase 24 unlocked!';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 23 complete — the gravity current is stable!';
     }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
@@ -2432,7 +2530,7 @@
       sky.addColorStop(0, '#080715');
       sky.addColorStop(.52, '#271432');
       sky.addColorStop(1, '#6b2942');
-    } else if (currentPhase === 21) {
+    } else if (currentPhase === 21 || currentPhase === 23) {
       sky.addColorStop(0, '#050713');
       sky.addColorStop(.52, '#101632');
       sky.addColorStop(1, '#29234c');
@@ -2902,7 +3000,7 @@
 
   function drawTerrain() {
     const challenge = currentPhase === 2;
-    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 19 || currentPhase === 20 || currentPhase === 22;
+    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 19 || currentPhase === 20 || currentPhase === 22 || currentPhase === 23;
     if (activeLava) drawRisingLava(activeLava);
     for (const zone of activeGravityZones) {
       const x = zone.x - cameraX;
@@ -3035,7 +3133,9 @@
       ctx.shadowBlur = currentPhase === 22 && platform.rocketBoost ? 18 : (currentPhase === 21 && platform.floating ? 13 : (currentPhase === 20 && platform.magnetPolarity ? 16 : (neonLevel && platform.moving ? 14 : 0)));
       roundRect(x, platform.y, platform.w, platform.h, 7);
       let platformFill = '#eaa15f';
-      if (currentPhase === 22) {
+      if (currentPhase === 23) {
+        platformFill = platform.gravitySwitch ? '#b879dd' : (platform.temporary ? '#7458a8' : '#2f81a7');
+      } else if (currentPhase === 22) {
         platformFill = platform.rocketBoost ? '#e7e1d8' : (platform.temporary ? '#834d61' : '#4c3a67');
       } else if (currentPhase === 21) {
         platformFill = platform.used ? '#aaa8c2' : (platform.temporary ? '#67578f' : '#36477f');
@@ -3055,7 +3155,9 @@
       ctx.fill();
       roundRect(x, platform.y, platform.w, 8, 5);
       let platformTop = '#ffd083';
-      if (currentPhase === 22) {
+      if (currentPhase === 23) {
+        platformTop = platform.gravitySwitch ? '#e2b9ff' : '#9ee8ff';
+      } else if (currentPhase === 22) {
         platformTop = platform.rocketBoost ? '#ff9a55' : '#ffc888';
       } else if (currentPhase === 21) {
         platformTop = '#cbd5ff';
@@ -3071,7 +3173,7 @@
       }
       ctx.fillStyle = platformTop;
       ctx.fill();
-      ctx.fillStyle = currentPhase === 21 ? 'rgba(207,217,255,.5)' : (currentPhase === 20 ? 'rgba(148,239,255,.5)' : 'rgba(114,70,70,.28)');
+      ctx.fillStyle = currentPhase === 21 || currentPhase === 23 ? 'rgba(207,217,255,.5)' : (currentPhase === 20 ? 'rgba(148,239,255,.5)' : 'rgba(114,70,70,.28)');
       for (let px = x + 16; px < x + platform.w - 6; px += 24) ctx.fillRect(px, platform.y + 12, 9, 2);
       if (platform.temporary && !platform.used) {
         ctx.fillStyle = 'rgba(255,255,255,.82)';
@@ -3088,6 +3190,11 @@
         ctx.fillStyle = '#4f1832';
         ctx.font = '800 7px "DM Sans", sans-serif';
         ctx.fillText('LAUNCH', x + 4, platform.y + platform.h - 3);
+      }
+      if (currentPhase === 23 && platform.gravitySwitch) {
+        ctx.fillStyle = '#f8efff';
+        ctx.font = '800 7px "DM Sans", sans-serif';
+        ctx.fillText(platform.switchLabel || 'GRAVITY', x + 4, platform.y + platform.h - 3);
       }
       ctx.restore();
     }
@@ -3844,7 +3951,7 @@
       ctx.restore();
       return;
     }
-    if (currentPhase !== 14) return;
+    if (currentPhase !== 14 && currentPhase !== 23) return;
     ctx.save();
     roundRect(18, 18, 208, 54, 10);
     ctx.fillStyle = 'rgba(9, 17, 43, .86)';
@@ -3854,7 +3961,7 @@
     ctx.stroke();
     ctx.fillStyle = '#b7c9e8';
     ctx.font = '800 9px "DM Sans", sans-serif';
-    ctx.fillText('GRAVITY FIELD', 30, 37);
+    ctx.fillText(currentPhase === 23 ? 'GRAVITY CURRENT' : 'GRAVITY FIELD', 30, 37);
     ctx.fillStyle = gravityDirection < 0 ? '#70efff' : '#ffd17c';
     ctx.font = '700 14px "Space Grotesk", sans-serif';
     ctx.fillText(gravityDirection < 0 ? 'CEILING WALK' : 'FLOOR WALK', 30, 58);
@@ -3876,10 +3983,11 @@
     const finalFlag = currentPhase === 7;
     const levelTwoFlag = currentPhase >= 8 && currentPhase <= 15;
     const levelThreeFlag = currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19;
-    const levelFourFlag = currentPhase === 20 || currentPhase === 21 || currentPhase === 22;
+    const levelFourFlag = currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23;
     const phaseTwentyFlag = currentPhase === 20;
     const phaseTwentyOneFlag = currentPhase === 21;
     const phaseTwentyTwoFlag = currentPhase === 22;
+    const phaseTwentyThreeFlag = currentPhase === 23;
     const laserFlag = currentPhase === 9;
     const phaseTenFlag = currentPhase === 10;
     const phaseElevenFlag = currentPhase === 11;
@@ -3907,14 +4015,15 @@
       19: ['#f1e7ff', '#a16add', '#d2aaff'],
       20: ['#e5fbff', '#42dfff', '#ff6b91'],
       21: ['#f0e9ff', '#a795ed', '#9dcfff'],
-      22: ['#fff1d7', '#ff7948', '#ffd35c']
+      22: ['#fff1d7', '#ff7948', '#ffd35c'],
+      23: ['#f3efff', '#a781ff', '#78e5ff']
     };
     const flagPalette = phaseFlagPalettes[currentPhase] || ['#fff4d5', '#5e72c8', '#ff6f80'];
     ctx.fillStyle = flagPalette[0]; ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
     ctx.fillStyle = flagPalette[1]; ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
     ctx.fillStyle = flagPalette[2];
     ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag || levelThreeFlag || levelFourFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
-    const flagLabel = phaseTwentyTwoFlag ? 'PHASE 22' : phaseTwentyOneFlag ? 'PHASE 21' : phaseTwentyFlag ? 'PHASE 20' : phaseNineteenFlag ? 'PHASE 19' : phaseEighteenFlag ? 'PHASE 18' : phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
+    const flagLabel = phaseTwentyThreeFlag ? 'PHASE 23' : phaseTwentyTwoFlag ? 'PHASE 22' : phaseTwentyOneFlag ? 'PHASE 21' : phaseTwentyFlag ? 'PHASE 20' : phaseNineteenFlag ? 'PHASE 19' : phaseEighteenFlag ? 'PHASE 18' : phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
     ctx.fillStyle = '#fff'; ctx.font = '800 10px "DM Sans", sans-serif'; ctx.fillText(flagLabel, x + 12, FLOOR_Y - 108);
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.beginPath(); ctx.ellipse(x + 2, FLOOR_Y + 2, 25, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
@@ -3928,7 +4037,7 @@
     if (blink) return;
 
     ctx.save();
-    if (currentPhase === 14 && gravityDirection < 0) {
+    if ((currentPhase === 14 || currentPhase === 23) && gravityDirection < 0) {
       ctx.translate(0, player.y * 2 + PLAYER_H);
       ctx.scale(1, -1);
     }
@@ -4057,10 +4166,11 @@
     if (phase === 20 && !phase20Unlocked) return;
     if (phase === 21 && !phase21Unlocked) return;
     if (phase === 22 && !phase22Unlocked) return;
+    if (phase === 23 && !phase23Unlocked) return;
     currentPhase = phase;
     document.querySelector('.game-shell').classList.toggle('shadow-theme', phase === 19);
     document.querySelector('.game-shell').classList.toggle('magnetic-theme', phase === 20);
-    document.querySelector('.game-shell').classList.toggle('space-theme', phase === 21);
+    document.querySelector('.game-shell').classList.toggle('space-theme', phase === 21 || phase === 23);
     document.querySelector('.game-shell').classList.toggle('rocket-theme', phase === 22);
     gravityDirection = 1;
     activeLasers = [];
@@ -4446,6 +4556,25 @@
       gameSubtitle.textContent = 'Land on rocket pads to blast upward, ride shifting platforms, and dodge asteroids across the launch corridor.';
       canvas.setAttribute('aria-label', 'Level 4 Phase 22 rocket launch challenge. Rocket launch platforms boost the player upward. Cross gaps using temporary and moving platforms, avoid moving asteroids and space hazards, collect stars, and reach the finish flag to unlock Phase 23. Use left and right arrows or A and D to move. Press Space or W to jump.');
       document.getElementById('game').setAttribute('aria-label', 'Level 4 Phase 22 rocket launch');
+    } else if (phase === 23) {
+      WORLD_W = 10000;
+      FINISH_X = 9800;
+      activeGround = phase23Ground;
+      activePlatforms = phase23Platforms;
+      activeCrates = [];
+      activeSpikes = phase23Traps;
+      activeCoins = phase23Coins;
+      activeMovingObstacles = phase23MovingObstacles;
+      activeCeilings = phase23Ceilings;
+      activeGravityZones = phase23GravityZones;
+      activeCheckpoints = [940, 1930, 2950, 3970, 4990, 6010, 7030, 8050, 9070];
+      phaseLabel.textContent = 'LEVEL 4 · PHASE 23';
+      phaseName.textContent = 'GRAVITY CURRENT';
+      gameEyebrow.textContent = 'GRAVITY FIELD SHIFTING';
+      gameTitle.innerHTML = 'Orbital inversion <span aria-hidden="true">⌁</span>';
+      gameSubtitle.textContent = 'Read changing gravity zones, land on gravity-switch pads, and ride moving or temporary platforms through the asteroid corridor.';
+      canvas.setAttribute('aria-label', 'Level 4 Phase 23 gravity current challenge. Changing gravity zones switch between floor and ceiling movement. Gravity-switch platforms invert gravity, while moving and temporary platforms cross gaps. Avoid floating asteroids and space obstacles, collect stars, and reach the finish flag to unlock Phase 24. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Level 4 Phase 23 gravity current');
     } else {
       WORLD_W = 4700;
       FINISH_X = 4480;
@@ -4493,6 +4622,7 @@
   phase20Button.addEventListener('click', () => selectPhase(20));
   phase21Button.addEventListener('click', () => selectPhase(21));
   phase22Button.addEventListener('click', () => selectPhase(22));
+  phase23Button.addEventListener('click', () => selectPhase(23));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
