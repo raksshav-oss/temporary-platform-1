@@ -85,6 +85,12 @@ button { font: inherit; }
 .cyber-theme .brand-mark { border-color: rgba(67, 221, 255, .44); color: #43ddff; background: rgba(67, 221, 255, .12); }
 .cyber-theme .progress-track span { background: linear-gradient(90deg, #18c8ff, #b168ff); }
 .cyber-theme .canvas-wrap { border-color: rgba(67, 221, 255, .36); background: #050817; }
+.game-shell.hologram-theme .game-panel { border-color: rgba(128, 124, 255, .38); background: linear-gradient(145deg, rgba(17, 24, 55, .98), rgba(31, 12, 52, .99)); box-shadow: 0 28px 90px rgba(7, 4, 29, .68), inset 0 1px rgba(191, 184, 255, .1); }
+.hologram-theme .phase-dot, .hologram-theme .message-dot { background: #8f86ff; box-shadow: 0 0 12px rgba(143, 134, 255, .82); }
+.hologram-theme .brand strong, .hologram-theme .phase-select-primary { color: #b6afff; }
+.hologram-theme .brand-mark { border-color: rgba(143, 134, 255, .44); color: #8f86ff; background: rgba(143, 134, 255, .12); }
+.hologram-theme .progress-track span { background: linear-gradient(90deg, #8179ff, #61e7ff); }
+.hologram-theme .canvas-wrap { border-color: rgba(143, 134, 255, .36); background: #070720; }
 .game-shell.rocket-theme .game-panel { border-color: rgba(255, 154, 91, .34); background: linear-gradient(145deg, rgba(53, 31, 50, .97), rgba(24, 20, 47, .98)); box-shadow: 0 28px 90px rgba(20, 5, 12, .58), inset 0 1px rgba(255, 193, 149, .08); }
 .rocket-theme .phase-dot, .rocket-theme .message-dot { background: #ff9c63; box-shadow: 0 0 12px rgba(255, 156, 99, .78); }
 .rocket-theme .brand strong, .rocket-theme .phase-select-primary { color: #ffc17f; }
