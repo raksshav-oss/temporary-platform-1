@@ -103,6 +103,12 @@ button { font: inherit; }
 .maze-theme .brand-mark { border-color: rgba(117, 140, 255, .44); color: #758cff; background: rgba(117, 140, 255, .12); }
 .maze-theme .progress-track span { background: linear-gradient(90deg, #6578ff, #a76fff); }
 .maze-theme .canvas-wrap { border-color: rgba(117, 140, 255, .36); background: #07091c; }
+.game-shell.laser-theme .game-panel { border-color: rgba(255, 76, 125, .38); background: linear-gradient(145deg, rgba(48, 15, 40, .98), rgba(17, 15, 45, .99)); box-shadow: 0 28px 90px rgba(25, 3, 18, .68), inset 0 1px rgba(255, 130, 166, .1); }
+.laser-theme .phase-dot, .laser-theme .message-dot { background: #ff4d7d; box-shadow: 0 0 12px rgba(255, 77, 125, .82); }
+.laser-theme .brand strong, .laser-theme .phase-select-primary { color: #ff83a5; }
+.laser-theme .brand-mark { border-color: rgba(255, 77, 125, .44); color: #ff4d7d; background: rgba(255, 77, 125, .12); }
+.laser-theme .progress-track span { background: linear-gradient(90deg, #ff3a6d, #ffbd57); }
+.laser-theme .canvas-wrap { border-color: rgba(255, 77, 125, .36); background: #160710; }
 .game-shell.rocket-theme .game-panel { border-color: rgba(255, 154, 91, .34); background: linear-gradient(145deg, rgba(53, 31, 50, .97), rgba(24, 20, 47, .98)); box-shadow: 0 28px 90px rgba(20, 5, 12, .58), inset 0 1px rgba(255, 193, 149, .08); }
 .rocket-theme .phase-dot, .rocket-theme .message-dot { background: #ff9c63; box-shadow: 0 0 12px rgba(255, 156, 99, .78); }
 .rocket-theme .brand strong, .rocket-theme .phase-select-primary { color: #ffc17f; }
