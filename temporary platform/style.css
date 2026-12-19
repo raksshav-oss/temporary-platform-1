@@ -55,6 +55,12 @@ button { font: inherit; }
 .space-theme .brand-mark { border-color: rgba(164, 193, 255, .4); color: #a4c1ff; background: rgba(164, 193, 255, .12); }
 .space-theme .progress-track span { background: linear-gradient(90deg, #7d9cff, #d6a5ff); }
 .space-theme .canvas-wrap { border-color: rgba(164, 193, 255, .3); background: #070b1e; }
+.game-shell.black-hole-theme .game-panel { border-color: rgba(154, 106, 255, .34); background: linear-gradient(145deg, rgba(17, 13, 35, .98), rgba(7, 8, 20, .99)); box-shadow: 0 28px 90px rgba(3, 1, 17, .68), inset 0 1px rgba(207, 180, 255, .08); }
+.black-hole-theme .phase-dot, .black-hole-theme .message-dot { background: #b68cff; box-shadow: 0 0 12px rgba(182, 140, 255, .82); }
+.black-hole-theme .brand strong, .black-hole-theme .phase-select-primary { color: #c8a9ff; }
+.black-hole-theme .brand-mark { border-color: rgba(182, 140, 255, .42); color: #b68cff; background: rgba(182, 140, 255, .12); }
+.black-hole-theme .progress-track span { background: linear-gradient(90deg, #7d56c9, #d4a9ff); }
+.black-hole-theme .canvas-wrap { border-color: rgba(182, 140, 255, .34); background: #05050d; }
 .game-shell.rocket-theme .game-panel { border-color: rgba(255, 154, 91, .34); background: linear-gradient(145deg, rgba(53, 31, 50, .97), rgba(24, 20, 47, .98)); box-shadow: 0 28px 90px rgba(20, 5, 12, .58), inset 0 1px rgba(255, 193, 149, .08); }
 .rocket-theme .phase-dot, .rocket-theme .message-dot { background: #ff9c63; box-shadow: 0 0 12px rgba(255, 156, 99, .78); }
 .rocket-theme .brand strong, .rocket-theme .phase-select-primary { color: #ffc17f; }

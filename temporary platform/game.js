@@ -44,6 +44,7 @@
   const phase21Button = document.getElementById('phase21Button');
   const phase22Button = document.getElementById('phase22Button');
   const phase23Button = document.getElementById('phase23Button');
+  const phase24Button = document.getElementById('phase24Button');
 
   const VIEW_W = 960;
   const VIEW_H = 540;
@@ -79,6 +80,7 @@
   const SAVE_PHASE22_KEY = 'temporary-platforms-phase22-unlocked';
   const SAVE_PHASE23_KEY = 'temporary-platforms-phase23-unlocked';
   const SAVE_PHASE24_KEY = 'temporary-platforms-phase24-unlocked';
+  const SAVE_PHASE25_KEY = 'temporary-platforms-phase25-unlocked';
 
   const ground = [
     { x: 0, w: 790 }, { x: 930, w: 690 }, { x: 1780, w: 740 },
@@ -1546,6 +1548,39 @@
       { x: gapStart + 164, y: 354, w: 88, h: 15, temporary: true, used: false, fade: 0, moving: true, floating: true, startX: gapStart + 164, startY: 354, rangeX: 12, rangeY: 8, speed: 1.1, phase: phase + 1.2 }
     );
   }
+
+  function applyBlackHoleEffects(dt) {
+    const playerCenterX = player.x + PLAYER_W / 2;
+    const playerCenterY = player.y + PLAYER_H / 2;
+    let nearestHole = null;
+    let nearestDistance = Infinity;
+    for (const hole of activeBlackHoles) {
+      const dx = hole.x - playerCenterX;
+      const dy = hole.y - playerCenterY;
+      const distance = Math.hypot(dx, dy);
+      if (distance < hole.radius && distance < nearestDistance) {
+        nearestHole = hole;
+        nearestDistance = distance;
+      }
+      if (distance < hole.eventRadius && player.invulnerable <= 0) {
+        respawn();
+        gameMessage.innerHTML = '<span class="message-dot"></span> The black hole pulled you in — escape the event horizon!';
+        return;
+      }
+    }
+    if (!nearestHole) return;
+    const dx = nearestHole.x - playerCenterX;
+    const dy = nearestHole.y - playerCenterY;
+    const distance = Math.max(1, nearestDistance);
+    const influence = Math.pow(1 - distance / nearestHole.radius, 2);
+    const pull = nearestHole.pullStrength * influence;
+    player.vx += dx / distance * pull * dt;
+    player.vy += dy / distance * pull * dt;
+    if (nearestHole !== player.blackHole) {
+      player.blackHole = nearestHole;
+      gameMessage.innerHTML = '<span class="message-dot"></span> Black-hole gravity detected — fight the pull!';
+    }
+  }
   for (let index = 1; index < 8; index++) {
     const sectionStart = 1030 + (index - 1) * 1100;
     phase21Platforms.push({
@@ -1553,6 +1588,37 @@
       moving: true, floating: true, startX: sectionStart + 350, startY: 278 + index % 3 * 18,
       rangeX: 34, rangeY: 20, speed: 1.05 + index % 2 * .12, phase: index * 1.37
     });
+  }
+
+  function drawBlackHole(hole) {
+    const x = hole.x - cameraX;
+    if (x + hole.radius < -20 || x - hole.radius > VIEW_W + 20) return;
+    ctx.save();
+    ctx.translate(x, hole.y);
+    ctx.rotate(now * .16);
+    const glow = ctx.createRadialGradient(0, 0, 10, 0, 0, hole.radius);
+    glow.addColorStop(0, 'rgba(0,0,0,1)');
+    glow.addColorStop(.18, 'rgba(0,0,0,.98)');
+    glow.addColorStop(.28, 'rgba(164,104,255,.78)');
+    glow.addColorStop(.48, 'rgba(97,66,190,.28)');
+    glow.addColorStop(1, 'rgba(57,37,110,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, 0, hole.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.rotate(-now * .34);
+    ctx.strokeStyle = 'rgba(211,174,255,.72)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([18, 10]);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, hole.radius * .64, hole.radius * .22, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(0, 0, hole.radius * .16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
   const phase21Traps = [
     { x: 1240, y: FLOOR_Y - 22, w: 72, h: 22 }, { x: 3140, y: FLOOR_Y - 22, w: 76, h: 22 },
@@ -1706,6 +1772,69 @@
       rotationSpeed: index % 2 ? -.72 : .58
     };
   });
+  const phase24Ground = [
+    { x: 0, w: 820 }, { x: 980, w: 820 }, { x: 1960, w: 820 },
+    { x: 2940, w: 820 }, { x: 3920, w: 820 }, { x: 4900, w: 820 },
+    { x: 5880, w: 820 }, { x: 6860, w: 820 }, { x: 7840, w: 820 },
+    { x: 8820, w: 1180 }
+  ];
+  const phase24Platforms = [];
+  const phase24GapStarts = [820, 1800, 2780, 3760, 4740, 5720, 6700, 7680, 8660];
+  phase24GapStarts.forEach((gapStart, index) => {
+    const phase = index * .74;
+    phase24Platforms.push(
+      {
+        x: gapStart + 12, y: 345, w: 96, h: 18,
+        temporary: true, used: false, fade: 0
+      },
+      {
+        x: gapStart + 108, y: 278, w: 90, h: 16,
+        moving: true, startX: gapStart + 108, startY: 278,
+        rangeX: 32, rangeY: 20, speed: 1.35, phase
+      },
+      {
+        x: gapStart + 176, y: 344, w: 82, h: 15,
+        temporary: true, used: false, fade: 0,
+        moving: true, startX: gapStart + 176, startY: 344,
+        rangeX: 22, rangeY: 12, speed: 1.22, phase: phase + .45
+      }
+    );
+  });
+  const phase24Traps = [
+    { x: 1120, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 2100, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 3080, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 4060, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 5040, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 6020, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 7000, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 7980, y: FLOOR_Y - 22, w: 76, h: 22 },
+    { x: 8960, y: FLOOR_Y - 22, w: 76, h: 22 }
+  ];
+  const phase24Coins = Array.from({ length: 18 }, (_, index) => ({
+    x: 195 + index * 540,
+    y: index % 2 ? 250 : 390,
+    collected: false,
+    phase: index * .68
+  }));
+  const phase24MovingObstacles = Array.from({ length: 10 }, (_, index) => {
+    const x = 620 + index * 970;
+    return {
+      startX: x, x, y: index % 2 ? 274 : 232, startY: index % 2 ? 274 : 232,
+      w: index % 2 ? 50 : 58, h: index % 2 ? 44 : 50,
+      range: 74, rangeY: 36, speed: 1.5 + index % 3 * .2,
+      phase: index * .79, pattern: index % 3 === 0 ? 'zigzag' : (index % 2 ? 'sweep' : 'hover'),
+      asteroid: index % 2 === 0, spaceMine: index % 2 === 1,
+      rotationSpeed: index % 2 ? -.68 : .54
+    };
+  });
+  const phase24BlackHoles = [
+    { x: 1500, y: 300, radius: 170, pullStrength: 1650, eventRadius: 28 },
+    { x: 3390, y: 270, radius: 185, pullStrength: 1780, eventRadius: 30 },
+    { x: 5320, y: 305, radius: 175, pullStrength: 1720, eventRadius: 29 },
+    { x: 7280, y: 258, radius: 190, pullStrength: 1850, eventRadius: 31 },
+    { x: 9180, y: 292, radius: 180, pullStrength: 1750, eventRadius: 30 }
+  ];
 
   let activeGround = ground;
   let activePlatforms = platforms;
@@ -1719,6 +1848,7 @@
   let activePortals = [];
   let activeCeilings = [];
   let activeGravityZones = [];
+  let activeBlackHoles = [];
   let activeFallingBlocks = [];
   let activeFireHazards = [];
   let activeWindZones = [];
@@ -1765,6 +1895,7 @@
   let phase22Unlocked = localStorage.getItem(SAVE_PHASE22_KEY) === 'true';
   let phase23Unlocked = localStorage.getItem(SAVE_PHASE23_KEY) === 'true';
   let phase24Unlocked = localStorage.getItem(SAVE_PHASE24_KEY) === 'true';
+  let phase25Unlocked = localStorage.getItem(SAVE_PHASE25_KEY) === 'true';
 
   updatePhaseNavigation();
 
@@ -1803,6 +1934,7 @@
     phase21Button.hidden = !phase21Unlocked || currentPhase === 21;
     phase22Button.hidden = !phase22Unlocked || currentPhase === 22;
     phase23Button.hidden = !phase23Unlocked || currentPhase === 23;
+    phase24Button.hidden = !phase24Unlocked || currentPhase === 24;
     if (currentPhase === 1) {
       phaseLock.textContent = phase2Unlocked ? '🔓 PHASE 2 UNLOCKED' : '🔒 PHASE 2 LOCKED';
     } else if (currentPhase === 2) {
@@ -1849,6 +1981,8 @@
       phaseLock.textContent = phase23Unlocked ? '🔓 PHASE 23 UNLOCKED' : '🔒 PHASE 23 LOCKED';
     } else if (currentPhase === 23) {
       phaseLock.textContent = phase24Unlocked ? '🔓 PHASE 24 UNLOCKED' : '🔒 PHASE 24 LOCKED';
+    } else if (currentPhase === 24) {
+      phaseLock.textContent = phase25Unlocked ? '🔓 PHASE 25 UNLOCKED' : '🔒 PHASE 25 LOCKED';
     }
   }
 
@@ -1970,7 +2104,7 @@
     } else {
       surface.source.used = true;
       surface.source.fade = .18;
-      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19 || currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23) score += 25;
+      if (currentPhase === 2 || currentPhase === 3 || currentPhase === 4 || currentPhase === 5 || currentPhase === 8 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19 || currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24) score += 25;
     }
   }
 
@@ -2112,19 +2246,20 @@
     const inWater = currentPhase === 18 && isPlayerInWater();
     if (inWater && !player.inWater) gameMessage.innerHTML = '<span class="message-dot"></span> Dive into the current — tap Space, W, or Up for a swim stroke.';
     player.inWater = inWater;
-    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23) {
+    if (currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24) {
       const desiredVelocity = direction * RUN_SPEED * (inWater ? .72 : 1);
       const acceleration = inWater
         ? (direction ? 1050 : 850)
         : currentPhase === 15
         ? (direction ? 1050 : (onSlipperyPath ? 115 : 2200))
-        : (currentPhase === 21 || currentPhase === 22 || currentPhase === 23 ? (direction ? 1450 : 1200) : (currentPhase === 17 && inWindZone ? (direction ? 1400 : 950) : (direction ? 1850 : 2200)));
+        : (currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24 ? (direction ? 1450 : 1200) : (currentPhase === 17 && inWindZone ? (direction ? 1400 : 950) : (direction ? 1850 : 2200)));
       const velocityChange = Math.max(-acceleration * dt, Math.min(acceleration * dt, desiredVelocity - player.vx));
       player.vx += velocityChange;
     } else {
       player.vx = direction * RUN_SPEED;
     }
     if (currentPhase === 20) applyMagneticEffects(dt);
+    if (currentPhase === 24) applyBlackHoleEffects(dt);
     for (const zone of activeWindZones) {
       const inside = overlaps(player, zone);
       if (inside) {
@@ -2488,7 +2623,7 @@
       completionCopy.textContent = 'You launched across the rocket course! Phase 23 is now unlocked.';
       phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 23 already unlocked' : '🔓 Phase 23 unlocked!';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 22 complete — the launch sequence is complete!';
-    } else {
+    } else if (currentPhase === 23) {
       const alreadyUnlocked = localStorage.getItem(SAVE_PHASE24_KEY) === 'true';
       phase24Unlocked = true;
       localStorage.setItem(SAVE_PHASE24_KEY, 'true');
@@ -2497,6 +2632,15 @@
       completionCopy.textContent = 'You mastered the changing gravity current! Phase 24 is now unlocked.';
       phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 24 already unlocked' : '🔓 Phase 24 unlocked!';
       gameMessage.innerHTML = '<span class="message-dot"></span> Phase 23 complete — the gravity current is stable!';
+    } else {
+      const alreadyUnlocked = localStorage.getItem(SAVE_PHASE25_KEY) === 'true';
+      phase25Unlocked = true;
+      localStorage.setItem(SAVE_PHASE25_KEY, 'true');
+      completionEyebrow.textContent = 'EVENT HORIZON ESCAPED';
+      completionTitle.textContent = 'Phase 24 complete!';
+      completionCopy.textContent = 'You escaped the black-hole corridor! Phase 25 is now unlocked.';
+      phaseUnlockBadge.textContent = alreadyUnlocked ? '🔓 Phase 25 already unlocked' : '🔓 Phase 25 unlocked!';
+      gameMessage.innerHTML = '<span class="message-dot"></span> Phase 24 complete — the event horizon is behind you!';
     }
     finalTime.textContent = formatTime(elapsed);
     finalScore.textContent = String(score).padStart(4, '0');
@@ -2526,7 +2670,11 @@
 
   function drawBackground() {
     const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-    if (currentPhase === 22) {
+    if (currentPhase === 24) {
+      sky.addColorStop(0, '#020208');
+      sky.addColorStop(.55, '#10091f');
+      sky.addColorStop(1, '#291642');
+    } else if (currentPhase === 22) {
       sky.addColorStop(0, '#080715');
       sky.addColorStop(.52, '#271432');
       sky.addColorStop(1, '#6b2942');
@@ -2886,7 +3034,18 @@
       }
       ctx.restore();
     }
-    if (currentPhase === 22) {
+    if (currentPhase === 24) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(2, 2, 8, .72)';
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      for (let index = 0; index < 72; index++) {
+        const x = (index * 137 - cameraX * .08) % (VIEW_W + 20);
+        const y = 18 + (index * 71) % 355;
+        ctx.fillStyle = index % 7 === 0 ? 'rgba(214, 188, 255, .88)' : 'rgba(173, 155, 214, .58)';
+        ctx.fillRect(x < 0 ? x + VIEW_W + 20 : x, y, index % 7 === 0 ? 2 : 1, index % 7 === 0 ? 2 : 1);
+      }
+      ctx.restore();
+    } else if (currentPhase === 22) {
       ctx.save();
       ctx.fillStyle = 'rgba(4, 5, 17, .42)';
       ctx.fillRect(0, 0, VIEW_W, VIEW_H);
@@ -3000,7 +3159,7 @@
 
   function drawTerrain() {
     const challenge = currentPhase === 2;
-    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 19 || currentPhase === 20 || currentPhase === 22 || currentPhase === 23;
+    const disappearing = currentPhase === 6 || currentPhase === 7 || currentPhase === 8 || currentPhase === 9 || currentPhase === 10 || currentPhase === 11 || currentPhase === 12 || currentPhase === 13 || currentPhase === 14 || currentPhase === 15 || currentPhase === 16 || currentPhase === 19 || currentPhase === 20 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24;
     if (activeLava) drawRisingLava(activeLava);
     for (const zone of activeGravityZones) {
       const x = zone.x - cameraX;
@@ -3040,7 +3199,7 @@
     for (const section of activeGround) {
       const x = section.x - cameraX;
       if (x + section.w < -10 || x > VIEW_W + 10) continue;
-      const groundColors = { 22:'#211128', 21:'#0c1027', 20:'#091629', 19:'#151026', 17:'#173a50', 16:'#321921', 15:'#163c5b', 14:'#142747', 13:'#181638', 12:'#0d1b3d', 11:'#17172f', 10:'#111d3a', 9:'#321b43', 8:'#102d48', 7:'#493d68', 6:'#375e5b', 2:'#805170' };
+      const groundColors = { 24:'#120c20', 23:'#0b1026', 22:'#211128', 21:'#0c1027', 20:'#091629', 19:'#151026', 17:'#173a50', 16:'#321921', 15:'#163c5b', 14:'#142747', 13:'#181638', 12:'#0d1b3d', 11:'#17172f', 10:'#111d3a', 9:'#321b43', 8:'#102d48', 7:'#493d68', 6:'#375e5b', 2:'#805170' };
       ctx.fillStyle = groundColors[currentPhase] || '#8b5a47';
       ctx.fillRect(x, FLOOR_Y, section.w, VIEW_H - FLOOR_Y);
       const groundTopColors = { 22:'#713142', 21:'#394677', 20:'#155073', 19:'#9b6bd3', 17:'#38c4df', 16:'#f35626', 15:'#80d8f3', 14:'#6aaeff', 13:'#9a52f0', 12:'#26dff2', 11:'#c548ed', 10:'#1ee5ee', 9:'#ff357d', 8:'#3de3ee', 7:'#ff8b67', 6:'#8bd3a8', 2:'#e8799a' };
@@ -3232,6 +3391,7 @@
     }
 
     for (const hazard of activeFireHazards) drawFireHazard(hazard);
+    for (const hole of activeBlackHoles) drawBlackHole(hole);
     for (const obstacle of activeMovingObstacles) drawMovingObstacle(obstacle);
     for (const laser of activeLasers) drawLaser(laser);
     for (const hazard of activeRotatingHazards) drawRotatingHazard(hazard);
@@ -3983,11 +4143,12 @@
     const finalFlag = currentPhase === 7;
     const levelTwoFlag = currentPhase >= 8 && currentPhase <= 15;
     const levelThreeFlag = currentPhase === 16 || currentPhase === 17 || currentPhase === 18 || currentPhase === 19;
-    const levelFourFlag = currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23;
+    const levelFourFlag = currentPhase === 20 || currentPhase === 21 || currentPhase === 22 || currentPhase === 23 || currentPhase === 24;
     const phaseTwentyFlag = currentPhase === 20;
     const phaseTwentyOneFlag = currentPhase === 21;
     const phaseTwentyTwoFlag = currentPhase === 22;
     const phaseTwentyThreeFlag = currentPhase === 23;
+    const phaseTwentyFourFlag = currentPhase === 24;
     const laserFlag = currentPhase === 9;
     const phaseTenFlag = currentPhase === 10;
     const phaseElevenFlag = currentPhase === 11;
@@ -4016,14 +4177,15 @@
       20: ['#e5fbff', '#42dfff', '#ff6b91'],
       21: ['#f0e9ff', '#a795ed', '#9dcfff'],
       22: ['#fff1d7', '#ff7948', '#ffd35c'],
-      23: ['#f3efff', '#a781ff', '#78e5ff']
+      23: ['#f3efff', '#a781ff', '#78e5ff'],
+      24: ['#f4e9ff', '#9d6cff', '#d59cff']
     };
     const flagPalette = phaseFlagPalettes[currentPhase] || ['#fff4d5', '#5e72c8', '#ff6f80'];
     ctx.fillStyle = flagPalette[0]; ctx.fillRect(x, FLOOR_Y - 132, 7, 132);
     ctx.fillStyle = flagPalette[1]; ctx.fillRect(x - 2, FLOOR_Y - 137, 11, 8);
     ctx.fillStyle = flagPalette[2];
     ctx.beginPath(); ctx.moveTo(x + 7, FLOOR_Y - 127); ctx.lineTo(x + (levelTwoFlag || levelThreeFlag || levelFourFlag ? 76 : 64), FLOOR_Y - 111); ctx.lineTo(x + 7, FLOOR_Y - 94); ctx.closePath(); ctx.fill();
-    const flagLabel = phaseTwentyThreeFlag ? 'PHASE 23' : phaseTwentyTwoFlag ? 'PHASE 22' : phaseTwentyOneFlag ? 'PHASE 21' : phaseTwentyFlag ? 'PHASE 20' : phaseNineteenFlag ? 'PHASE 19' : phaseEighteenFlag ? 'PHASE 18' : phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
+    const flagLabel = phaseTwentyFourFlag ? 'PHASE 24' : phaseTwentyThreeFlag ? 'PHASE 23' : phaseTwentyTwoFlag ? 'PHASE 22' : phaseTwentyOneFlag ? 'PHASE 21' : phaseTwentyFlag ? 'PHASE 20' : phaseNineteenFlag ? 'PHASE 19' : phaseEighteenFlag ? 'PHASE 18' : phaseSeventeenFlag ? 'PHASE 17' : phaseSixteenFlag ? 'PHASE 16' : phaseFifteenFlag ? 'PHASE 15' : phaseFourteenFlag ? 'PHASE 14' : phaseThirteenFlag ? 'PHASE 13' : phaseTwelveFlag ? 'PHASE 12' : phaseElevenFlag ? 'PHASE 11' : phaseTenFlag ? 'PHASE 10' : laserFlag ? 'PHASE 9' : levelThreeFlag ? 'LEVEL 3' : levelTwoFlag ? 'LEVEL 2' : finalFlag ? 'LEVEL 1' : 'FINISH';
     ctx.fillStyle = '#fff'; ctx.font = '800 10px "DM Sans", sans-serif'; ctx.fillText(flagLabel, x + 12, FLOOR_Y - 108);
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.beginPath(); ctx.ellipse(x + 2, FLOOR_Y + 2, 25, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
@@ -4167,17 +4329,20 @@
     if (phase === 21 && !phase21Unlocked) return;
     if (phase === 22 && !phase22Unlocked) return;
     if (phase === 23 && !phase23Unlocked) return;
+    if (phase === 24 && !phase24Unlocked) return;
     currentPhase = phase;
     document.querySelector('.game-shell').classList.toggle('shadow-theme', phase === 19);
     document.querySelector('.game-shell').classList.toggle('magnetic-theme', phase === 20);
     document.querySelector('.game-shell').classList.toggle('space-theme', phase === 21 || phase === 23);
     document.querySelector('.game-shell').classList.toggle('rocket-theme', phase === 22);
+    document.querySelector('.game-shell').classList.toggle('black-hole-theme', phase === 24);
     gravityDirection = 1;
     activeLasers = [];
     activeRotatingHazards = [];
     activePortals = [];
     activeCeilings = [];
     activeGravityZones = [];
+    activeBlackHoles = [];
     activeFallingBlocks = [];
     activeFireHazards = [];
     activeWindZones = [];
@@ -4575,6 +4740,24 @@
       gameSubtitle.textContent = 'Read changing gravity zones, land on gravity-switch pads, and ride moving or temporary platforms through the asteroid corridor.';
       canvas.setAttribute('aria-label', 'Level 4 Phase 23 gravity current challenge. Changing gravity zones switch between floor and ceiling movement. Gravity-switch platforms invert gravity, while moving and temporary platforms cross gaps. Avoid floating asteroids and space obstacles, collect stars, and reach the finish flag to unlock Phase 24. Use left and right arrows or A and D to move. Press Space or W to jump.');
       document.getElementById('game').setAttribute('aria-label', 'Level 4 Phase 23 gravity current');
+    } else if (phase === 24) {
+      WORLD_W = 10000;
+      FINISH_X = 9820;
+      activeGround = phase24Ground;
+      activePlatforms = phase24Platforms;
+      activeCrates = [];
+      activeSpikes = phase24Traps;
+      activeCoins = phase24Coins;
+      activeMovingObstacles = phase24MovingObstacles;
+      activeBlackHoles = phase24BlackHoles;
+      activeCheckpoints = [980, 1960, 2940, 3920, 4900, 5880, 6860, 7840, 8820];
+      phaseLabel.textContent = 'LEVEL 4 · PHASE 24';
+      phaseName.textContent = 'EVENT HORIZON';
+      gameEyebrow.textContent = 'BLACK-HOLE FIELD ACTIVE';
+      gameTitle.innerHTML = 'Into the void <span aria-hidden="true">◉</span>';
+      gameSubtitle.textContent = 'Fight the pull of black holes, ride shifting and temporary platforms, and dodge asteroids on the way to the finish.';
+      canvas.setAttribute('aria-label', 'Level 4 Phase 24 black-hole challenge. Black holes pull the player toward their center. Cross gaps using temporary and moving platforms, avoid asteroids and space obstacles, collect stars, and reach the finish flag to unlock Phase 25. Use left and right arrows or A and D to move. Press Space or W to jump.');
+      document.getElementById('game').setAttribute('aria-label', 'Level 4 Phase 24 event horizon');
     } else {
       WORLD_W = 4700;
       FINISH_X = 4480;
@@ -4623,6 +4806,7 @@
   phase21Button.addEventListener('click', () => selectPhase(21));
   phase22Button.addEventListener('click', () => selectPhase(22));
   phase23Button.addEventListener('click', () => selectPhase(23));
+  phase24Button.addEventListener('click', () => selectPhase(24));
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 
   updateHud();
